@@ -53,3 +53,7 @@ Need from others: none.
 Done: Added a small Roman-Hindi phrase map that appends English retrieval hints while preserving original question text and product terms. Hinglish turns receive a Roman-script response instruction; the original question is still sent to Gemini. Local score, English, health-safety, order-status, and mock-path checks passed. Ran only Q8 and Q9; results_mine.json contains two valid UTF-8 records with the existing fields and API token counts.
 Unfinished: Caching, model switching, and measure.py remain unimplemented.
 Need from others: none.
+## part-b 2026-12-10 22:53
+Done: Added standard-library measure.py for UTF-8 result validation, same-question/order comparison, token/latency averages, estimated USD/INR costs, and manual good/bad accuracy. Pricing constants use dated published Gemini 3.5 Flash-Lite prices and a dated USD/INR mid-market rate. Temporary known-value checks, zero-token averages, incomplete grades, and invalid/missing input handling passed. Current result files are different question subsets and eval/grades.csv is absent, both reported clearly.
+Unfinished: Populate aligned full evaluation result files and provide manual grades before final comparison.
+Need from others: Human to provide eval/grades.csv and regenerate matching results when ready.
