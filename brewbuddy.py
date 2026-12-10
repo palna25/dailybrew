@@ -243,14 +243,13 @@ def answer(question):
     system_prompt = SYSTEM_PROMPT.format(kb=kb)
     if is_hinglish:
         system_prompt += "\n" + HINGLISH_INSTRUCTION
-    start = time.time()
     text, tok_in, tok_out = call_llm(system_prompt, question)
     result = {
         "question": question,
         "answer": text,
         "input_tokens": tok_in,
         "output_tokens": tok_out,
-        "latency_s": round(time.time() - start, 2),
+        "latency_s": round(time.perf_counter() - local_start, 6),
     }
     return result, [entry["id"] for entry in entries]
 

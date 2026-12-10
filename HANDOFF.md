@@ -57,3 +57,8 @@ Need from others: none.
 Done: Added standard-library measure.py for UTF-8 result validation, same-question/order comparison, token/latency averages, estimated USD/INR costs, and manual good/bad accuracy. Pricing constants use dated published Gemini 3.5 Flash-Lite prices and a dated USD/INR mid-market rate. Temporary known-value checks, zero-token averages, incomplete grades, and invalid/missing input handling passed. Current result files are different question subsets and eval/grades.csv is absent, both reported clearly.
 Unfinished: Populate aligned full evaluation result files and provide manual grades before final comparison.
 Need from others: Human to provide eval/grades.csv and regenerate matching results when ready.
+
+## part-b 2026-12-10 23:05
+Done: Aligned baseline and Brew Buddy latency to complete per-question timing at six decimal places. measure.py now checks result order against eval/questions.txt, restricts grade accuracy to questions present in both result files, and marks partial results or grades provisional. Updated notes for retry waiting, BM25 initialization, and possible billable failed calls. Mocked timing/routing and temporary partial/full comparison tests passed; no API calls or actual result/eval changes.
+Unfinished: Hinglish handling and other planned work remain as noted above.
+Need from others: Provide final aligned result runs and eval/grades.csv before a full evaluation comparison.

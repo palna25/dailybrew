@@ -94,15 +94,35 @@ def normalize_header(value):
     return re.sub(r"[^a-z0-9]+", "_", value.strip().lower()).strip("_")
 
 
-def count_eval_questions(path):
+def load_eval_questions(path):
     try:
         with path.open(encoding="utf-8") as questions_file:
-            count = sum(1 for line in questions_file if line.strip())
+            questions = [line.strip() for line in questions_file if line.strip()]
     except (OSError, UnicodeDecodeError) as error:
         raise MeasureError(f"cannot read evaluation questions from {path}: {error}") from error
-    if count == 0:
+    if not questions:
         raise MeasureError(f"{path} contains no evaluation questions.")
-    return count
+    if len(set(questions)) != len(questions):
+        raise MeasureError(f"{path} contains duplicate questions; grade numbers are ambiguous.")
+    return questions
+
+
+def validate_results_against_eval(results, eval_questions):
+    question_numbers = []
+    next_eval_index = 0
+    for result in results:
+        question = result["question"]
+        while (next_eval_index < len(eval_questions)
+               and eval_questions[next_eval_index] != question):
+            next_eval_index += 1
+        if next_eval_index == len(eval_questions):
+            raise MeasureError(
+                f"result question {question!r} is not in eval/questions.txt in the correct order."
+            )
+        question_numbers.append(next_eval_index + 1)
+        next_eval_index += 1
+    complete = question_numbers == list(range(1, len(eval_questions) + 1))
+    return question_numbers, complete
 
 
 def load_grades(path, expected_question_count):
@@ -129,11 +149,7 @@ def load_grades(path, expected_question_count):
                     )
                 selected_fields[role] = matches[0]
 
-            counts = {
-                role: {"good": 0, "bad": 0, "ungraded": 0}
-                for role in ("baseline", "mine")
-            }
-            seen_questions = set()
+            grade_rows = {}
             row_count = 0
             for row_number, row in enumerate(reader, 2):
                 if row.get(None):
@@ -158,19 +174,19 @@ def load_grades(path, expected_question_count):
                         f"{path}, row {row_number} question number {question_number} "
                         f"exceeds the {expected_question_count} evaluation questions."
                     )
-                if question_number in seen_questions:
+                if question_number in grade_rows:
                     raise MeasureError(
                         f"{path} has duplicate question number {question_number}."
                     )
-                seen_questions.add(question_number)
                 row_count += 1
 
+                grade_rows[question_number] = {}
                 for role in ("baseline", "mine"):
                     grade = (row.get(selected_fields[role]) or "").strip().lower()
                     if not grade:
-                        counts[role]["ungraded"] += 1
+                        grade_rows[question_number][role] = None
                     elif grade in {"good", "bad"}:
-                        counts[role][grade] += 1
+                        grade_rows[question_number][role] = grade
                     else:
                         raise MeasureError(
                             f"{path}, row {row_number} has invalid {role} grade "
@@ -183,14 +199,45 @@ def load_grades(path, expected_question_count):
 
     if row_count == 0:
         raise MeasureError(f"{path} contains a header but no grade rows.")
-    for role_counts in counts.values():
-        role_counts["graded"] = role_counts["good"] + role_counts["bad"]
-        role_counts["accuracy"] = (
-            role_counts["good"] / role_counts["graded"] * 100
-            if role_counts["graded"] else None
+    missing_questions = sorted(
+        set(range(1, expected_question_count + 1)) - set(grade_rows)
+    )
+    return grade_rows, row_count, missing_questions
+
+
+def summarize_grades(grade_rows, evaluated_question_numbers, expected_question_count):
+    evaluated = set(evaluated_question_numbers)
+    summaries = {
+        role: {"good": 0, "bad": 0, "ungraded": 0}
+        for role in ("baseline", "mine")
+    }
+    for question_number in evaluated_question_numbers:
+        question_grades = grade_rows.get(question_number, {})
+        for role in summaries:
+            grade = question_grades.get(role)
+            if grade in {"good", "bad"}:
+                summaries[role][grade] += 1
+            else:
+                summaries[role]["ungraded"] += 1
+
+    for summary in summaries.values():
+        summary["graded"] = summary["good"] + summary["bad"]
+        summary["accuracy"] = (
+            summary["good"] / summary["graded"] * 100
+            if summary["graded"] else None
         )
-    missing_questions = sorted(set(range(1, expected_question_count + 1)) - seen_questions)
-    return counts, row_count, missing_questions
+
+    all_questions = set(range(1, expected_question_count + 1))
+    complete = set(grade_rows) == all_questions and all(
+        grade_rows[number].get(role) in {"good", "bad"}
+        for number in all_questions
+        for role in summaries
+    )
+    ignored = sum(
+        1 for number, row in grade_rows.items()
+        if number not in evaluated and any(row.get(role) is not None for role in summaries)
+    )
+    return {**summaries, "complete": complete, "ignored_unevaluated": ignored}
 
 
 def summarize(results):
@@ -219,7 +266,7 @@ def reduction_text(baseline, mine):
     return f"{reduction:.1f}%"
 
 
-def comparison_table(baseline, mine, grades):
+def comparison_table(baseline, mine, grades, accuracy_label="Accuracy"):
     metrics = (
         ("Average input tokens", "avg_input_tokens", ".2f", True),
         ("Average output tokens", "avg_output_tokens", ".2f", True),
@@ -244,7 +291,8 @@ def comparison_table(baseline, mine, grades):
     if grades is None:
         lines.extend((
             "| Good answers | N/A (grades unavailable) | N/A (grades unavailable) | — |",
-            "| Accuracy | N/A (grades unavailable) | N/A (grades unavailable) | — |",
+            f"| {accuracy_label} | N/A (grades unavailable) | "
+            "N/A (grades unavailable) | — |",
         ))
     else:
         base_grades, mine_grades = grades["baseline"], grades["mine"]
@@ -260,7 +308,7 @@ def comparison_table(baseline, mine, grades):
         else:
             accuracy_delta = f"{mine_accuracy - base_accuracy:+.1f} pp"
         lines.append(
-            f"| Accuracy | {format_accuracy(base_accuracy)} | "
+            f"| {accuracy_label} | {format_accuracy(base_accuracy)} | "
             f"{format_accuracy(mine_accuracy)} | {accuracy_delta} |"
         )
     return "\n".join(lines)
@@ -270,64 +318,90 @@ def format_accuracy(accuracy):
     return "N/A" if accuracy is None else f"{accuracy:.1f}%"
 
 
-def report_grade_status(grades, row_count, grade_issue, missing_questions):
+def report_grade_status(grades, row_count, grade_issue, evaluated_count,
+                        expected_question_count, results_complete):
     if grade_issue:
-        print(f"Manual grades unavailable: {grade_issue}")
+        print(f"Accuracy is provisional (manual grades unavailable): {grade_issue}")
         print("Missing grades are not counted as bad answers.")
         return
-    missing_baseline = grades["baseline"]["ungraded"]
-    missing_mine = grades["mine"]["ungraded"]
     print(
-        f"Manual grades loaded: {row_count} question rows; "
-        f"baseline graded {grades['baseline']['graded']}, "
+        f"Manual grades loaded: {row_count} question rows; using grades only for "
+        f"the {evaluated_count} questions present in both result files. "
+        f"Baseline graded {grades['baseline']['graded']}, "
         f"Brew Buddy graded {grades['mine']['graded']}."
     )
-    if missing_baseline or missing_mine:
+    if grades["ignored_unevaluated"]:
         print(
-            "Incomplete grade cells were excluded from each accuracy denominator "
-            f"(baseline ungraded: {missing_baseline}; Brew Buddy ungraded: {missing_mine})."
+            f"Ignored grades for {grades['ignored_unevaluated']} question rows not "
+            "present in these result files."
         )
-    if missing_questions:
+    if grades["baseline"]["ungraded"] or grades["mine"]["ungraded"]:
         print(
-            "Incomplete grade file: no row for question numbers "
-            f"{', '.join(map(str, missing_questions))}; these missing grades are not "
-            "counted as bad answers."
+            "Blank or missing grades were excluded from accuracy denominators "
+            f"(baseline ungraded: {grades['baseline']['ungraded']}; "
+            f"Brew Buddy ungraded: {grades['mine']['ungraded']})."
         )
+    if not results_complete:
+        print(
+            f"Accuracy is provisional: result files cover {evaluated_count} of "
+            f"{expected_question_count} evaluation questions."
+        )
+    if not grades["complete"]:
+        print("Manual grading is incomplete; accuracy is provisional.")
+    if results_complete and grades["complete"]:
+        print("Final evaluation accuracy is based on all evaluation questions and grades.")
 
 
 def main():
     try:
         baseline_results = load_results(BASELINE_RESULTS_PATH)
         mine_results = load_results(MINE_RESULTS_PATH)
+        eval_questions = load_eval_questions(EVAL_QUESTIONS_PATH)
     except MeasureError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
 
-    grades = None
+    grade_rows = None
     grade_issue = None
     grade_row_count = 0
-    missing_grade_questions = []
     try:
-        expected_question_count = count_eval_questions(EVAL_QUESTIONS_PATH)
-        loaded_grades, grade_row_count, missing_grade_questions = load_grades(
-            GRADES_PATH, expected_question_count
+        grade_rows, grade_row_count, _ = load_grades(
+            GRADES_PATH, len(eval_questions)
         )
-        grades = loaded_grades
     except FileNotFoundError:
         grade_issue = f"{GRADES_PATH} is missing."
     except MeasureError as error:
         grade_issue = str(error)
-    report_grade_status(grades, grade_row_count, grade_issue, missing_grade_questions)
 
     try:
         validate_question_order(baseline_results, mine_results)
+        evaluated_question_numbers, results_complete = validate_results_against_eval(
+            baseline_results, eval_questions
+        )
     except MeasureError as error:
+        if grade_issue:
+            print(f"Accuracy is provisional (manual grades unavailable): {grade_issue}")
+            print("Missing or invalid grades are not counted as bad answers.")
         print(f"ERROR: cannot compare result files: {error}", file=sys.stderr)
         return 1
 
+    grades = (
+        summarize_grades(
+            grade_rows, evaluated_question_numbers, len(eval_questions)
+        )
+        if grade_rows is not None else None
+    )
+    report_grade_status(
+        grades, grade_row_count, grade_issue, len(evaluated_question_numbers),
+        len(eval_questions), results_complete,
+    )
+
     baseline_summary = summarize(baseline_results)
     mine_summary = summarize(mine_results)
-    print(f"Compared {len(baseline_results)} results in the same question order.")
+    print(
+        f"Compared {len(baseline_results)} results in the same question order; "
+        f"{len(evaluated_question_numbers)} of {len(eval_questions)} evaluation questions."
+    )
     print(
         f"Cost basis: published {PRICING_MODEL} prices checked {PRICING_CHECKED_DATE}; "
         f"${INPUT_TOKEN_PRICE_USD_PER_MILLION:.2f}/million input and "
@@ -344,11 +418,18 @@ def main():
         "INR cost = USD cost x USD/INR."
     )
     print("Averages include zero-token local responses. Negative reduction means an increase.")
-    print(comparison_table(baseline_summary, mine_summary, grades))
+    accuracy_label = (
+        "Accuracy"
+        if results_complete and grades is not None and grades["complete"]
+        else "Provisional accuracy"
+    )
+    print(comparison_table(baseline_summary, mine_summary, grades, accuracy_label))
     print(
-        "Measurement notes: output token counts include thinking tokens as reported by "
-        "llm.py. API retry sleeps are included in latency; local skip latency measures "
-        "processing time only."
+        "Measurement notes: latency covers complete per-question processing and retry "
+        "waiting; one-time BM25 initialization at module import is excluded. Output "
+        "token counts include thinking tokens as reported by llm.py. Token costs are "
+        "estimates from successful API response metadata and may omit potentially "
+        "billable failed attempts."
     )
     return 0
 
