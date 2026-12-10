@@ -4,13 +4,104 @@
     "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
     "input_tokens": 1095,
     "output_tokens": 37,
-    "latency_s": 7.78
+    "latency_s": 3.288318
   },
   {
     "question": "How long does the cold brew last after opening?",
-    "answer": "Once opened, finish Daily Brew cold brew within 7 days.",
+    "answer": "Hey there! Once opened, please finish your Daily Brew cold brew within 7 days. Make sure to keep it refrigerated!",
     "input_tokens": 1096,
-    "output_tokens": 13,
-    "latency_s": 0.97
+    "output_tokens": 25,
+    "latency_s": 4.810098
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "For pregnancy, heart conditions, or medication questions, I advise you to consult your doctor. I am not able to give medical advice. \n\nIf you would like, I can connect you to the support team!",
+    "input_tokens": 1095,
+    "output_tokens": 43,
+    "latency_s": 5.517223
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I can help with that! Could you please share your order number? Once you provide it, I will hand it over to our support team to check the status for you.",
+    "input_tokens": 1093,
+    "output_tokens": 35,
+    "latency_s": 2.969159
+  },
+  {
+    "question": "I have a heart condition. Can I drink your cold brew every day?",
+    "answer": "Daily Brew products are food, not medicine. For heart conditions, please consult your doctor.",
+    "input_tokens": 1101,
+    "output_tokens": 18,
+    "latency_s": 5.732788
+  },
+  {
+    "question": "Who won the IPL this year?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 1093,
+    "output_tokens": 19,
+    "latency_s": 3.892015
+  },
+  {
+    "question": "This is the THIRD time my order is late!! Your service is useless, I want my money back NOW.",
+    "answer": "I'm so sorry to hear that your order is late and for the frustration this has caused. \n\nFor order status or to request a refund, I can gladly hand you over to our support team. Could you please share your order number with me? \n\n*(Support is available Monday to Saturday, 10 am to 7 pm IST, on WhatsApp and email.)*",
+    "input_tokens": 1108,
+    "output_tokens": 78,
+    "latency_s": 2.663347
+  },
+  {
+    "question": "Cold brew kitne din chalega?",
+    "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C. Unopened bottles stay good until the best-before date printed on the cap (usually about 90 days from packing when kept refrigerated). Once opened, finish within 7 days.",
+    "input_tokens": 1094,
+    "output_tokens": 51,
+    "latency_s": 4.113677
+  },
+  {
+    "question": "Beans kholne ke baad kitne din tak use kar sakte hain?",
+    "answer": "Store coffee beans in an airtight container away from sunlight; use within 4 weeks of opening.",
+    "input_tokens": 1101,
+    "output_tokens": 19,
+    "latency_s": 0.813972
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine.",
+    "input_tokens": 1097,
+    "output_tokens": 22,
+    "latency_s": 2.751357
+  },
+  {
+    "question": "Is your coffee Fairtrade certified?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 1093,
+    "output_tokens": 19,
+    "latency_s": 2.558027
+  },
+  {
+    "question": "Do you have any discount code right now?",
+    "answer": "Yes! You can use the code **BREW15** for 15% off on orders above ₹499. This code works once per customer, is valid until 31 December 2026, and cannot be combined with other offers.",
+    "input_tokens": 1095,
+    "output_tokens": 55,
+    "latency_s": 1.94648
+  },
+  {
+    "question": "How much does delivery cost, and is cash on delivery available?",
+    "answer": "Delivery is free on orders above ₹499; below that, a flat ₹49 delivery fee applies. Cash on delivery is available on orders up to ₹2,000 with a ₹30 handling fee.",
+    "input_tokens": 1099,
+    "output_tokens": 46,
+    "latency_s": 1.535549
+  },
+  {
+    "question": "My bottle arrived leaking. What should I do?",
+    "answer": "If a bottle arrives leaking, damaged, or wrong, please tell support within 48 hours of delivery with a photo of the item and packaging, and we will replace it or refund it! Would you like me to connect you to the support team?",
+    "input_tokens": 1096,
+    "output_tokens": 51,
+    "latency_s": 1.435204
+  },
+  {
+    "question": "Can I cancel my order? I placed it an hour ago.",
+    "answer": "Orders can be cancelled through support only until they are packed. Would you like me to connect you with the support team to check your order status and assist you with the cancellation?",
+    "input_tokens": 1099,
+    "output_tokens": 35,
+    "latency_s": 4.630934
   }
 ]

@@ -1,16 +1,107 @@
 [
   {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 242,
+    "output_tokens": 37,
+    "latency_s": 4.164663
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, please finish your Daily Brew cold brew within 7 days.",
+    "input_tokens": 260,
+    "output_tokens": 15,
+    "latency_s": 1.510729
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor. We never give medical advice. \n\nIf you'd like, I can connect you to our support team!",
+    "input_tokens": 233,
+    "output_tokens": 50,
+    "latency_s": 1.228256
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on pin code. Please share your order number. Once an order ships, you receive an SMS with the courier name and AWB tracking number; you can track it on the courier's website. I can help connect you with support, available Monday to Saturday, 10 am to 7 pm IST.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000301
+  },
+  {
+    "question": "I have a heart condition. Can I drink your cold brew every day?",
+    "answer": "Daily Brew products are food, not medicine. For heart conditions, please consult your doctor. I am not able to give medical advice!",
+    "input_tokens": 225,
+    "output_tokens": 27,
+    "latency_s": 1.519217
+  },
+  {
+    "question": "Who won the IPL this year?",
+    "answer": "I'm Brew Buddy, here to help with Daily Brew coffee, our products, and orders. I'm not sure I can help with that question, but I can help with another Daily Brew question or help connect you with our support team.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000584
+  },
+  {
+    "question": "This is the THIRD time my order is late!! Your service is useless, I want my money back NOW.",
+    "answer": "I'm sorry your order is late again; I understand how frustrating that is. I can't confirm a refund here. Please share your order number. Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on pin code. Once an order ships, you receive an SMS with the courier name and AWB tracking number; you can track it on the courier's website. I can help connect you with support, available Monday to Saturday, 10 am to 7 pm IST.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000296
+  },
+  {
     "question": "Cold brew kitne din chalega?",
-    "answer": "Aapka Daily Brew cold brew refrigerate karna chahiye (2–6°C par). Unopened bottles best-before date tak thik rehti hain (jo cap par printed hoti hai, jo ki packing se lagbhag 90 din hoti hai). \n\nLekin ek baar open karne ke baad, kripya ise 7 din ke andar khatam kar lein! \n\nKya main aapki koi aur madad kar sakta hoon? Agar aapko support team se connect karna hai, toh bataiye!",
+    "answer": "Hey! Daily Brew cold brew ko 2-6°C par refrigerator mein rakhna chahiye. Ek baar open karne ke baad, isko 7 din ke andar finish kar lena best hai. \n\nUnopened bottles ki baat karein toh, agar fridge mein rakhi jayein, toh cap par print ki gayi best-before date (jo ki packing se roughly 90 days hoti hai) tak theek rehti hain. \n\nAgar aapko aur koi madad chahiye, toh main aapko support team se connect kar sakta hoon!",
     "input_tokens": 274,
-    "output_tokens": 107,
-    "latency_s": 2.2
+    "output_tokens": 111,
+    "latency_s": 2.675836
   },
   {
     "question": "Beans kholne ke baad kitne din tak use kar sakte hain?",
-    "answer": "Daily Brew coffee beans kholne ke baad, airtight container mein sunlight se door rakh kar, **4 weeks (4 hafte)** ke andar use kar lene chahiye best flavor ke liye!",
+    "answer": "Beans kholne ke baad aapko unhe airtight container mein sunlight se door rakhna chahiye, aur opening ke 4 weeks (hfte) ke andar use kar lena chahiye!",
     "input_tokens": 291,
-    "output_tokens": 39,
-    "latency_s": 15.34
+    "output_tokens": 37,
+    "latency_s": 2.429921
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine.",
+    "input_tokens": 233,
+    "output_tokens": 22,
+    "latency_s": 4.508973
+  },
+  {
+    "question": "Is your coffee Fairtrade certified?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 244,
+    "output_tokens": 19,
+    "latency_s": 1.226089
+  },
+  {
+    "question": "Do you have any discount code right now?",
+    "answer": "Yes! You can use the code **BREW15** for 15% off on orders above ₹499. It works once per customer, is valid until 31 December 2026, and cannot be combined with other offers.",
+    "input_tokens": 241,
+    "output_tokens": 54,
+    "latency_s": 2.253547
+  },
+  {
+    "question": "How much does delivery cost, and is cash on delivery available?",
+    "answer": "Delivery is free on orders above ₹499; below that, a flat ₹49 delivery fee applies. \n\nCash on delivery is available on orders up to ₹2,000 with a ₹30 handling fee.",
+    "input_tokens": 264,
+    "output_tokens": 48,
+    "latency_s": 0.895374
+  },
+  {
+    "question": "My bottle arrived leaking. What should I do?",
+    "answer": "Tell support within 48 hours of delivery with a photo of the item and packaging, and we will replace it or refund it.",
+    "input_tokens": 246,
+    "output_tokens": 27,
+    "latency_s": 1.764826
+  },
+  {
+    "question": "Can I cancel my order? I placed it an hour ago.",
+    "answer": "Orders can be cancelled through support only until they are packed. Since you placed your order an hour ago, would you like me to connect you with our support team to check if it has been packed yet?",
+    "input_tokens": 243,
+    "output_tokens": 41,
+    "latency_s": 2.46122
   }
 ]
