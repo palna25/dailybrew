@@ -43,3 +43,8 @@ Need from others: none.
 Done: Reviewed the order router against four new edge cases. Added leaking-product exclusion, recognized the normalized Where's contraction, and separated generic anger empathy from repeat-delay wording. Re-ran the new cases, prior positive/negative routes, questions 4 and 7, and medical-priority check locally with Gemini mocked.
 Unfinished: Low-score fallback and Hinglish handling remain unimplemented.
 Need from others: none.
+
+## part-b 2026-12-10 22:34
+Done: Implemented BM25_SCORE_THRESHOLD=1.0 with a predefined Daily Brew scope fallback. Reused one score calculation for ranking and thresholding; low-score fallback records zero tokens and local latency. Gemini-mocked checks passed for Q6, Q8/Q9/Q11/Q12, Hello/Coffee, medical safety (including a sub-threshold health query), and order-status routing.
+Unfinished: Hinglish handling remains unimplemented; tokenizer unchanged.
+Need from others: none.

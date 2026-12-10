@@ -9,6 +9,8 @@ from rank_bm25 import BM25Okapi
 
 from llm import call_llm
 
+BM25_SCORE_THRESHOLD = 1.0
+
 
 def tokenize(text):
     return re.findall(r"\w+", text.lower())
@@ -116,9 +118,14 @@ FRUSTRATED_ORDER_STATUS_RESPONSE = (
     "I'm sorry your order is late; I understand how frustrating that is. "
     + ORDER_STATUS_RESPONSE
 )
+LOW_SCORE_RESPONSE = (
+    "I'm Brew Buddy, here to help with Daily Brew coffee, our products, and "
+    "orders. I'm not sure I can help with that question, but I can help with "
+    "another Daily Brew question or help connect you with our support team."
+)
 
 
-def retrieve(question, limit=3):
+def retrieve_with_score(question, limit=3):
     scores = BM25.get_scores(tokenize(question))
     ranked_indexes = sorted(
         range(len(KB_ENTRIES)), key=lambda index: scores[index], reverse=True
@@ -128,6 +135,11 @@ def retrieve(question, limit=3):
         entry["id"] != SAFETY_ENTRY["id"] for entry in entries
     ):
         entries[-1] = SAFETY_ENTRY
+    return entries, max(scores, default=0.0)
+
+
+def retrieve(question, limit=3):
+    entries, _ = retrieve_with_score(question, limit)
     return entries
 
 
@@ -143,7 +155,8 @@ KNOWLEDGE BASE:
 
 def answer(question):
     local_start = time.perf_counter()
-    if not HEALTH_TERMS.intersection(tokenize(question)) and is_order_status_request(question):
+    health_question = bool(HEALTH_TERMS.intersection(tokenize(question)))
+    if not health_question and is_order_status_request(question):
         if is_angry_or_refund_delay(question):
             text = (
                 EMPATHETIC_ORDER_STATUS_RESPONSE
@@ -161,7 +174,18 @@ def answer(question):
         }
         return result, ["kb-004", "kb-017"]
 
-    entries = retrieve(question)
+    entries, best_score = retrieve_with_score(question)
+    # Keep the safety entry available for health questions even when BM25 is weak.
+    if not health_question and best_score < BM25_SCORE_THRESHOLD:
+        result = {
+            "question": question,
+            "answer": LOW_SCORE_RESPONSE,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_s": round(time.perf_counter() - local_start, 6),
+        }
+        return result, []
+
     kb = "\n".join(
         f"id: {entry['id']}\ntopic: {entry['topic']}\ntext: {entry['text']}"
         for entry in entries
