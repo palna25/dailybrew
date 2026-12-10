@@ -23,3 +23,8 @@ Need from others: none.
 Done: baseline.py now writes results_baseline.json as UTF-8 using a context manager. Locally verified serialization of ?, °, and an en dash without API calls; reran --limit 2 and verified valid UTF-8 JSON with exactly two API results.
 Unfinished: Task 2 has not started.
 Need from others: none.
+
+## part-b 2026-12-10 22:11
+Done: Added brewbuddy.py with Step 1 BM25 retrieval of the top 3 KB entries and baseline-compatible UTF-8 results output. Ran the first two eval questions; actual usage and latency are in results_mine.json.
+Unfinished: Later Brew Buddy optimizations have not started.
+Need from others: none.
