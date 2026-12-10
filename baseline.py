@@ -1,4 +1,5 @@
 # baseline.py: the naive version. Sends the WHOLE knowledge base every time.
+import argparse
 import glob, time, json
 from llm import call_llm  # provider plugged in via llm.py (Gemini)
 
@@ -30,7 +31,14 @@ def answer(question):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, help="run only the first N questions")
+    args = parser.parse_args()
+
     questions = [q.strip() for q in open("eval/questions.txt", encoding="utf-8") if q.strip()]
+    if args.limit is not None:
+        questions = questions[:args.limit]
     results = [answer(q) for q in questions]
-    json.dump(results, open("results_baseline.json", "w"), indent=2, ensure_ascii=False)
+    with open("results_baseline.json", "w", encoding="utf-8") as output_file:
+        json.dump(results, output_file, indent=2, ensure_ascii=False)
     print("done:", len(results), "questions")

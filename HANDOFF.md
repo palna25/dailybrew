@@ -13,3 +13,13 @@ Need from others: ...
 Done: repo skeleton created from starter pack. Nothing implemented yet.
 Unfinished: everything. Next up: Codex runs baseline on 2 questions; Antigravity starts Part C.
 Need from others: none yet.
+
+## part-b 2026-12-10 22:30
+Done: Added optional --limit N to baseline.py and ran python baseline.py --limit 2; results_baseline.json contains API-reported token counts for 2 questions.
+Unfinished: Part B task 1 complete; no other Part B work started.
+Need from others: none.
+
+## part-b 2026-12-10 23:10
+Done: baseline.py now writes results_baseline.json as UTF-8 using a context manager. Locally verified serialization of ?, °, and an en dash without API calls; reran --limit 2 and verified valid UTF-8 JSON with exactly two API results.
+Unfinished: Task 2 has not started.
+Need from others: none.
