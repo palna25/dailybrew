@@ -48,3 +48,8 @@ Need from others: none.
 Done: Implemented BM25_SCORE_THRESHOLD=1.0 with a predefined Daily Brew scope fallback. Reused one score calculation for ranking and thresholding; low-score fallback records zero tokens and local latency. Gemini-mocked checks passed for Q6, Q8/Q9/Q11/Q12, Hello/Coffee, medical safety (including a sub-threshold health query), and order-status routing.
 Unfinished: Hinglish handling remains unimplemented; tokenizer unchanged.
 Need from others: none.
+
+## part-b 2026-12-10 22:41
+Done: Added a small Roman-Hindi phrase map that appends English retrieval hints while preserving original question text and product terms. Hinglish turns receive a Roman-script response instruction; the original question is still sent to Gemini. Local score, English, health-safety, order-status, and mock-path checks passed. Ran only Q8 and Q9; results_mine.json contains two valid UTF-8 records with the existing fields and API token counts.
+Unfinished: Caching, model switching, and measure.py remain unimplemented.
+Need from others: none.

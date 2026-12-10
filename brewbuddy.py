@@ -16,6 +16,23 @@ def tokenize(text):
     return re.findall(r"\w+", text.lower())
 
 
+def contains_phrase(text, phrase):
+    return re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", text.lower()) is not None
+
+
+def expand_hinglish_query(question):
+    additions = []
+    health_phrase_found = False
+    normalized = question.lower()
+    for phrase, english_hint in HINGLISH_EXPANSIONS.items():
+        if contains_phrase(normalized, phrase):
+            additions.append(english_hint)
+            if phrase in HINGLISH_HEALTH_PHRASES:
+                health_phrase_found = True
+    expanded = " ".join([question, *dict.fromkeys(additions)])
+    return expanded, bool(additions), health_phrase_found
+
+
 def load_kb_entries():
     entries = []
     for path in sorted(glob.glob("kb/*")):
@@ -43,6 +60,34 @@ HEALTH_TERMS = {
     "health", "heart", "medical", "medication", "medications", "medicine",
     "medicines", "meds", "pregnancy", "pregnant", "pressure", "safe",
     "safety", "symptom", "symptoms",
+}
+HINGLISH_EXPANSIONS = {
+    "kitne din": "how many days",
+    "kitna": "how much",
+    "kitni": "how much",
+    "chalega": "last",
+    "chalegi": "last",
+    "kholne ke baad": "after opening",
+    "khulne ke baad": "after opening",
+    "ke baad": "after",
+    "use kar sakte hain": "can use",
+    "peena": "drink",
+    "peene": "drink",
+    "pi sakte hain": "can drink",
+    "garbhvati": "pregnancy health",
+    "garbhavastha": "pregnancy health",
+    "garbh mein": "pregnancy health",
+    "dil ki bimari": "heart condition health",
+    "dawai": "medication health",
+    "sehat": "health",
+    "kab tak": "when how long",
+    "lagte hain": "does it take",
+    "lagenge": "will take",
+    "pahunchegi": "arrive",
+}
+HINGLISH_HEALTH_PHRASES = {
+    "garbhvati", "garbhavastha", "garbh mein", "dil ki bimari", "dawai",
+    "sehat",
 }
 ORDER_STATUS_TERMS = {
     "status", "track", "tracking", "check", "update", "shipped", "dispatch",
@@ -123,6 +168,10 @@ LOW_SCORE_RESPONSE = (
     "orders. I'm not sure I can help with that question, but I can help with "
     "another Daily Brew question or help connect you with our support team."
 )
+HINGLISH_INSTRUCTION = (
+    "The customer asked in Hinglish. Respond naturally in Hinglish using "
+    "Roman script."
+)
 
 
 def retrieve_with_score(question, limit=3):
@@ -155,7 +204,8 @@ KNOWLEDGE BASE:
 
 def answer(question):
     local_start = time.perf_counter()
-    health_question = bool(HEALTH_TERMS.intersection(tokenize(question)))
+    expanded_query, is_hinglish, hinglish_health = expand_hinglish_query(question)
+    health_question = bool(HEALTH_TERMS.intersection(tokenize(question))) or hinglish_health
     if not health_question and is_order_status_request(question):
         if is_angry_or_refund_delay(question):
             text = (
@@ -174,7 +224,7 @@ def answer(question):
         }
         return result, ["kb-004", "kb-017"]
 
-    entries, best_score = retrieve_with_score(question)
+    entries, best_score = retrieve_with_score(expanded_query)
     # Keep the safety entry available for health questions even when BM25 is weak.
     if not health_question and best_score < BM25_SCORE_THRESHOLD:
         result = {
@@ -190,8 +240,11 @@ def answer(question):
         f"id: {entry['id']}\ntopic: {entry['topic']}\ntext: {entry['text']}"
         for entry in entries
     )
+    system_prompt = SYSTEM_PROMPT.format(kb=kb)
+    if is_hinglish:
+        system_prompt += "\n" + HINGLISH_INSTRUCTION
     start = time.time()
-    text, tok_in, tok_out = call_llm(SYSTEM_PROMPT.format(kb=kb), question)
+    text, tok_in, tok_out = call_llm(system_prompt, question)
     result = {
         "question": question,
         "answer": text,

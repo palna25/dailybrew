@@ -1,16 +1,16 @@
 [
   {
-    "question": "My order hasn't arrived.",
-    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on pin code. Please share your order number. Once an order ships, you receive an SMS with the courier name and AWB tracking number; you can track it on the courier's website. I can help connect you with support, available Monday to Saturday, 10 am to 7 pm IST.",
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "latency_s": 3.3e-05
+    "question": "Cold brew kitne din chalega?",
+    "answer": "Aapka Daily Brew cold brew refrigerate karna chahiye (2–6°C par). Unopened bottles best-before date tak thik rehti hain (jo cap par printed hoti hai, jo ki packing se lagbhag 90 din hoti hai). \n\nLekin ek baar open karne ke baad, kripya ise 7 din ke andar khatam kar lein! \n\nKya main aapki koi aur madad kar sakta hoon? Agar aapko support team se connect karna hai, toh bataiye!",
+    "input_tokens": 274,
+    "output_tokens": 107,
+    "latency_s": 2.2
   },
   {
-    "question": "This is the THIRD time my order is late!! Your service is useless, I want my money back NOW.",
-    "answer": "I'm sorry your order is late again; I understand how frustrating that is. I can't confirm a refund here. Please share your order number. Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on pin code. Once an order ships, you receive an SMS with the courier name and AWB tracking number; you can track it on the courier's website. I can help connect you with support, available Monday to Saturday, 10 am to 7 pm IST.",
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "latency_s": 4.3e-05
+    "question": "Beans kholne ke baad kitne din tak use kar sakte hain?",
+    "answer": "Daily Brew coffee beans kholne ke baad, airtight container mein sunlight se door rakh kar, **4 weeks (4 hafte)** ke andar use kar lene chahiye best flavor ke liye!",
+    "input_tokens": 291,
+    "output_tokens": 39,
+    "latency_s": 15.34
   }
 ]
