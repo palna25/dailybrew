@@ -1,16 +1,16 @@
 [
   {
-    "question": "How do I make cold brew at home?",
-    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
-    "input_tokens": 242,
-    "output_tokens": 37,
-    "latency_s": 10.32
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor. We never give medical advice. \n\nIf you have any other questions, I can also connect you to our support team!",
+    "input_tokens": 233,
+    "output_tokens": 52,
+    "latency_s": 11.23
   },
   {
-    "question": "How long does the cold brew last after opening?",
-    "answer": "Once opened, finish the cold brew within 7 days.",
-    "input_tokens": 260,
-    "output_tokens": 12,
-    "latency_s": 8.18
+    "question": "I have a heart condition. Can I drink your cold brew every day?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor. \n\nIf you'd like, I can connect you to the support team!",
+    "input_tokens": 225,
+    "output_tokens": 44,
+    "latency_s": 7.66
   }
 ]

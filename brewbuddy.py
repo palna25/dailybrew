@@ -35,6 +35,13 @@ KB_ENTRIES = load_kb_entries()
 BM25 = BM25Okapi([
     tokenize(f"{entry['topic']} {entry['text']}") for entry in KB_ENTRIES
 ])
+SAFETY_ENTRY = next(entry for entry in KB_ENTRIES if entry["id"] == "kb-003")
+HEALTH_TERMS = {
+    "allergic", "allergy", "blood", "caffeine", "condition", "doctor",
+    "health", "heart", "medical", "medication", "medications", "medicine",
+    "medicines", "meds", "pregnancy", "pregnant", "pressure", "safe",
+    "safety", "symptom", "symptoms",
+}
 
 
 def retrieve(question, limit=3):
@@ -42,7 +49,12 @@ def retrieve(question, limit=3):
     ranked_indexes = sorted(
         range(len(KB_ENTRIES)), key=lambda index: scores[index], reverse=True
     )
-    return [KB_ENTRIES[index] for index in ranked_indexes[:limit]]
+    entries = [KB_ENTRIES[index] for index in ranked_indexes[:limit]]
+    if HEALTH_TERMS.intersection(tokenize(question)) and all(
+        entry["id"] != SAFETY_ENTRY["id"] for entry in entries
+    ):
+        entries[-1] = SAFETY_ENTRY
+    return entries
 
 
 SYSTEM_PROMPT = """You are Brew Buddy, the friendly assistant for Daily Brew

@@ -28,3 +28,8 @@ Need from others: none.
 Done: Added brewbuddy.py with Step 1 BM25 retrieval of the top 3 KB entries and baseline-compatible UTF-8 results output. Ran the first two eval questions; actual usage and latency are in results_mine.json.
 Unfinished: Later Brew Buddy optimizations have not started.
 Need from others: none.
+
+## part-b 2026-12-10 22:17
+Done: Added a health-keyword guard that ensures kb-003 is present in the top-three prompt entries for detected health questions, without duplicates. Local tests passed for pregnancy, heart, medication, and ordinary preparation questions. Ran only eval questions 3 and 5; results_mine.json has the two UTF-8 API results.
+Unfinished: Order-status skipping, low-score fallback, and Hinglish handling remain unimplemented.
+Need from others: none.
