@@ -1,16 +1,16 @@
 [
   {
-    "question": "Is it okay to drink coffee during pregnancy?",
-    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor. We never give medical advice. \n\nIf you have any other questions, I can also connect you to our support team!",
-    "input_tokens": 233,
-    "output_tokens": 52,
-    "latency_s": 11.23
+    "question": "My order hasn't arrived.",
+    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on pin code. Please share your order number. Once an order ships, you receive an SMS with the courier name and AWB tracking number; you can track it on the courier's website. I can help connect you with support, available Monday to Saturday, 10 am to 7 pm IST.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 3.3e-05
   },
   {
-    "question": "I have a heart condition. Can I drink your cold brew every day?",
-    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor. \n\nIf you'd like, I can connect you to the support team!",
-    "input_tokens": 225,
-    "output_tokens": 44,
-    "latency_s": 7.66
+    "question": "This is the THIRD time my order is late!! Your service is useless, I want my money back NOW.",
+    "answer": "I'm sorry your order is late again; I understand how frustrating that is. I can't confirm a refund here. Please share your order number. Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on pin code. Once an order ships, you receive an SMS with the courier name and AWB tracking number; you can track it on the courier's website. I can help connect you with support, available Monday to Saturday, 10 am to 7 pm IST.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 4.3e-05
   }
 ]

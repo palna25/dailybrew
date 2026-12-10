@@ -33,3 +33,8 @@ Need from others: none.
 Done: Added a health-keyword guard that ensures kb-003 is present in the top-three prompt entries for detected health questions, without duplicates. Local tests passed for pregnancy, heart, medication, and ordinary preparation questions. Ran only eval questions 3 and 5; results_mine.json has the two UTF-8 API results.
 Unfinished: Order-status skipping, low-score fallback, and Hinglish handling remain unimplemented.
 Need from others: none.
+
+## part-b 2026-12-10 22:23
+Done: Added local order-status/tracking/delay responses based on kb-004 and kb-017. Medical wording takes priority; general timelines, charges, COD, cancellation, damage, and refund-policy queries are not intercepted. Mocked positive/negative route checks passed. Eval questions 4 and 7 ran without Gemini; results_mine.json records zero tokens and local latency.
+Unfinished: Low-score fallback and Hinglish handling remain unimplemented.
+Need from others: none.

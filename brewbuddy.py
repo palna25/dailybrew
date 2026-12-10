@@ -42,6 +42,69 @@ HEALTH_TERMS = {
     "medicines", "meds", "pregnancy", "pregnant", "pressure", "safe",
     "safety", "symptom", "symptoms",
 }
+ORDER_STATUS_TERMS = {
+    "status", "track", "tracking", "check", "update", "shipped", "dispatch",
+    "dispatched", "arrived", "delivered", "late", "delayed", "overdue",
+    "received",
+}
+EXCLUDED_ORDER_TOPICS = {
+    "cancel", "cancellation", "cod", "damage", "damaged", "broken",
+    "defective", "charge", "charges", "fee", "fees", "cost", "policy",
+}
+
+
+def is_order_status_request(question):
+    words = set(tokenize(question))
+    if words.intersection(EXCLUDED_ORDER_TOPICS):
+        return False
+
+    text = " ".join(tokenize(question))
+    has_customer_order = any(phrase in text for phrase in (
+        "my order", "our order", "this order", "order number", "order id",
+        "my shipment", "my package", "my parcel", "my delivery",
+    )) or re.search(r"\border\s*(?:#|number\s*)?\d+\b", text)
+    has_delay = any(phrase in text for phrase in (
+        "not arrived", "hasnt arrived", "not delivered", "hasnt been delivered",
+        "still waiting", "taking too long", "late", "delayed", "overdue",
+    ))
+    has_status_intent = bool(words.intersection(ORDER_STATUS_TERMS)) or any(
+        phrase in text for phrase in ("where is", "what happened to")
+    )
+
+    # Generic delivery information is not a lookup for a customer's order.
+    if not has_customer_order:
+        return False
+    if "refund policy" in text or "refund process" in text:
+        return False
+    return has_status_intent or has_delay
+
+
+def is_angry_or_refund_delay(question):
+    words = set(tokenize(question))
+    text = " ".join(tokenize(question))
+    angry = words.intersection({
+        "angry", "frustrated", "upset", "useless", "ridiculous", "disappointed",
+    }) or "third time" in text or "money back" in text
+    refund = "refund" in words or "money back" in text
+    delay = words.intersection({"late", "delayed", "overdue"}) or "not arrived" in text
+    return bool(angry or (refund and delay))
+
+
+ORDER_STATUS_RESPONSE = (
+    "Orders ship in 1–2 business days, and delivery takes 3–7 business days "
+    "depending on pin code. Please share your order number. Once an order "
+    "ships, you receive an SMS with the courier name and AWB tracking number; "
+    "you can track it on the courier's website. I can help connect you with "
+    "support, available Monday to Saturday, 10 am to 7 pm IST."
+)
+EMPATHETIC_ORDER_STATUS_RESPONSE = (
+    "I'm sorry your order is late again; I understand how frustrating that is. "
+    "I can't confirm a refund here. Please share your order number. Orders "
+    "ship in 1–2 business days, and delivery takes 3–7 business days depending "
+    "on pin code. Once an order ships, you receive an SMS with the courier name "
+    "and AWB tracking number; you can track it on the courier's website. I can "
+    "help connect you with support, available Monday to Saturday, 10 am to 7 pm IST."
+)
 
 
 def retrieve(question, limit=3):
@@ -68,6 +131,22 @@ KNOWLEDGE BASE:
 
 
 def answer(question):
+    local_start = time.perf_counter()
+    if not HEALTH_TERMS.intersection(tokenize(question)) and is_order_status_request(question):
+        text = (
+            EMPATHETIC_ORDER_STATUS_RESPONSE
+            if is_angry_or_refund_delay(question)
+            else ORDER_STATUS_RESPONSE
+        )
+        result = {
+            "question": question,
+            "answer": text,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_s": round(time.perf_counter() - local_start, 6),
+        }
+        return result, ["kb-004", "kb-017"]
+
     entries = retrieve(question)
     kb = "\n".join(
         f"id: {entry['id']}\ntopic: {entry['topic']}\ntext: {entry['text']}"
