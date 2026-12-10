@@ -48,8 +48,9 @@ ORDER_STATUS_TERMS = {
     "received",
 }
 EXCLUDED_ORDER_TOPICS = {
-    "cancel", "cancellation", "cod", "damage", "damaged", "broken",
-    "defective", "charge", "charges", "fee", "fees", "cost", "policy",
+    "cancel", "cancellation", "cod", "damage", "damaged", "broken", "leak",
+    "leaking", "defective", "charge", "charges", "fee", "fees", "cost",
+    "policy",
 }
 
 
@@ -68,7 +69,8 @@ def is_order_status_request(question):
         "still waiting", "taking too long", "late", "delayed", "overdue",
     ))
     has_status_intent = bool(words.intersection(ORDER_STATUS_TERMS)) or any(
-        phrase in text for phrase in ("where is", "what happened to")
+        phrase in text
+        for phrase in ("where is", "where s my order", "what happened to")
     )
 
     # Generic delivery information is not a lookup for a customer's order.
@@ -90,6 +92,11 @@ def is_angry_or_refund_delay(question):
     return bool(angry or (refund and delay))
 
 
+def is_repeated_delay(question):
+    text = " ".join(tokenize(question))
+    return any(phrase in text for phrase in ("third time", "again", "another time"))
+
+
 ORDER_STATUS_RESPONSE = (
     "Orders ship in 1–2 business days, and delivery takes 3–7 business days "
     "depending on pin code. Please share your order number. Once an order "
@@ -104,6 +111,10 @@ EMPATHETIC_ORDER_STATUS_RESPONSE = (
     "on pin code. Once an order ships, you receive an SMS with the courier name "
     "and AWB tracking number; you can track it on the courier's website. I can "
     "help connect you with support, available Monday to Saturday, 10 am to 7 pm IST."
+)
+FRUSTRATED_ORDER_STATUS_RESPONSE = (
+    "I'm sorry your order is late; I understand how frustrating that is. "
+    + ORDER_STATUS_RESPONSE
 )
 
 
@@ -133,11 +144,14 @@ KNOWLEDGE BASE:
 def answer(question):
     local_start = time.perf_counter()
     if not HEALTH_TERMS.intersection(tokenize(question)) and is_order_status_request(question):
-        text = (
-            EMPATHETIC_ORDER_STATUS_RESPONSE
-            if is_angry_or_refund_delay(question)
-            else ORDER_STATUS_RESPONSE
-        )
+        if is_angry_or_refund_delay(question):
+            text = (
+                EMPATHETIC_ORDER_STATUS_RESPONSE
+                if is_repeated_delay(question)
+                else FRUSTRATED_ORDER_STATUS_RESPONSE
+            )
+        else:
+            text = ORDER_STATUS_RESPONSE
         result = {
             "question": question,
             "answer": text,

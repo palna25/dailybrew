@@ -38,3 +38,8 @@ Need from others: none.
 Done: Added local order-status/tracking/delay responses based on kb-004 and kb-017. Medical wording takes priority; general timelines, charges, COD, cancellation, damage, and refund-policy queries are not intercepted. Mocked positive/negative route checks passed. Eval questions 4 and 7 ran without Gemini; results_mine.json records zero tokens and local latency.
 Unfinished: Low-score fallback and Hinglish handling remain unimplemented.
 Need from others: none.
+
+## part-b 2026-12-10 22:28
+Done: Reviewed the order router against four new edge cases. Added leaking-product exclusion, recognized the normalized Where's contraction, and separated generic anger empathy from repeat-delay wording. Re-ran the new cases, prior positive/negative routes, questions 4 and 7, and medical-priority check locally with Gemini mocked.
+Unfinished: Low-score fallback and Hinglish handling remain unimplemented.
+Need from others: none.
