@@ -77,3 +77,10 @@ python measure.py                     # prints the comparison table
 python -m unittest discover -s tests -v
 ```
 Part C run and test commands are documented in `HANDOFF.md` by Antigravity and copied into the README by the human.
+
+## Temporary agent ownership override — 2026-12-11
+Antigravity exhausted its individual quota after completing A2.
+Part B implementation and evaluation are complete.
+The human authorizes Codex to implement remaining Part C tasks A3 and A4 on branch part-c only.
+This overrides the earlier Part C agent ownership restriction. All other file ownership, confidentiality, testing, budget and commit rules remain unchanged.
+Codex must use [codex] commit prefixes. Do not modify Part B implementation or recorded evaluations.

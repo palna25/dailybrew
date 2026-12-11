@@ -38,3 +38,8 @@ Need from others: human review of Task A2 on `part-c`.
 Done: Reviewed Task A2 through code inspection, automated tests and manual browser testing. Identified a Jinja dictionary attribute collision in the Items column that existing tests missed. Replaced order.items with explicit dictionary-key access and added three regression assertions. All 18 tests passed. Phone, order ID, AWB and unknown-customer searches verified.
 Unfinished: Task A3 scale benchmark and Task A4 final polish. Antigravity quota exhausted after successfully committing A2.
 Need from others: Transfer remaining Part C tasks to Codex after Part B completion and human authorization.
+
+## [human] 2026-12-11
+Done: Part B finalized and pushed at e40aaa0. Part C A2 reviewed, corrected, tested and pushed at 87a1e43.
+Unfinished: A3 scale benchmark and A4 final usability improvements.
+Need from others: Codex is authorized to take over A3 and A4 because Antigravity has exhausted its quota.
