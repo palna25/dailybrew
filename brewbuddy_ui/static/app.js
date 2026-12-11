@@ -4,12 +4,16 @@
   const sendButton = document.getElementById('send-button');
   const messages = document.getElementById('messages');
   const variant = document.getElementById('variant');
+  const conversationToggle = document.getElementById('conversation-toggle');
+  const clearButton = document.getElementById('clear-chat');
   const charCount = document.getElementById('char-count');
   const chatTab = document.getElementById('chat-tab');
   const benchmarkTab = document.getElementById('benchmark-tab');
   const chatPanel = document.getElementById('chat-panel');
   const benchmarkPanel = document.getElementById('benchmark-panel');
   let pending = false;
+  let recentExchanges = [];
+  let contextGeneration = 0;
 
   const variantNames = {
     baseline: 'Baseline',
@@ -17,9 +21,9 @@
     v2: 'Optimized V2 · live',
   };
   const variantNotes = {
-    baseline: 'Sends the full knowledge base with each question.',
-    v1: 'Uses the current retrieval and routing implementation.',
-    v2: 'Adds a completeness instruction to retrieval and routing.',
+    baseline: 'Sends the full knowledge base with each question. Changing versions resets context.',
+    v1: 'Uses the current retrieval and routing implementation. Changing versions resets context.',
+    v2: 'Adds a completeness instruction to retrieval and routing. Changing versions resets context.',
   };
 
   function scrollLatest() {
@@ -60,6 +64,9 @@
     document.getElementById('diag-tokens').textContent = `${data.input_tokens} / ${data.output_tokens} / ${data.total_tokens}`;
     document.getElementById('diag-latency').textContent = `${Number(data.latency_s).toFixed(3)} s`;
     document.getElementById('diag-cost').textContent = `₹${Number(data.estimated_cost_inr).toFixed(6)}`;
+    document.getElementById('diag-context-mode').textContent = data.conversation_enabled ? 'Enabled' : 'Disabled';
+    document.getElementById('diag-context-applied').textContent = data.context_applied ? 'Yes' : 'No';
+    document.getElementById('diag-context-topic').textContent = data.context_topic || 'None';
     const entries = document.getElementById('diag-entries');
     entries.replaceChildren();
     if (data.baseline_scope) {
@@ -126,6 +133,7 @@
       document.getElementById('improvement-tokens').textContent = reduction(baseline.avg_total_tokens, v2.avg_total_tokens);
       document.getElementById('improvement-cost').textContent = reduction(baseline.cost_inr_per_1000, v2.cost_inr_per_1000);
       document.getElementById('improvement-latency').textContent = reduction(baseline.avg_latency_s, v2.avg_latency_s);
+      errorBox.hidden = true;
       benchmarkPanel.dataset.loaded = 'true';
     } catch (error) {
       errorBox.textContent = error.message || 'Recorded evaluation data is temporarily unavailable.';
@@ -133,13 +141,35 @@
     }
   }
 
+  function resetContext() {
+    recentExchanges = [];
+    contextGeneration += 1;
+  }
+
+  function setPending(value) {
+    pending = value;
+    sendButton.disabled = value;
+    clearButton.disabled = value;
+    variant.disabled = value;
+    conversationToggle.disabled = value;
+  }
+
+  function resetDiagnostics() {
+    document.getElementById('diagnostics').hidden = true;
+    document.getElementById('empty-diagnostic').hidden = false;
+    document.getElementById('scope-note').hidden = true;
+    document.getElementById('empty-diagnostic').textContent = 'Send a question to see its response details.';
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (pending) return;
     const question = input.value.trim();
     if (!question || question.length > 500) return;
-    pending = true;
-    sendButton.disabled = true;
+    setPending(true);
+    const requestContextEnabled = conversationToggle.checked;
+    const requestHistory = requestContextEnabled ? recentExchanges.slice(-2) : [];
+    const generationAtStart = contextGeneration;
     addMessage(question, 'user');
     input.value = '';
     charCount.textContent = '0 / 500';
@@ -148,7 +178,12 @@
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, variant: variant.value }),
+        body: JSON.stringify({
+          question,
+          variant: variant.value,
+          conversation_enabled: requestContextEnabled,
+          history: requestHistory,
+        }),
       });
       const data = await response.json();
       loading.remove();
@@ -157,13 +192,16 @@
       } else {
         addMessage(data.answer, 'assistant');
         showDiagnostics(data);
+        if (requestContextEnabled && generationAtStart === contextGeneration) {
+          recentExchanges.push({ question, answer: data.answer.slice(0, 1000), topic: data.exchange_topic });
+          recentExchanges = recentExchanges.slice(-2);
+        }
       }
     } catch (_) {
       loading.remove();
       addMessage('Sorry, I couldn’t reach Brew Buddy just now. Please check your connection and try again.', 'assistant', { error: true });
     } finally {
-      pending = false;
-      sendButton.disabled = false;
+      setPending(false);
       input.focus();
       scrollLatest();
     }
@@ -185,13 +223,24 @@
     input.dispatchEvent(new Event('input'));
     input.focus();
   });
-  document.getElementById('clear-chat').addEventListener('click', () => {
+  clearButton.addEventListener('click', () => {
     if (pending) return;
+    resetContext();
+    input.value = '';
+    charCount.textContent = '0 / 500';
+    resetDiagnostics();
     messages.replaceChildren();
     addMessage('Hi there! I’m Brew Buddy. Whether you’re brewing your first batch or checking on an order, I’m happy to help. What’s on your mind?', 'assistant');
   });
   variant.addEventListener('change', () => {
+    resetContext();
     document.getElementById('variant-note').textContent = variantNotes[variant.value];
+  });
+  conversationToggle.addEventListener('change', () => {
+    if (!conversationToggle.checked) resetContext();
+    document.getElementById('context-mode-note').textContent = conversationToggle.checked
+      ? 'Enabled. New follow-ups can use short, approved topic cues. Previous questions and replies are never sent as instructions or factual sources.'
+      : 'Disabled. Each question is processed independently. Re-enabling starts with empty context.';
   });
   chatTab.addEventListener('click', () => setActiveTab('chat'));
   benchmarkTab.addEventListener('click', () => setActiveTab('benchmark'));

@@ -85,6 +85,13 @@ h1 span { color: #a9784d; }
 .variant-note { min-height: 30px; margin: 9px 0 12px; color: #7b6e63; font-size: 10px; line-height: 1.45; }
 .history-note { margin: 0; padding: 10px; border-left: 2px solid #b38b68; background: #f7f2ea; color: #74675d; font-size: 10px; line-height: 1.55; }
 .history-note strong { color: var(--brown); }
+.context-toggle { display: flex; align-items: center; gap: 9px; margin: 4px 0 10px; color: var(--brown); cursor: pointer; }
+.context-toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--coffee); }
+.context-toggle strong, .context-toggle small { display: block; }
+.context-toggle strong { font-size: 11px; }
+.context-toggle small { margin-top: 2px; color: var(--muted); font-size: 9px; }
+.context-toggle input:disabled { cursor: wait; }
+.quiet-button:disabled, select:disabled { cursor: wait; opacity: .55; }
 .diagnostic-heading { display: flex; align-items: center; justify-content: space-between; }
 .diagnostic-heading h2 { margin-bottom: 13px; }
 .live-badge, .recorded-badge { padding: 4px 7px; border-radius: 4px; background: #eff2e9; color: #60704f; font-size: 8px; font-weight: 700; letter-spacing: .8px; }
