@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e7">
+  <title>Brew Buddy | Daily Brew</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Daily Brew home">
+      <span class="brand-mark" aria-hidden="true">DB</span>
+      <span><strong>daily brew</strong><small>GOOD COFFEE, EVERY DAY</small></span>
+    </a>
+    <span class="header-note"><span class="status-dot"></span> Your coffee companion</span>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">A little help, freshly brewed</p>
+      <h1 id="page-title">Meet Brew Buddy<span>.</span></h1>
+      <p class="intro-copy">Questions about your Daily Brew? Ask away. I can help with coffee, products, and orders.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Brew Buddy sections">
+      <button class="tab active" id="chat-tab" type="button" aria-selected="true" aria-controls="chat-panel">Chat</button>
+      <button class="tab" id="benchmark-tab" type="button" aria-selected="false" aria-controls="benchmark-panel">How we tested</button>
+    </nav>
+
+    <section id="chat-panel" class="panel chat-layout" role="tabpanel" aria-labelledby="chat-tab">
+      <div class="chat-card">
+        <div class="chat-card-head">
+          <div class="buddy-avatar" aria-hidden="true">b.</div>
+          <div><h2>Brew Buddy</h2><p>Here for your coffee questions</p></div>
+          <button id="clear-chat" class="quiet-button" type="button">Clear chat</button>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite" aria-label="Chat messages">
+          <article class="message assistant-message">
+            <div class="message-avatar" aria-hidden="true">b.</div>
+            <div class="bubble-wrap"><p class="speaker">Brew Buddy</p><div class="bubble">Hi there! I’m Brew Buddy. Whether you’re brewing your first batch or checking on an order, I’m happy to help. What’s on your mind?</div></div>
+          </article>
+        </div>
+
+        <div class="suggestions-wrap">
+          <p class="suggestion-label">A few things you can ask</p>
+          <div class="suggestions" id="suggestions">
+            <button type="button" class="suggestion">How do I make cold brew at home?</button>
+            <button type="button" class="suggestion">How long does cold brew last after opening?</button>
+            <button type="button" class="suggestion">Where is my order?</button>
+            <button type="button" class="suggestion">Do you have any discount codes?</button>
+            <button type="button" class="suggestion">Cold brew kitne din chalega?</button>
+            <button type="button" class="suggestion">How much caffeine is in cold brew?</button>
+          </div>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <label class="visually-hidden" for="question">Your question</label>
+          <textarea id="question" name="question" rows="1" maxlength="500" placeholder="Ask Brew Buddy anything…" required></textarea>
+          <button id="send-button" class="send-button" type="submit"><span>Send</span><span aria-hidden="true">↗</span></button>
+          <p class="composer-hint">Enter to send <span>·</span> Shift + Enter for a new line <span class="char-count" id="char-count">0 / 500</span></p>
+        </form>
+      </div>
+
+      <aside class="side-column">
+        <section class="side-card variant-card">
+          <p class="eyebrow">Choose a recipe</p>
+          <h2>Chatbot version</h2>
+          <label class="select-label" for="variant">Response style</label>
+          <select id="variant" name="variant">
+            <option value="baseline">Baseline · full knowledge base</option>
+            <option value="v1">Optimized V1 · retrieval + routing</option>
+            <option value="v2" selected>Optimized V2 · complete answers</option>
+          </select>
+          <p class="variant-note" id="variant-note">V2 adds a completeness instruction to retrieval and routing.</p>
+          <p class="history-note"><strong>One question at a time.</strong> Chat history is shown here for you, but each question is answered independently. Previous messages aren’t sent to the assistant.</p>
+        </section>
+
+        <section class="side-card diagnostic-card" aria-labelledby="diagnostics-title">
+          <div class="diagnostic-heading"><div><p class="eyebrow">For the curious</p><h2 id="diagnostics-title">Last response</h2></div><span class="live-badge">LIVE</span></div>
+          <p class="empty-diagnostic" id="empty-diagnostic">Send a question to see its response details.</p>
+          <dl id="diagnostics" class="diagnostics" hidden>
+            <div><dt>Version</dt><dd id="diag-variant">—</dd></div>
+            <div><dt>Source</dt><dd id="diag-source">—</dd></div>
+            <div><dt>Tokens · in / out / total</dt><dd id="diag-tokens">—</dd></div>
+            <div><dt>Response time</dt><dd id="diag-latency">—</dd></div>
+            <div><dt>Estimated LLM cost</dt><dd id="diag-cost">—</dd></div>
+            <div class="entries-row"><dt>Knowledge used</dt><dd id="diag-entries">—</dd></div>
+          </dl>
+          <p class="scope-note" id="scope-note" hidden>Baseline includes the full knowledge base on every request.</p>
+          <p class="diagnostic-foot">Live request details · estimated costs use the recorded pricing assumptions.</p>
+        </section>
+      </aside>
+    </section>
+
+    <section id="benchmark-panel" class="panel benchmark-panel" role="tabpanel" aria-labelledby="benchmark-tab" hidden>
+      <div class="benchmark-heading"><div><p class="eyebrow">The numbers behind the brew</p><h2>What our evaluations found</h2><p>Recorded benchmarks from two small, human-graded question sets.</p></div><span class="recorded-badge">RECORDED EVALUATIONS</span></div>
+      <div id="benchmark-error" class="benchmark-error" hidden></div>
+      <section class="benchmark-group" aria-labelledby="original-heading">
+        <div class="section-heading"><div><p class="eyebrow">Original evaluation</p><h3 id="original-heading">15 questions · recorded comparison</h3></div><span class="history-tag">Historical V1 results</span></div>
+        <div class="table-scroll"><table><thead><tr><th>Measure</th><th>Baseline</th><th>Historical V1</th><th>V2</th></tr></thead><tbody id="original-metrics"></tbody></table></div>
+        <div class="headline-stats"><div><strong id="improvement-tokens">—</strong><span>fewer total tokens<br>Baseline to V2</span></div><div><strong id="improvement-cost">—</strong><span>lower estimated cost<br>Baseline to V2</span></div><div><strong id="improvement-latency">—</strong><span>lower average latency<br>Baseline to V2</span></div></div>
+      </section>
+      <section class="benchmark-group heldout-group" aria-labelledby="heldout-heading">
+        <div class="section-heading"><div><p class="eyebrow">Held-out evaluation</p><h3 id="heldout-heading">10 questions · separate set</h3></div></div>
+        <div class="table-scroll"><table><thead><tr><th>Measure</th><th>Baseline</th><th>Historical V1</th><th>V2</th></tr></thead><tbody id="heldout-metrics"></tbody></table></div>
+      </section>
+      <section class="limitations"><h3>How to read these results</h3><ul><li>These are small evaluation sets, not guarantees for future questions.</li><li>Accuracy uses human-approved strict rubric grading.</li><li>Costs are estimates based on the recorded model pricing and USD/INR exchange-rate assumptions.</li><li>Latency varies with network conditions and API load.</li><li>V2 improved original evaluation accuracy but costs more than V1.</li><li>On the held-out set, both optimized variants scored 50% accuracy.</li></ul><p class="version-distinction"><strong>Historical V1</strong> is the recorded benchmark from before later routing corrections. The live V1 option uses the current implementation, so a live response should not be read as a replay of those benchmark results.</p></section>
+    </section>
+
+    <footer class="page-footer"><span>Made for good coffee and good questions.</span><span>Daily Brew · Brew Buddy</span></footer>
+  </main>
+</body>
+</html>
