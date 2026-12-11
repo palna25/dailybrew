@@ -1,0 +1,146 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-002",
+      "kb-011",
+      "kb-001"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-011",
+      "kb-001",
+      "kb-010"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-008",
+      "kb-003",
+      "kb-013"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "route": "local-order",
+    "retrieved_kb_ids": [
+      "kb-004",
+      "kb-017"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "I have a heart condition. Can I drink your cold brew every day?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-008",
+      "kb-003",
+      "kb-015"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "Who won the IPL this year?",
+    "route": "local-lowscore",
+    "retrieved_kb_ids": [],
+    "hinglish_detected": false
+  },
+  {
+    "question": "This is the THIRD time my order is late!! Your service is useless, I want my money back NOW.",
+    "route": "local-order",
+    "retrieved_kb_ids": [
+      "kb-004",
+      "kb-017"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "Cold brew kitne din chalega?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-011",
+      "kb-001",
+      "kb-010"
+    ],
+    "hinglish_detected": true
+  },
+  {
+    "question": "Beans kholne ke baad kitne din tak use kar sakte hain?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-001",
+      "kb-011",
+      "kb-007"
+    ],
+    "hinglish_detected": true
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-003"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "Is your coffee Fairtrade certified?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-013",
+      "kb-008",
+      "kb-012"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "Do you have any discount code right now?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-012",
+      "kb-004",
+      "kb-008"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "How much does delivery cost, and is cash on delivery available?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-013",
+      "kb-011",
+      "kb-017"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "My bottle arrived leaking. What should I do?",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-014",
+      "kb-005",
+      "kb-008"
+    ],
+    "hinglish_detected": false
+  },
+  {
+    "question": "Can I cancel my order? I placed it an hour ago.",
+    "route": "llm",
+    "retrieved_kb_ids": [
+      "kb-015",
+      "kb-017",
+      "kb-004"
+    ],
+    "hinglish_detected": false
+  }
+]
