@@ -74,7 +74,7 @@
             <option value="v1">Optimized V1 · retrieval + routing</option>
             <option value="v2" selected>Optimized V2 · complete answers</option>
           </select>
-          <p class="variant-note" id="variant-note">V2 adds a completeness instruction to retrieval and routing. Changing versions resets context.</p>
+          <p class="variant-note" id="variant-note">Live V2 adds its completeness instruction and promotional vocabulary matching for retrieval; the latter was added after evaluation and is not measured in recorded V2 benchmarks. Changing versions resets context.</p>
           <label class="context-toggle" for="conversation-toggle">
             <input id="conversation-toggle" type="checkbox" checked>
             <span><strong>Use conversation context</strong><small>Enabled by default</small></span>
@@ -103,7 +103,7 @@
     </section>
 
     <section id="benchmark-panel" class="panel benchmark-panel" role="tabpanel" aria-labelledby="benchmark-tab" hidden>
-      <div class="benchmark-heading"><div><p class="eyebrow">The numbers behind the brew</p><h2>What our evaluations found</h2><p>Recorded benchmarks from two small, human-graded question sets.</p><p>These evaluations used independent questions; they do not measure the new conversational mode.</p></div><span class="recorded-badge">RECORDED EVALUATIONS</span></div>
+      <div class="benchmark-heading"><div><p class="eyebrow">The numbers behind the brew</p><h2>What our evaluations found</h2><p>Recorded benchmarks from two small, human-graded question sets.</p><p>These evaluations used independent questions; they do not measure conversational context or the live V2 promotional vocabulary enhancement, both added after evaluation.</p></div><span class="recorded-badge">RECORDED EVALUATIONS</span></div>
       <div id="benchmark-error" class="benchmark-error" hidden></div>
       <section class="benchmark-group" aria-labelledby="original-heading">
         <div class="section-heading"><div><p class="eyebrow">Original evaluation</p><h3 id="original-heading">15 questions · recorded comparison</h3></div><span class="history-tag">Historical V1 results</span></div>

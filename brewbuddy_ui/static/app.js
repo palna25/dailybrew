@@ -23,7 +23,7 @@
   const variantNotes = {
     baseline: 'Sends the full knowledge base with each question. Changing versions resets context.',
     v1: 'Uses the current retrieval and routing implementation. Changing versions resets context.',
-    v2: 'Adds a completeness instruction to retrieval and routing. Changing versions resets context.',
+    v2: 'Adds a completeness instruction and live-only promotional vocabulary matching for retrieval. This post-evaluation enhancement is not in the recorded V2 benchmark. Changing versions resets context.',
   };
 
   function scrollLatest() {

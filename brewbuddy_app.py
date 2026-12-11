@@ -264,7 +264,12 @@ def chat():
             entry_ids = [entry["id"] for entry in brewbuddy.KB_ENTRIES]
             source = "gemini"
         else:
-            result, entry_ids = brewbuddy.answer(engine_question, variant=variant)
+            if variant == "v2":
+                result, entry_ids = brewbuddy.answer(
+                    engine_question, variant="v2", query_expansion=True
+                )
+            else:
+                result, entry_ids = brewbuddy.answer(engine_question, variant="v1")
             source = (
                 "local"
                 if result["input_tokens"] == 0 and result["output_tokens"] == 0

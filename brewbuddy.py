@@ -12,6 +12,21 @@ from rank_bm25 import BM25Okapi
 from llm import call_llm
 
 BM25_SCORE_THRESHOLD = 1.0
+PROMOTION_TERMS = {
+    "coupon", "coupons", "discount", "discounts", "promo", "promos",
+    "promotion", "promotions",
+}
+PROMOTION_PLURALS = {
+    "coupons": "coupon",
+    "discounts": "discount",
+    "promos": "promo",
+    "promotions": "promotion",
+}
+UNRELATED_PROMOTION_TERMS = {
+    "python", "programming", "software", "laptop", "computer", "weather",
+    "forecast", "function", "functions", "variable", "algorithm", "bicycle",
+    "insurance", "car",
+}
 PROJECT_ROOT = Path(__file__).resolve().parent
 PROTECTED_RESULT_FILENAMES = {
     "results_baseline.json",
@@ -42,6 +57,23 @@ def expand_hinglish_query(question):
                 health_phrase_found = True
     expanded = " ".join([question, *dict.fromkeys(additions)])
     return expanded, bool(additions), health_phrase_found
+
+
+def expand_promotional_query(question):
+    """Add narrow offer vocabulary for BM25 without broadening generic 'code'."""
+    tokens = tokenize(question)
+    token_set = set(tokens)
+    if (not token_set.intersection(PROMOTION_TERMS)
+            or token_set.intersection(UNRELATED_PROMOTION_TERMS)):
+        return question
+
+    additions = [
+        PROMOTION_PLURALS[token]
+        for token in tokens
+        if token in PROMOTION_PLURALS
+    ]
+    additions.extend(("code", "offer", "off"))
+    return " ".join([question, *dict.fromkeys(additions)])
 
 
 def load_kb_entries():
@@ -262,7 +294,7 @@ KNOWLEDGE BASE:
 """
 
 
-def answer(question, variant="v2"):
+def answer(question, variant="v2", query_expansion=False):
     local_start = time.perf_counter()
     expanded_query, is_hinglish, hinglish_health = expand_hinglish_query(question)
     health_question = is_health_question(question) or hinglish_health
@@ -289,7 +321,10 @@ def answer(question, variant="v2"):
         }
         return result, ["kb-004", "kb-017"]
 
-    entries, best_score = retrieve_with_score(expanded_query)
+    retrieval_query = expanded_query
+    if query_expansion and variant == "v2" and not health_question:
+        retrieval_query = expand_promotional_query(expanded_query)
+    entries, best_score = retrieve_with_score(retrieval_query)
     # Keep the safety entry available for health questions even when BM25 is weak.
     if not health_question and best_score < BM25_SCORE_THRESHOLD:
         result = {

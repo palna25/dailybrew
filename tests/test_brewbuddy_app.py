@@ -53,7 +53,11 @@ class BrewBuddyAppTests(unittest.TestCase):
                 brewbuddy_app.brewbuddy, "answer", return_value=(result, ["kb-001"])
             ) as call:
                 response = self.post(variant=selected)
-            call.assert_called_once_with("How do I make cold brew at home?", variant=selected)
+            expected_kwargs = (
+                {"variant": "v2", "query_expansion": True}
+                if selected == "v2" else {"variant": "v1"}
+            )
+            call.assert_called_once_with("How do I make cold brew at home?", **expected_kwargs)
             self.assertEqual(response.get_json()["variant"], selected)
             self.assertEqual(response.get_json()["entries"], [{"id": "kb-001", "topic": "storage"}])
 
