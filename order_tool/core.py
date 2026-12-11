@@ -117,13 +117,13 @@ def build_db(
         if phone is None:
             raise ValueError(f"Invalid customer phone in orders CSV: {row['customer_phone']!r}")
         prepared_orders.append((
-            row["order_id"].strip(),
+            row["order_id"].strip().upper(),
             phone,
             row["customer_name"].strip(),
             row["created_at"].strip(),
             row["status"].strip(),
             row["courier"].strip(),
-            row["awb"].strip(),
+            row["awb"].strip().upper(),
             row["pincode"].strip(),
             row["items"].strip(),
             int(row["total"]),
@@ -290,17 +290,20 @@ def search(
         if orders:
             matched_by = "phone"
     else:
+        # Stored order_id and non-empty awb values are uppercase, so normalizing
+        # the input in Python lets SQLite use the primary key and idx_orders_awb.
+        upper_query = raw_query.upper()
         order_hit = conn.execute(
-            "SELECT customer_phone FROM orders WHERE UPPER(order_id) = UPPER(?)",
-            (raw_query,),
+            "SELECT customer_phone FROM orders WHERE order_id = ?",
+            (upper_query,),
         ).fetchone()
         if order_hit is not None:
             matched_by = "order_id"
             orders = _orders_for_phone(conn, order_hit["customer_phone"], ref_now)
         else:
             awb_hit = conn.execute(
-                "SELECT customer_phone FROM orders WHERE awb != '' AND UPPER(awb) = UPPER(?)",
-                (raw_query,),
+                "SELECT customer_phone FROM orders WHERE awb = ?",
+                (upper_query,),
             ).fetchone()
             if awb_hit is not None:
                 matched_by = "awb"
@@ -363,10 +366,12 @@ def suggest_reply(
         awb = order["awb"]
         if is_stale_shipped(order, ref_now):
             body = (
-                f"Your order {order_id} shipped via {courier} (AWB: {awb}), and we "
-                "are sorry for the delay beyond the usual 3-7 business days delivery "
-                f"window. You can track the shipment on {courier}'s website, and we "
-                f"are checking with {courier} on its status."
+                f"Your order {order_id} is marked as shipped via {courier} (AWB: {awb}). "
+                "We understand waiting for an order can be frustrating. "
+                f"You can track the latest status on {courier}'s website; delivery "
+                "usually takes 3-7 business days depending on your pin code. "
+                "Please reply here or reach out to our support team (Monday to "
+                "Saturday, 10 am to 7 pm IST) if you need further assistance."
             )
         else:
             body = (
@@ -376,15 +381,16 @@ def suggest_reply(
             )
     elif status == "delivered":
         body = (
-            f"Tracking for your order {order_id} shows it as delivered. "
+            f"Your order {order_id} is marked as delivered. "
             "Could you please check with your neighbours or building reception, "
             "and reply to this message if it is still not received?"
         )
     elif status == "returned":
         body = (
-            f"Your order {order_id} was returned to us. Please reply to let us know "
-            "how you would like to proceed; if a refund is due, it reaches the "
-            "original payment method in 5-7 business days."
+            f"Your order {order_id} is marked as returned to us. "
+            "Please reply here or contact our support team (Monday to Saturday, "
+            "10 am to 7 pm IST) so a team member can review the return and "
+            "assist with next steps."
         )
     else:
         raise ValueError(f"Unsupported order status: {status!r}")

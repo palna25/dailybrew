@@ -84,6 +84,54 @@ class TestCoreWithTempDB(unittest.TestCase):
         self.assertEqual(conn3.execute("SELECT COUNT(*) FROM orders").fetchone()[0], 1000)
         conn3.close()
 
+    def test_indexed_order_id_and_awb_query_plans(self) -> None:
+        non_upper = self.conn.execute(
+            """
+            SELECT COUNT(*) FROM orders
+            WHERE order_id != UPPER(order_id)
+               OR (awb != '' AND awb != UPPER(awb))
+            """
+        ).fetchone()[0]
+        self.assertEqual(non_upper, 0)
+
+        oid_plan = " ".join(
+            str(r[3])
+            for r in self.conn.execute(
+                "EXPLAIN QUERY PLAN SELECT customer_phone FROM orders WHERE order_id = ?",
+                ("DB10231",),
+            ).fetchall()
+        )
+        awb_plan = " ".join(
+            str(r[3])
+            for r in self.conn.execute(
+                "EXPLAIN QUERY PLAN SELECT customer_phone FROM orders WHERE awb = ?",
+                ("DL883201",),
+            ).fetchall()
+        )
+        phone_plan = " ".join(
+            str(r[3])
+            for r in self.conn.execute(
+                "EXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_phone = ? "
+                "ORDER BY created_at DESC, order_id DESC",
+                ("9876500011",),
+            ).fetchall()
+        )
+
+        self.assertIn("USING INDEX", oid_plan)
+        self.assertNotIn("SCAN orders", oid_plan)
+        self.assertIn("USING INDEX idx_orders_awb", awb_plan)
+        self.assertNotIn("SCAN orders", awb_plan)
+        self.assertIn("USING INDEX idx_orders_phone_created", phone_plan)
+        self.assertNotIn("SCAN orders", phone_plan)
+
+        # Lowercase and mixed-case inputs with whitespace still match cleanly.
+        lower_oid = core.search(self.conn, "  db10233  ")
+        mixed_awb = core.search(self.conn, " dL883201 ")
+        self.assertEqual(lower_oid["matched_by"], "order_id")
+        self.assertEqual(mixed_awb["matched_by"], "awb")
+        self.assertEqual([o["order_id"] for o in lower_oid["orders"]], ["DB10233", "DB10231"])
+        self.assertEqual([o["order_id"] for o in mixed_awb["orders"]], ["DB10233", "DB10231"])
+
     def test_search_by_phone_order_id_and_awb_return_same_customer_newest_first(self) -> None:
         by_phone = core.search(self.conn, "+91 98765-00011")
         by_order_id = core.search(self.conn, " db10231 ")
@@ -244,26 +292,47 @@ class TestCoreWithTempDB(unittest.TestCase):
         self.assertIn("3-7 business days", reply_fresh_shipped)
         self.assertNotIn("sorry for the delay", reply_fresh_shipped.lower())
 
-        # Stale shipped (X1: T503)
+        # Stale shipped (X1: T503): states status, courier, AWB, KB timeframe,
+        # and support contact without claiming an investigation or unverified delay.
+        x1_order = view_by_id["T503"]["latest_order"]
         reply_stale_shipped = view_by_id["T503"]["suggested_reply"]
-        self.assertIn("delay", reply_stale_shipped.lower())
-        self.assertIn("checking with", reply_stale_shipped.lower())
+        stale_lower = reply_stale_shipped.lower()
+        self.assertIn(x1_order["order_id"], reply_stale_shipped)
+        self.assertIn("shipped", stale_lower)
+        self.assertIn(x1_order["courier"].lower(), stale_lower)
+        self.assertIn(x1_order["awb"].lower(), stale_lower)
+        self.assertIn("3-7 business days", stale_lower)
+        self.assertIn("support team", stale_lower)
+        for forbidden in ("checking with", "investigat", "escalat", "delay", "exceeded", "beyond"):
+            self.assertNotIn(forbidden, stale_lower)
 
         # Delivered (X5: T511)
         reply_delivered = view_by_id["T511"]["suggested_reply"]
         self.assertIn("neighbours or building reception", reply_delivered)
 
-        # Returned (T502)
+        # Returned (T502): does not generalize damaged-item refund policy/timeline.
         reply_returned = view_by_id["T502"]["suggested_reply"]
-        self.assertIn("returned to us", reply_returned)
-        self.assertIn("5-7 business days", reply_returned)
-        self.assertIn("if a refund is due", reply_returned.lower())
+        returned_lower = reply_returned.lower()
+        self.assertIn("DB10234", reply_returned)
+        self.assertIn("returned to us", returned_lower)
+        self.assertIn("support team", returned_lower)
+        for forbidden in (
+            "original payment method",
+            "5-7 business days",
+            "5\u20137 business days",
+            "we will refund",
+            "refund has been",
+            "refund is due",
+        ):
+            self.assertNotIn(forbidden, returned_lower)
 
         # Ensure no reply claims an action was already initiated or promises a refund.
         for entry in view:
             reply_lower = entry["suggested_reply"].lower()
             self.assertNotIn("we have initiated", reply_lower)
             self.assertNotIn("we have escalated", reply_lower)
+            self.assertNotIn("we are checking", reply_lower)
+            self.assertNotIn("checking with", reply_lower)
             self.assertNotIn("refund has been", reply_lower)
             self.assertNotIn("we will refund", reply_lower)
             self.assertTrue(entry["suggested_reply"].startswith("Hi "))
