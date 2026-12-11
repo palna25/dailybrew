@@ -59,7 +59,11 @@ HEALTH_TERMS = {
     "allergic", "allergy", "blood", "caffeine", "condition", "doctor",
     "health", "heart", "medical", "medication", "medications", "medicine",
     "medicines", "meds", "pregnancy", "pregnant", "pressure", "safe",
-    "safety", "symptom", "symptoms",
+    "safety", "symptom", "symptoms", "diabetes", "diabetic", "breastfeeding",
+    "nursing", "anxiety", "acidity", "reflux", "ulcer", "insomnia", "sleep",
+    "epilepsy", "kidney", "liver", "bp", "hypertension", "cholesterol",
+    "baby", "toddler", "child", "children", "kid", "kids", "teen",
+    "teenager", "elderly", "stomach",
 }
 HINGLISH_EXPANSIONS = {
     "kitne din": "how many days",
@@ -84,21 +88,48 @@ HINGLISH_EXPANSIONS = {
     "lagte hain": "does it take",
     "lagenge": "will take",
     "pahunchegi": "arrive",
+    "mera order": "my order",
+    "meri order": "my order",
+    "mera parcel": "my parcel",
+    "kab aayega": "when will it arrive",
+    "kab tak aayega": "when will it arrive",
+    "kahan hai": "where is",
+    "nahi aaya": "has not arrived",
+    "nahi aya": "has not arrived",
+    "nahi mila": "not received",
+    "abhi tak nahi": "still waiting",
+    "kab milega": "when will it arrive",
+    "gussa": "angry",
+    "pareshan": "frustrated",
 }
 HINGLISH_HEALTH_PHRASES = {
     "garbhvati", "garbhavastha", "garbh mein", "dil ki bimari", "dawai",
     "sehat",
 }
+HEALTH_PHRASES = {"year old", "blood thinner", "blood thinners"}
 ORDER_STATUS_TERMS = {
-    "status", "track", "tracking", "check", "update", "shipped", "dispatch",
+    "status", "track", "tracking", "shipped", "dispatch",
     "dispatched", "arrived", "delivered", "late", "delayed", "overdue",
-    "received",
+    "received", "arrive", "arrives",
+}
+ORDER_STATUS_PHRASES = {
+    "any update", "update on", "status update", "check status",
+    "check the status", "check my order status",
 }
 EXCLUDED_ORDER_TOPICS = {
     "cancel", "cancellation", "cod", "damage", "damaged", "broken", "leak",
     "leaking", "defective", "charge", "charges", "fee", "fees", "cost",
-    "policy",
+    "policy", "wrong", "missing", "address", "total", "price", "invoice",
+    "change", "modify", "edit", "add", "remove", "replace", "exchange",
+    "but", "however", "although",
 }
+
+
+def is_health_question(question):
+    words = set(tokenize(question))
+    return bool(words.intersection(HEALTH_TERMS)) or any(
+        contains_phrase(question, phrase) for phrase in HEALTH_PHRASES
+    )
 
 
 def is_order_status_request(question):
@@ -107,23 +138,26 @@ def is_order_status_request(question):
         return False
 
     text = " ".join(tokenize(question))
-    has_customer_order = any(phrase in text for phrase in (
+    has_customer_order = any(contains_phrase(text, phrase) for phrase in (
         "my order", "our order", "this order", "order number", "order id",
         "my shipment", "my package", "my parcel", "my delivery",
     )) or re.search(r"\border\s*(?:#|number\s*)?\d+\b", text)
-    has_delay = any(phrase in text for phrase in (
+    has_delay = any(contains_phrase(text, phrase) for phrase in (
         "not arrived", "hasnt arrived", "not delivered", "hasnt been delivered",
         "still waiting", "taking too long", "late", "delayed", "overdue",
     ))
     has_status_intent = bool(words.intersection(ORDER_STATUS_TERMS)) or any(
-        phrase in text
-        for phrase in ("where is", "where s my order", "what happened to")
+        contains_phrase(text, phrase)
+        for phrase in ORDER_STATUS_PHRASES | {
+            "where is", "where s my order", "what happened to",
+        }
     )
 
     # Generic delivery information is not a lookup for a customer's order.
     if not has_customer_order:
         return False
-    if "refund policy" in text or "refund process" in text:
+    if (contains_phrase(text, "refund policy")
+            or contains_phrase(text, "refund process")):
         return False
     return has_status_intent or has_delay
 
@@ -172,6 +206,14 @@ HINGLISH_INSTRUCTION = (
     "The customer asked in Hinglish. Respond naturally in Hinglish using "
     "Roman script."
 )
+HINGLISH_ORDER_STATUS_RESPONSE = (
+    "Aapka order number share kijiye. Order 1-2 business days mein ship hota hai "
+    "aur delivery pin code ke hisaab se 3-7 business days leti hai. Ship hone par "
+    "aapko courier ke naam aur AWB tracking number ke saath SMS milta hai, jisse "
+    "aap courier ki website par track kar sakte hain. Support team Monday se Saturday, "
+    "subah 10 baje se shaam 7 baje (IST) tak available hai."
+)
+HINGLISH_ORDER_APOLOGY = "Order delay se hui pareshani ke liye mujhe afsos hai. "
 
 
 def retrieve_with_score(question, limit=3):
@@ -180,7 +222,7 @@ def retrieve_with_score(question, limit=3):
         range(len(KB_ENTRIES)), key=lambda index: scores[index], reverse=True
     )
     entries = [KB_ENTRIES[index] for index in ranked_indexes[:limit]]
-    if HEALTH_TERMS.intersection(tokenize(question)) and all(
+    if is_health_question(question) and all(
         entry["id"] != SAFETY_ENTRY["id"] for entry in entries
     ):
         entries[-1] = SAFETY_ENTRY
@@ -205,9 +247,14 @@ KNOWLEDGE BASE:
 def answer(question):
     local_start = time.perf_counter()
     expanded_query, is_hinglish, hinglish_health = expand_hinglish_query(question)
-    health_question = bool(HEALTH_TERMS.intersection(tokenize(question))) or hinglish_health
-    if not health_question and is_order_status_request(question):
-        if is_angry_or_refund_delay(question):
+    health_question = is_health_question(question) or hinglish_health
+    if not health_question and is_order_status_request(expanded_query):
+        empathetic = is_angry_or_refund_delay(expanded_query)
+        if is_hinglish:
+            text = (
+                HINGLISH_ORDER_APOLOGY if empathetic else ""
+            ) + HINGLISH_ORDER_STATUS_RESPONSE
+        elif empathetic:
             text = (
                 EMPATHETIC_ORDER_STATUS_RESPONSE
                 if is_repeated_delay(question)

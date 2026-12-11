@@ -62,3 +62,8 @@ Need from others: Human to provide eval/grades.csv and regenerate matching resul
 Done: Aligned baseline and Brew Buddy latency to complete per-question timing at six decimal places. measure.py now checks result order against eval/questions.txt, restricts grade accuracy to questions present in both result files, and marks partial results or grades provisional. Updated notes for retry waiting, BM25 initialization, and possible billable failed calls. Mocked timing/routing and temporary partial/full comparison tests passed; no API calls or actual result/eval changes.
 Unfinished: Hinglish handling and other planned work remain as noted above.
 Need from others: Provide final aligned result runs and eval/grades.csv before a full evaluation comparison.
+
+## part-b 2026-12-11 16:56
+Done: Completed C1 after snapshot commit 859bfd8. Fixed generic Hinglish phrases so they no longer invent customer-order context; explicit order phrases still route locally. Added regression tests for generic Hinglish questions. All 7 routing test methods pass, including unchanged eval-15 snapshot comparison. V1 result files and eval/grades.csv are unchanged; no Gemini calls were made.
+Unfinished: C1 complete; C2 has not started.
+Need from others: none.
