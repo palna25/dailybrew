@@ -43,3 +43,8 @@ Need from others: Transfer remaining Part C tasks to Codex after Part B completi
 Done: Part B finalized and pushed at e40aaa0. Part C A2 reviewed, corrected, tested and pushed at 87a1e43.
 Unfinished: A3 scale benchmark and A4 final usability improvements.
 Need from others: Codex is authorized to take over A3 and A4 because Antigravity has exhausted its quota.
+
+## [codex] 2026-12-11 18:48
+Done: Task A3 — added `order_tool/bench_scale.py` and generated `order_tool/BENCH.md` from a successful benchmark run. It creates a temporary SQLite database with 100,000 synthetic orders across 30,000 distinct customer identities and all four statuses, runs the same 1,000 phone, order-ID, and AWB searches per configuration through `core.search`, repeats the stale-shipment query 100 times per configuration, verifies stale order IDs match, and records query plans. The secondary-index-free run retains the order-ID primary-key index. All 18 Part C tests pass; the existing orders CSV remains 1,000 records with LF-normalized SHA-256 `45A86FAA60BF8B515C35F9FD6B4DEA143828F90562B6F736E49473CCAD3CE9E8`. Exact benchmark command from the repository root: `.\.venv\Scripts\python.exe order_tool/bench_scale.py`. Assumption: synthetic order timestamps are distributed over the 60 days before `core.DEFAULT_NOW`; phone lookup samples come from customers that have at least one order.
+Unfinished: Task A4 final usability improvements; not started in this task.
+Need from others: human review of A3 results; A4 remains for a separate task per this prompt's scope.
