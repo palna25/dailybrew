@@ -59,6 +59,23 @@ How we are scored: it runs and does what it says; numbers are honest and clearly
 - Security basics: parameterised SQL only; template auto-escaping on; Flask debug off; bind to 127.0.0.1.
 - No LLM calls in Part C. Standard library plus Flask only. Keep it simple: one Flask page or a CLI. No ORM, no front-end framework, no auth, no pagination.
 
+## Additional Part B UI Authorization — 2026-12-11
+
+The Part B chatbot implementation and evaluation are complete. V2 remains the selected default variant.
+
+Codex is authorized to implement a lightweight Flask-based demonstration interface on branch part-b.
+
+New authorized files:
+- brewbuddy_app.py
+- brewbuddy_ui/
+- tests/test_brewbuddy_app.py
+
+Existing chatbot engines, knowledge base, evaluation questions, grades, recorded results, and measurement logic must remain unchanged.
+
+The interface must reuse existing chatbot functions rather than duplicate or modify their implementation.
+
+All previous ownership, confidentiality, dependency, testing, and commit rules remain in effect.
+
 ## Code conventions
 - Python 3.11+, standard library first, small functions, comments explain *why*.
 - Secrets only in `.env` (gitignored). Never hardcode, print or log API keys. Keep `.env.example` current.
