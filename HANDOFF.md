@@ -33,3 +33,8 @@ Need from others: human review of Task A1 fixes on `part-c`.
 Done: Task A2 on `part-c` — built minimal Flask internal support page in `order_tool/app.py` and `order_tool/templates/index.html` (auto-builds `order_tool/orders.db` on startup if missing, binds to `127.0.0.1` with `debug=False`, displays `--now` at top, `GET /?q=...` search by phone/order ID/AWB capped at 100 chars with Jinja auto-escaping on, open-tickets queue with editable `<textarea>` + Copy reply button + demo-only notice, and flags summary for stale shipped orders and multi-open-ticket customers); added 7 Flask test-client tests in `order_tool/tests/test_app.py` (all 18 tests in `order_tool/tests` passing). Exact run command from repo root: `.\.venv\Scripts\python.exe order_tool/app.py` (optional flags: `--now 2026-11-27T12:00:00`, `--port 5000`, `--rebuild`).
 Unfinished: Part C bench script (if scheduled next) and human review/merge of `part-c`.
 Need from others: human review of Task A2 on `part-c`.
+
+## [human] 2026-12-11 18:14
+Done: Reviewed Task A2 through code inspection, automated tests and manual browser testing. Identified a Jinja dictionary attribute collision in the Items column that existing tests missed. Replaced order.items with explicit dictionary-key access and added three regression assertions. All 18 tests passed. Phone, order ID, AWB and unknown-customer searches verified.
+Unfinished: Task A3 scale benchmark and Task A4 final polish. Antigravity quota exhausted after successfully committing A2.
+Need from others: Transfer remaining Part C tasks to Codex after Part B completion and human authorization.

@@ -239,7 +239,7 @@
                   <td>{{ order.status }}</td>
                   <td>{{ order.courier or "—" }}</td>
                   <td><code>{{ order.awb or "—" }}</code></td>
-                  <td>{{ order.items }}</td>
+                  <td>{{ order["items"] }}</td>
                   <td>{{ order.total }}</td>
                   <td>{{ order.days_since_created }}d</td>
                   <td>

@@ -52,6 +52,9 @@ class TestOrderToolApp(unittest.TestCase):
         # Scope ordering check to the Search results table (after Matched by, before Open Tickets).
         results_table = html.split("Matched by:")[1].split("Open Tickets")[0]
         self.assertLess(results_table.index("DB10233"), results_table.index("DB10231"))
+        self.assertIn("Instant Coffee x3", results_table)
+        self.assertIn("Cold Brew 6-pack x1", results_table)
+        self.assertNotIn("built-in method", results_table)
 
     def test_order_id_and_awb_search(self) -> None:
         for query, expected_match in (("db10231", "Matched by: order_id"), ("dl883201", "Matched by: awb")):
