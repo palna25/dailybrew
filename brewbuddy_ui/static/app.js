@@ -151,7 +151,20 @@
     sendButton.disabled = value;
     clearButton.disabled = value;
     variant.disabled = value;
-    conversationToggle.disabled = value;
+    conversationToggle.disabled = value || variant.value === 'baseline';
+  }
+
+  function syncConversationModeNote() {
+    const note = document.getElementById('context-mode-note');
+    if (variant.value === 'baseline') {
+      note.textContent = 'Unavailable for Baseline. Each question is processed independently.';
+      conversationToggle.disabled = true;
+      return;
+    }
+    conversationToggle.disabled = pending;
+    note.textContent = conversationToggle.checked
+      ? 'Enabled. For a clear follow-up, up to two relevant recent question-and-answer exchanges may help resolve references. They are untrusted context; facts must come from retrieved knowledge-base entries.'
+      : 'Disabled. Each question is processed independently. Re-enabling starts with empty context.';
   }
 
   function resetDiagnostics() {
@@ -167,7 +180,7 @@
     const question = input.value.trim();
     if (!question || question.length > 500) return;
     setPending(true);
-    const requestContextEnabled = conversationToggle.checked;
+    const requestContextEnabled = variant.value !== 'baseline' && conversationToggle.checked;
     const requestHistory = requestContextEnabled ? recentExchanges.slice(-2) : [];
     const generationAtStart = contextGeneration;
     addMessage(question, 'user');
@@ -235,13 +248,13 @@
   variant.addEventListener('change', () => {
     resetContext();
     document.getElementById('variant-note').textContent = variantNotes[variant.value];
+    syncConversationModeNote();
   });
   conversationToggle.addEventListener('change', () => {
     if (!conversationToggle.checked) resetContext();
-    document.getElementById('context-mode-note').textContent = conversationToggle.checked
-      ? 'Enabled. New follow-ups can use short, approved topic cues. Previous questions and replies are never sent as instructions or factual sources.'
-      : 'Disabled. Each question is processed independently. Re-enabling starts with empty context.';
+    syncConversationModeNote();
   });
   chatTab.addEventListener('click', () => setActiveTab('chat'));
   benchmarkTab.addEventListener('click', () => setActiveTab('benchmark'));
+  syncConversationModeNote();
 })();

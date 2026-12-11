@@ -244,32 +244,43 @@ def chat():
         return jsonify({"error": "Please keep your question under 500 characters."}), 400
     if not isinstance(variant, str) or variant not in VARIANTS:
         return jsonify({"error": "Choose Baseline, Optimized V1, or Optimized V2."}), 400
-    conversation_enabled = payload.get("conversation_enabled", False)
-    if not isinstance(conversation_enabled, bool):
+    requested_conversation = payload.get("conversation_enabled", False)
+    if not isinstance(requested_conversation, bool):
         return jsonify({"error": "Conversation mode must be enabled or disabled."}), 400
     history = payload.get("history", [])
     if not validate_history(history):
         return jsonify({"error": "Conversation history is invalid or too large. Please clear the chat and try again."}), 400
 
+    # Baseline remains a full-KB independent-question reference path.
+    conversation_enabled = requested_conversation and variant in {"v1", "v2"}
     context_topic, exchange_topic = choose_context(
         question, history, conversation_enabled
     )
-    engine_question = (
-        augmented_question(question, context_topic) if context_topic else question
-    )
+    generation_context = [
+        {"question": exchange["question"], "answer": exchange["answer"]}
+        for exchange in history
+        if context_topic and exchange["topic"] == context_topic
+    ][-2:]
+    if not generation_context:
+        context_topic = None
+    retrieval_context = CONTEXT_TOPICS[context_topic]["cue"] if context_topic else None
 
     try:
         if variant == "baseline":
-            result = baseline.answer(engine_question)
+            result = baseline.answer(question)
             entry_ids = [entry["id"] for entry in brewbuddy.KB_ENTRIES]
             source = "gemini"
         else:
             if variant == "v2":
-                result, entry_ids = brewbuddy.answer(
-                    engine_question, variant="v2", query_expansion=True
-                )
+                answer_kwargs = {"variant": "v2", "query_expansion": True}
             else:
-                result, entry_ids = brewbuddy.answer(engine_question, variant="v1")
+                answer_kwargs = {"variant": "v1"}
+            if context_topic:
+                answer_kwargs.update({
+                    "retrieval_context": retrieval_context,
+                    "generation_context": generation_context,
+                })
+            result, entry_ids = brewbuddy.answer(question, **answer_kwargs)
             source = (
                 "local"
                 if result["input_tokens"] == 0 and result["output_tokens"] == 0
@@ -303,7 +314,7 @@ def chat():
         "estimated_cost_inr": cost,
         "baseline_scope": variant == "baseline",
         "conversation_enabled": conversation_enabled,
-        "context_applied": context_topic is not None,
+        "context_applied": bool(context_topic and generation_context),
         "context_topic": CONTEXT_TOPICS[context_topic]["label"] if context_topic else None,
         # Browser memory uses this allowlisted value on the next exchange; raw text is never forwarded.
         "exchange_topic": exchange_topic,
