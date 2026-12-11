@@ -67,3 +67,8 @@ Need from others: Provide final aligned result runs and eval/grades.csv before a
 Done: Completed C1 after snapshot commit 859bfd8. Fixed generic Hinglish phrases so they no longer invent customer-order context; explicit order phrases still route locally. Added regression tests for generic Hinglish questions. All 7 routing test methods pass, including unchanged eval-15 snapshot comparison. V1 result files and eval/grades.csv are unchanged; no Gemini calls were made.
 Unfinished: C1 complete; C2 has not started.
 Need from others: none.
+
+## part-b 2026-12-11 17:04
+Done: Added --questions and --out options to baseline.py and brewbuddy.py while retaining defaults and --limit; brewbuddy.py accepts --variant v1/v2 with identical current behavior. measure.py now accepts alternate result, question, grade, column and label paths, prints an LLM-only comparison based on Brew Buddy's nonzero input-token rows, reports routing counts, and supports Markdown output. All 13 tests passed with mocked API calls; the existing V1 comparison remained 1097.00 vs 199.73 average input tokens, 7/15 vs 12/15 good answers. V1 result files and manual grades were not changed.
+Unfinished: C2 complete; C3 has not started.
+Need from others: none.

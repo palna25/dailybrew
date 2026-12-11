@@ -1,4 +1,5 @@
 """Compare baseline and Brew Buddy token usage, latency, cost, and grades."""
+import argparse
 import csv
 import json
 import math
@@ -125,7 +126,7 @@ def validate_results_against_eval(results, eval_questions):
     return question_numbers, complete
 
 
-def load_grades(path, expected_question_count):
+def load_grades(path, expected_question_count, baseline_col="baseline", mine_col="mine"):
     try:
         with path.open(encoding="utf-8", newline="") as grades_file:
             reader = csv.DictReader(grades_file)
@@ -136,18 +137,34 @@ def load_grades(path, expected_question_count):
                 normalized_fields.setdefault(normalize_header(field), []).append(field)
 
             selected_fields = {}
-            for role, aliases in GRADE_HEADER_ALIASES.items():
+            for role, requested_name in (
+                ("baseline", baseline_col), ("mine", mine_col),
+            ):
+                aliases = GRADE_HEADER_ALIASES[role]
+                normalized_name = normalize_header(requested_name)
+                default_name = role
+                wanted = aliases if normalized_name == default_name else {normalized_name}
                 matches = [
-                    field
-                    for alias in aliases
+                    field for alias in wanted
                     for field in normalized_fields.get(alias, [])
                 ]
                 if len(matches) != 1:
                     raise MeasureError(
-                        f"{path} needs one column for {role}; expected headers like "
-                        "question_number, baseline, mine."
+                        f"{path} needs exactly one selected {role} column "
+                        f"({requested_name!r})."
                     )
                 selected_fields[role] = matches[0]
+            question_matches = [
+                field
+                for alias in GRADE_HEADER_ALIASES["question_number"]
+                for field in normalized_fields.get(alias, [])
+            ]
+            if len(question_matches) != 1:
+                raise MeasureError(
+                    f"{path} needs one question-number column; expected headers like "
+                    "question_number, question, or q."
+                )
+            selected_fields["question_number"] = question_matches[0]
 
             grade_rows = {}
             row_count = 0
@@ -266,7 +283,10 @@ def reduction_text(baseline, mine):
     return f"{reduction:.1f}%"
 
 
-def comparison_table(baseline, mine, grades, accuracy_label="Accuracy"):
+def comparison_table(
+    baseline, mine, grades, accuracy_label="Accuracy",
+    label_baseline="Baseline", label_mine="Brew Buddy",
+):
     metrics = (
         ("Average input tokens", "avg_input_tokens", ".2f", True),
         ("Average output tokens", "avg_output_tokens", ".2f", True),
@@ -276,7 +296,7 @@ def comparison_table(baseline, mine, grades, accuracy_label="Accuracy"):
         ("Estimated cost / 1,000 questions (INR)", "cost_inr_per_1000", ".4f", True),
     )
     lines = [
-        "| Metric | Baseline | Brew Buddy | Reduction |",
+        f"| Metric | {label_baseline} | {label_mine} | Reduction |",
         "|---|---:|---:|---:|",
     ]
     for label, key, number_format, use_reduction in metrics:
@@ -311,6 +331,52 @@ def comparison_table(baseline, mine, grades, accuracy_label="Accuracy"):
             f"| {accuracy_label} | {format_accuracy(base_accuracy)} | "
             f"{format_accuracy(mine_accuracy)} | {accuracy_delta} |"
         )
+    return "\n".join(lines)
+
+
+def llm_only_table(baseline_results, mine_results, label_baseline, label_mine):
+    selected_indexes = [
+        index for index, result in enumerate(mine_results)
+        if result["input_tokens"] > 0
+    ]
+    local_count = sum(
+        result["input_tokens"] == 0 and result["output_tokens"] == 0
+        for result in mine_results
+    )
+    llm_count = len(selected_indexes)
+    unclassified_count = len(mine_results) - local_count - llm_count
+    lines = [
+        "| Metric | " + label_baseline + " | " + label_mine + " | Reduction |",
+        "|---|---:|---:|---:|",
+    ]
+    if not selected_indexes:
+        lines.append("| No LLM-answered questions | N/A | N/A | — |")
+    else:
+        baseline_subset = [baseline_results[index] for index in selected_indexes]
+        mine_subset = [mine_results[index] for index in selected_indexes]
+        baseline_summary = summarize(baseline_subset)
+        mine_summary = summarize(mine_subset)
+        for label, key, number_format in (
+            ("Average input tokens", "avg_input_tokens", ".2f"),
+            ("Average output tokens", "avg_output_tokens", ".2f"),
+            ("Average latency (s)", "avg_latency_s", ".3f"),
+            ("Estimated cost / 1,000 questions (USD)", "cost_usd_per_1000", ".6f"),
+            ("Estimated cost / 1,000 questions (INR)", "cost_inr_per_1000", ".4f"),
+        ):
+            baseline_value = baseline_summary[key]
+            mine_value = mine_summary[key]
+            lines.append(
+                f"| {label} | {format(baseline_value, number_format)} | "
+                f"{format(mine_value, number_format)} | "
+                f"{reduction_text(baseline_value, mine_value)} |"
+            )
+    lines.extend((
+        "",
+        f"Brew Buddy routing: {local_count} local zero-token; "
+        f"{llm_count} LLM-answered; {unclassified_count} other token pattern(s).",
+        "Both versions' metrics above use the same question subset: questions "
+        "where Brew Buddy recorded more than 0 input tokens.",
+    ))
     return "\n".join(lines)
 
 
@@ -352,11 +418,26 @@ def report_grade_status(grades, row_count, grade_issue, evaluated_count,
         print("Final evaluation accuracy is based on all evaluation questions and grades.")
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline", default=str(BASELINE_RESULTS_PATH))
+    parser.add_argument("--mine", default=str(MINE_RESULTS_PATH))
+    parser.add_argument("--questions", default=str(EVAL_QUESTIONS_PATH))
+    parser.add_argument("--grades", default=str(GRADES_PATH))
+    parser.add_argument("--baseline-col", default="baseline")
+    parser.add_argument("--mine-col", default="mine")
+    parser.add_argument("--label-baseline", default="Baseline")
+    parser.add_argument("--label-mine", default="Brew Buddy")
+    parser.add_argument("--md", action="store_true", help="print Markdown tables for a README")
+    args = parser.parse_args(argv)
+    baseline_path = Path(args.baseline)
+    mine_path = Path(args.mine)
+    questions_path = Path(args.questions)
+    grades_path = Path(args.grades)
     try:
-        baseline_results = load_results(BASELINE_RESULTS_PATH)
-        mine_results = load_results(MINE_RESULTS_PATH)
-        eval_questions = load_eval_questions(EVAL_QUESTIONS_PATH)
+        baseline_results = load_results(baseline_path)
+        mine_results = load_results(mine_path)
+        eval_questions = load_eval_questions(questions_path)
     except MeasureError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
@@ -366,10 +447,10 @@ def main():
     grade_row_count = 0
     try:
         grade_rows, grade_row_count, _ = load_grades(
-            GRADES_PATH, len(eval_questions)
+            grades_path, len(eval_questions), args.baseline_col, args.mine_col
         )
     except FileNotFoundError:
-        grade_issue = f"{GRADES_PATH} is missing."
+        grade_issue = f"{grades_path} is missing."
     except MeasureError as error:
         grade_issue = str(error)
 
@@ -391,46 +472,63 @@ def main():
         )
         if grade_rows is not None else None
     )
-    report_grade_status(
-        grades, grade_row_count, grade_issue, len(evaluated_question_numbers),
-        len(eval_questions), results_complete,
-    )
+    if not args.md:
+        report_grade_status(
+            grades, grade_row_count, grade_issue, len(evaluated_question_numbers),
+            len(eval_questions), results_complete,
+        )
 
     baseline_summary = summarize(baseline_results)
     mine_summary = summarize(mine_results)
-    print(
-        f"Compared {len(baseline_results)} results in the same question order; "
-        f"{len(evaluated_question_numbers)} of {len(eval_questions)} evaluation questions."
-    )
-    print(
-        f"Cost basis: published {PRICING_MODEL} prices checked {PRICING_CHECKED_DATE}; "
-        f"${INPUT_TOKEN_PRICE_USD_PER_MILLION:.2f}/million input and "
-        f"${OUTPUT_TOKEN_PRICE_USD_PER_MILLION:.2f}/million output tokens."
-    )
-    print(
-        f"USD/INR: {USD_TO_INR_EXCHANGE_RATE:.6f} mid-market rate (Upstox, "
-        "2026-12-10 10:00 PM IST). No unverified numeric pricing constants; "
-        "account-specific discounts, free-tier treatment, and taxes are not included."
-    )
-    print(
-        "Cost formula: ((average input tokens x input USD/M) + "
-        "(average output tokens x output USD/M)) / 1,000,000 x 1,000; "
-        "INR cost = USD cost x USD/INR."
-    )
-    print("Averages include zero-token local responses. Negative reduction means an increase.")
+    if not args.md:
+        print(
+            f"Compared {len(baseline_results)} results in the same question order; "
+            f"{len(evaluated_question_numbers)} of {len(eval_questions)} evaluation questions."
+        )
+        print(
+            f"Cost basis: published {PRICING_MODEL} prices checked {PRICING_CHECKED_DATE}; "
+            f"${INPUT_TOKEN_PRICE_USD_PER_MILLION:.2f}/million input and "
+            f"${OUTPUT_TOKEN_PRICE_USD_PER_MILLION:.2f}/million output tokens."
+        )
+        print(
+            f"USD/INR: {USD_TO_INR_EXCHANGE_RATE:.6f} mid-market rate (Upstox, "
+            "2026-12-10 10:00 PM IST). No unverified numeric pricing constants; "
+            "account-specific discounts, free-tier treatment, and taxes are not included."
+        )
+        print(
+            "Cost formula: ((average input tokens x input USD/M) + "
+            "(average output tokens x output USD/M)) / 1,000,000 x 1,000; "
+            "INR cost = USD cost x USD/INR."
+        )
+        print("Averages include zero-token local responses. Negative reduction means an increase.")
     accuracy_label = (
         "Accuracy"
         if results_complete and grades is not None and grades["complete"]
         else "Provisional accuracy"
     )
-    print(comparison_table(baseline_summary, mine_summary, grades, accuracy_label))
-    print(
-        "Measurement notes: latency covers complete per-question processing and retry "
-        "waiting; one-time BM25 initialization at module import is excluded. Output "
-        "token counts include thinking tokens as reported by llm.py. Token costs are "
-        "estimates from successful API response metadata and may omit potentially "
-        "billable failed attempts."
+    main_table = comparison_table(
+        baseline_summary, mine_summary, grades, accuracy_label,
+        args.label_baseline, args.label_mine,
     )
+    llm_table = llm_only_table(
+        baseline_results, mine_results, args.label_baseline, args.label_mine
+    )
+    if args.md:
+        print("### All questions\n")
+        print(main_table)
+        print("\n### LLM-answered questions only\n")
+        print(llm_table)
+    else:
+        print(main_table)
+        print("\nLLM-answered questions only")
+        print(llm_table)
+        print(
+            "Measurement notes: latency covers complete per-question processing and retry "
+            "waiting; one-time BM25 initialization at module import is excluded. Output "
+            "token counts include thinking tokens as reported by llm.py. Token costs are "
+            "estimates from successful API response metadata and may omit potentially "
+            "billable failed attempts."
+        )
     return 0
 
 

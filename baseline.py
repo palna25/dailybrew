@@ -30,15 +30,22 @@ def answer(question):
             "latency_s": round(time.perf_counter() - start, 6)}
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, help="run only the first N questions")
-    args = parser.parse_args()
+    parser.add_argument("--questions", default="eval/questions.txt", help="question file path")
+    parser.add_argument("--out", default="results_baseline.json", help="output JSON path")
+    args = parser.parse_args(argv)
 
-    questions = [q.strip() for q in open("eval/questions.txt", encoding="utf-8") if q.strip()]
+    with open(args.questions, encoding="utf-8") as questions_file:
+        questions = [q.strip() for q in questions_file if q.strip()]
     if args.limit is not None:
         questions = questions[:args.limit]
     results = [answer(q) for q in questions]
-    with open("results_baseline.json", "w", encoding="utf-8") as output_file:
+    with open(args.out, "w", encoding="utf-8") as output_file:
         json.dump(results, output_file, indent=2, ensure_ascii=False)
     print("done:", len(results), "questions")
+
+
+if __name__ == "__main__":
+    main()
