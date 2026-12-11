@@ -1,11 +1,11 @@
 # Order lookup scalability benchmark
 
-Run date: 2026-12-11  
+Run date: 2026-12-11<br>
 Dataset: 100,000 synthetic orders, 30,000 generated customer identities, 28,943 distinct customer phones represented in orders<br>
-Random seed: 20261211  
-Python: 3.11.8  
-SQLite: 3.43.1  
-Reference time: 2026-11-27T12:00:00  
+Random seed: 20261211<br>
+Python: 3.11.8<br>
+SQLite: 3.43.1<br>
+Reference time: 2026-11-27T12:00:00<br>
 Status counts: packed 25,084, shipped 25,091, delivered 24,934, returned 24,891
 
 ## Results
@@ -33,7 +33,7 @@ Order ID lookup remains indexed in the second configuration because the `order_i
 ## Interpretation
 
 - The full order-ID search is faster with secondary indexes because the customer-history query that follows the primary-key match benefits from `idx_orders_phone_created`. The primary-key index is retained in both configurations; it was not added for the indexed run.
-- In this recorded benchmark, the stale-shipment SQL query was approximately 6.0 times slower with `(status, created_at)` than without secondary indexes (188.4593 ms versus 31.4059 ms median). Low selectivity, table-row retrieval, sorting, and cache behaviour are possible contributing factors; these timings do not prove a cause.
+- The stale-shipment SQL query's indexed-to-unindexed median latency ratio is 6.0 (188.4593 ms indexed / 31.4059 ms unindexed). A ratio below 1 means the indexed query was faster; above 1 means it was slower. Low selectivity, table-row retrieval, sorting, and cache behaviour are possible contributing factors, not proven causes.
 - The stale-shipment timing measures the separate SQL query documented below. It does not measure the full `core.flags_summary` workflow, which also performs Python filtering and additional flag processing.
 - Indexed measurements ran first, followed by measurements without secondary indexes. Measurement order and cache effects can influence the results.
 
@@ -41,7 +41,7 @@ Order ID lookup remains indexed in the second configuration because the `order_i
 
 The query selects `status = 'shipped' AND created_at < '2026-11-20T12:00:00'`, which implements the same strict greater-than-seven-days cutoff as `core.is_stale_shipped` using the reference time in `core.DEFAULT_NOW`. Indexed and unindexed configurations returned the same 22,278 order IDs.
 
-Indexed plan: `SEARCH orders USING INDEX idx_orders_status_created (status=? AND created_at<?); USE TEMP B-TREE FOR RIGHT PART OF ORDER BY`  
+Indexed plan: `SEARCH orders USING INDEX idx_orders_status_created (status=? AND created_at<?); USE TEMP B-TREE FOR RIGHT PART OF ORDER BY`<br>
 Without secondary indexes plan: `SCAN orders; USE TEMP B-TREE FOR ORDER BY`
 
 | Configuration | Repetitions | Median (ms) | p95 (ms) |

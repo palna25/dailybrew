@@ -20,24 +20,69 @@ class TestOrderToolApp(unittest.TestCase):
     def tearDown(self) -> None:
         self.tmp_dir.cleanup()
 
+    @staticmethod
+    def search_fragment(html: str) -> str:
+        return html.split('id="customer-search"', 1)[1].split('id="open-tickets"', 1)[0]
+
+    def test_fresh_temporary_database_is_built_for_dashboard(self) -> None:
+        self.assertTrue(self.db_path.exists())
+        conn = order_app.core.build_db(self.db_path)
+        try:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0], 1000)
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM tickets").fetchone()[0], 16)
+        finally:
+            conn.close()
+
     def test_home_page_shows_now_open_tickets_and_flags(self) -> None:
         resp = self.client.get("/")
         self.assertEqual(resp.status_code, 200)
         html = resp.get_data(as_text=True)
 
         self.assertIn("2026-11-27T12:00:00", html)
-        self.assertIn("nothing is actually sent", html.lower())
-        self.assertIn("Open Tickets (13)", html)
+        self.assertIn("not saved or sent", html.lower())
+        self.assertIn('href="#customer-search"', html)
+        self.assertIn('href="#open-tickets"', html)
+        self.assertIn('href="#operational-flags"', html)
+        self.assertIn('aria-label="Operational summary"', html)
+        self.assertIn("Open tickets", html)
+        self.assertIn("Stale shipped orders", html)
+        self.assertIn("Multiple open tickets", html)
         self.assertIn("Copy reply", html)
         self.assertIn("<textarea", html)
         self.assertIn("Multiple open tickets (2)", html)
+        self.assertIn("class=\"summary-count\">13</span>", html)
+        self.assertIn("class=\"summary-count\">61</span>", html)
+        self.assertIn("class=\"summary-count\">2</span>", html)
+        self.assertIn("<details class=\"ticket-card\">", html)
+        self.assertIn("Search a registered phone number, order ID, or AWB", html)
+        self.assertIn("shipment timestamps are unavailable", html)
+        self.assertIn("does not fetch live courier updates", html)
+        self.assertIn("This draft was not sent", html)
+        self.assertIn("Copy was blocked. Select the reply text", html)
+        self.assertIn('document.execCommand("copy")', html)
         # Closed ticket X10 (T516) must not appear anywhere on the page.
         self.assertNotIn("T516", html)
         # Flags summary counts: 61 stale shipped orders, 2 multi-ticket customers.
-        self.assertIn("Stale Shipped Orders (&gt; 7 days since created, not delivered): 61", html)
-        self.assertIn("Customers with More Than 1 Open Ticket: 2", html)
+        self.assertIn("Shipped orders older than 7 days by creation time", html)
+        self.assertIn("Customers with more than one open ticket", html)
         self.assertIn("T503, T504", html)
         self.assertIn("T505, T506", html)
+
+    def test_empty_ticket_and_flag_states_are_clear(self) -> None:
+        conn = order_app.core.build_db(self.db_path)
+        try:
+            with conn:
+                conn.execute("DELETE FROM tickets")
+                conn.execute("DELETE FROM orders")
+        finally:
+            conn.close()
+
+        empty_app = order_app.create_app(db_path=self.db_path)
+        empty_app.testing = True
+        html = empty_app.test_client().get("/").get_data(as_text=True)
+        self.assertIn("There are no open tickets in this dataset", html)
+        self.assertIn("No shipped orders exceed the seven-day creation-age threshold", html)
+        self.assertIn("No customer has more than one open ticket", html)
 
     def test_phone_search_shows_all_orders_newest_first_and_stale_badge(self) -> None:
         resp = self.client.get("/?q=9876500011")
@@ -47,10 +92,11 @@ class TestOrderToolApp(unittest.TestCase):
         self.assertIn("Asha R", html)
         self.assertIn("9876500011", html)
         self.assertIn("Matched by: phone", html)
-        self.assertIn("Shipped 7 days ago, not delivered", html)
+        self.assertIn("Stale-shipment review", html)
+        self.assertNotIn("not delivered", html.lower())
 
-        # Scope ordering check to the Search results table (after Matched by, before Open Tickets).
-        results_table = html.split("Matched by:")[1].split("Open Tickets")[0]
+        # Scope ordering check to the customer search section.
+        results_table = self.search_fragment(html).split("Matched by:")[1]
         self.assertLess(results_table.index("DB10233"), results_table.index("DB10231"))
         self.assertIn("Instant Coffee x3", results_table)
         self.assertIn("Cold Brew 6-pack x1", results_table)
@@ -64,7 +110,7 @@ class TestOrderToolApp(unittest.TestCase):
                 html = resp.get_data(as_text=True)
                 self.assertIn("Asha R", html)
                 self.assertIn(expected_match, html)
-                results_table = html.split("Matched by:")[1].split("Open Tickets")[0]
+                results_table = self.search_fragment(html).split("Matched by:")[1]
                 self.assertIn("DB10233", results_table)
                 self.assertIn("DB10231", results_table)
 
@@ -73,6 +119,16 @@ class TestOrderToolApp(unittest.TestCase):
         self.assertEqual(resp.status_code, 200)
         html = resp.get_data(as_text=True)
         self.assertIn("No order or customer found matching", html)
+
+    def test_search_guidance_and_editable_temporary_reply(self) -> None:
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn("Enter a phone number, order ID, or AWB", html)
+        self.assertIn('id="reply-T501"', html)
+        self.assertIn('<textarea id="reply-T501">', html)
+        self.assertNotIn('<textarea id="reply-T501" readonly', html)
+        self.assertNotIn('<textarea id="reply-T501" disabled', html)
+        self.assertIn("Edits are temporary", html)
+        self.assertIn("Copied to clipboard. This draft was not sent.", html)
 
     def test_script_query_is_escaped_by_jinja(self) -> None:
         resp = self.client.get("/?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E")
@@ -95,7 +151,7 @@ class TestOrderToolApp(unittest.TestCase):
         self.assertEqual(resp.status_code, 200)
         html = resp.get_data(as_text=True)
         self.assertIn("2026-10-01T00:00:00", html)
-        self.assertIn("Stale Shipped Orders (&gt; 7 days since created, not delivered): 0", html)
+        self.assertIn("No shipped orders exceed the seven-day creation-age threshold", html)
 
 
 if __name__ == "__main__":

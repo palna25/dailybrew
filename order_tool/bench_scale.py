@@ -212,7 +212,7 @@ def run_benchmark() -> str:
     if indexed_stale != unindexed_stale:
         raise AssertionError("Stale-shipment results differ between index configurations")
     status_counts = {status: sum(row[4] == status for row in rows) for status in STATUSES}
-    stale_slowdown = (
+    stale_median_ratio = (
         statistics.median(indexed_stale_timings)
         / statistics.median(unindexed_stale_timings)
     )
@@ -220,10 +220,10 @@ def run_benchmark() -> str:
 
 Run date: {date.today().isoformat()}<br>
 Dataset: {ORDER_COUNT:,} synthetic orders, {CUSTOMER_COUNT:,} generated customer identities, {distinct_order_phones:,} distinct customer phones represented in orders<br>
-Random seed: {SEED}  
-Python: {sys.version.split()[0]}  
-SQLite: {sqlite3.sqlite_version}  
-Reference time: {NOW.isoformat(timespec='seconds')}  
+Random seed: {SEED}<br>
+Python: {sys.version.split()[0]}<br>
+SQLite: {sqlite3.sqlite_version}<br>
+Reference time: {NOW.isoformat(timespec='seconds')}<br>
 Status counts: {', '.join(f'{status} {count:,}' for status, count in status_counts.items())}
 
 ## Results
@@ -243,7 +243,7 @@ Order ID lookup remains indexed in the second configuration because the `order_i
 ## Interpretation
 
 - The full order-ID search is faster with secondary indexes because the customer-history query that follows the primary-key match benefits from `idx_orders_phone_created`. The primary-key index is retained in both configurations; it was not added for the indexed run.
-- In this run, the stale-shipment SQL query was approximately {stale_slowdown:.1f} times slower with `(status, created_at)` than without secondary indexes ({statistics.median(indexed_stale_timings):.4f} ms versus {statistics.median(unindexed_stale_timings):.4f} ms median). Low selectivity, table-row retrieval, sorting, and cache behaviour are possible contributing factors; these timings do not prove a cause.
+- The stale-shipment SQL query's indexed-to-unindexed median latency ratio is {stale_median_ratio:.1f} ({statistics.median(indexed_stale_timings):.4f} ms indexed / {statistics.median(unindexed_stale_timings):.4f} ms unindexed). A ratio below 1 means the indexed query was faster; above 1 means it was slower. Low selectivity, table-row retrieval, sorting, and cache behaviour are possible contributing factors, not proven causes.
 - The stale-shipment timing measures the separate SQL query documented below. It does not measure the full `core.flags_summary` workflow, which also performs Python filtering and additional flag processing.
 - Indexed measurements ran first, followed by measurements without secondary indexes. Measurement order and cache effects can influence the results.
 
@@ -251,7 +251,7 @@ Order ID lookup remains indexed in the second configuration because the `order_i
 
 The query selects `status = 'shipped' AND created_at < '{(NOW - core.STALE_SHIPPED_AGE).isoformat(timespec='seconds')}'`, which implements the same strict greater-than-seven-days cutoff as `core.is_stale_shipped` using the reference time in `core.DEFAULT_NOW`. Indexed and unindexed configurations returned the same {len(indexed_stale):,} order IDs.
 
-Indexed plan: `{'; '.join(indexed_stale_plan)}`  
+Indexed plan: `{'; '.join(indexed_stale_plan)}`<br>
 Without secondary indexes plan: `{'; '.join(unindexed_stale_plan)}`
 
 | Configuration | Repetitions | Median (ms) | p95 (ms) |

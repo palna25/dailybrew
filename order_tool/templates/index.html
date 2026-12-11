@@ -2,183 +2,231 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily Brew — Internal Order &amp; Ticket Support</title>
   <style>
     :root {
-      --bg: #f6f4ef;
-      --card: #ffffff;
-      --ink: #1f2933;
-      --muted: #52606d;
-      --border: #d9e2ec;
-      --accent: #7c4a2d;
-      --accent-soft: #f5ebe4;
+      --bg: #f6f2ec;
+      --card: #fffdfa;
+      --ink: #2f2925;
+      --muted: #6d625b;
+      --border: #e3d7cc;
+      --accent: #754326;
+      --accent-soft: #f4e9df;
       --warn-bg: #fff4e5;
-      --warn-ink: #8a4b08;
-      --warn-border: #f3c68f;
-      --flag-bg: #fdecec;
-      --flag-ink: #9b1c1c;
-      --flag-border: #f5b5b5;
-      --ok-bg: #e6f4ea;
-      --ok-ink: #1e6b34;
+      --warn-ink: #80500f;
+      --warn-border: #e9c58f;
+      --flag-bg: #fae8e6;
+      --flag-ink: #8b3028;
+      --flag-border: #e9b6b1;
+      --focus: #bd7b3e;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       padding: 24px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 14px;
-      line-height: 1.45;
       color: var(--ink);
       background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
+    summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .container { max-width: 1160px; margin: 0 auto; }
     header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
       border-bottom: 2px solid var(--border);
     }
-    h1 { margin: 0; font-size: 22px; color: var(--accent); }
-    h2 { margin: 0 0 12px; font-size: 17px; }
-    h3 { margin: 16px 0 8px; font-size: 15px; }
-    .now-pill {
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-family: Consolas, monospace;
-      font-size: 13px;
+    h1 { margin: 0; color: var(--accent); font-size: clamp(22px, 3vw, 29px); }
+    h2 { margin: 0 0 14px; font-size: 19px; }
+    h3 { margin: 18px 0 8px; font-size: 16px; }
+    p { margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .now-pill, .badge {
+      display: inline-block;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
     }
-    .card {
+    .now-pill {
+      padding: 7px 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-family: Consolas, monospace;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .summary-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 76px;
+      padding: 14px 16px;
+      color: var(--ink);
+      text-decoration: none;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 18px;
-      margin-bottom: 20px;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgb(65 42 25 / 5%);
     }
-    .search-form {
+    .summary-card:hover { border-color: var(--accent); }
+    .summary-label { display: block; font-weight: 650; }
+    .summary-count { color: var(--accent); font-size: 25px; font-weight: 750; }
+    .section-nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
       display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .search-form input[type="text"] {
-      flex: 1;
-      max-width: 460px;
-      padding: 8px 10px;
-      border: 1px solid #bcccdc;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-    button, .btn-link {
-      padding: 8px 14px;
-      border-radius: 4px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .btn-secondary {
-      background: #fff;
-      color: var(--ink);
-      border-color: #bcccdc;
-    }
-    .muted { color: var(--muted); }
-    .demo-note {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      border: 1px solid var(--warn-border);
-      padding: 8px 12px;
-      border-radius: 4px;
-      margin-bottom: 14px;
-      font-weight: 500;
-    }
-    .error-box {
-      background: var(--flag-bg);
-      color: var(--flag-ink);
-      border: 1px solid var(--flag-border);
-      padding: 10px 12px;
-      border-radius: 4px;
-      margin-top: 12px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-right: 4px;
-    }
-    .badge-stale {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      border: 1px solid var(--warn-border);
-    }
-    .badge-multi {
-      background: var(--flag-bg);
-      color: var(--flag-ink);
-      border: 1px solid var(--flag-border);
-    }
-    .badge-info {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 13px;
-    }
-    th, td {
-      text-align: left;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th { background: #f0f4f8; font-weight: 600; }
-    .ticket-card {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 14px;
-      margin-bottom: 14px;
-      background: #fcfcfd;
-    }
-    .ticket-header {
-      display: flex;
-      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 8px;
+      margin: 0 0 18px;
+      padding: 10px;
+      background: rgb(246 242 236 / 96%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
     }
-    .ticket-message {
-      background: #f0f4f8;
-      padding: 8px 10px;
-      border-radius: 4px;
-      margin: 8px 0;
-    }
-    textarea {
-      width: 100%;
-      min-height: 110px;
-      padding: 8px 10px;
-      border: 1px solid #bcccdc;
-      border-radius: 4px;
-      font-family: inherit;
+    .section-nav a, .button {
+      display: inline-block;
+      padding: 8px 13px;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 5px;
+      font: inherit;
       font-size: 13px;
-      line-height: 1.45;
-      margin-top: 6px;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
     }
-    .reply-actions {
+    .section-nav a:hover, .button:hover { background: #5c321c; }
+    .button-secondary, .section-nav a.secondary {
+      color: var(--accent);
+      background: var(--card);
+    }
+    .card {
+      margin-bottom: 18px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgb(65 42 25 / 4%);
+      scroll-margin-top: 82px;
+    }
+    .section-intro { max-width: 820px; margin: -5px 0 14px; }
+    .search-form { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    .search-form input[type="text"] {
+      flex: 1 1 360px;
+      min-width: 0;
+      max-width: 650px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cbb9aa;
+      border-radius: 5px;
+      font: inherit;
+    }
+    .demo-note, .info-note, .error-box, .empty-state {
+      padding: 11px 14px;
+      border: 1px solid;
+      border-radius: 6px;
+    }
+    .demo-note {
+      margin: 12px 0;
+      color: var(--warn-ink);
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .info-note, .empty-state {
+      color: var(--muted);
+      background: #f8f4ef;
+      border-color: var(--border);
+    }
+    .error-box {
+      margin-top: 12px;
+      color: var(--flag-ink);
+      background: var(--flag-bg);
+      border-color: var(--flag-border);
+    }
+    .badge { margin: 2px 4px 2px 0; padding: 3px 9px; }
+    .badge-stale { color: var(--warn-ink); background: var(--warn-bg); border: 1px solid var(--warn-border); }
+    .badge-multi { color: var(--flag-ink); background: var(--flag-bg); border: 1px solid var(--flag-border); }
+    .badge-info { color: var(--accent); background: var(--accent-soft); }
+    .table-wrap { width: 100%; overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    th { color: #49382c; background: #f2e9df; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fdf9f4; }
+    code { font-family: Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
+    .result-heading { margin-top: 15px; }
+    .ticket-list { display: grid; gap: 10px; }
+    .ticket-card {
+      overflow: hidden;
+      background: #fffdfa;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .ticket-card[open] { box-shadow: 0 2px 8px rgb(65 42 25 / 5%); }
+    .ticket-summary {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 6px;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 12px 14px;
+      cursor: pointer;
+      list-style-position: inside;
     }
-    code { font-family: Consolas, monospace; font-size: 12px; }
+    .ticket-summary::-webkit-details-marker { color: var(--accent); }
+    .ticket-summary-main { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; }
+    .ticket-content { padding: 0 14px 15px; border-top: 1px solid var(--border); }
+    .ticket-message { margin: 12px 0; padding: 10px 12px; background: #f4eee7; border-radius: 5px; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 112px;
+      margin-top: 6px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cbb9aa;
+      border-radius: 5px;
+      font: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .reply-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .copy-status { min-height: 1.5em; }
+    .copy-status.error { color: var(--flag-ink); }
+    .flag-group { margin-top: 22px; }
+    .flag-group:first-of-type { margin-top: 0; }
+    @media (max-width: 700px) {
+      body { padding: 14px; }
+      header { align-items: flex-start; }
+      .summary-grid { grid-template-columns: 1fr; gap: 8px; }
+      .summary-card { min-height: 62px; padding: 10px 13px; }
+      .section-nav { position: static; }
+      .section-nav a { flex: 1 1 42%; text-align: center; }
+      .card { padding: 15px; }
+      .search-form input[type="text"] { flex-basis: 100%; max-width: none; }
+      .search-form .button, .search-form .button-link { flex: 1; text-align: center; }
+      .ticket-summary { align-items: flex-start; flex-direction: column; }
+      .ticket-summary-main { padding-left: 3px; }
+    }
   </style>
 </head>
 <body>
@@ -186,231 +234,242 @@
     <header>
       <div>
         <h1>Daily Brew — Where Is My Order?</h1>
-        <div class="muted">Internal customer support lookup &amp; open ticket triage</div>
+        <div class="muted">Internal customer support lookup and open-ticket triage</div>
       </div>
-      <div class="now-pill">Reference time (--now): {{ now_display }}</div>
+      <div class="now-pill">Reference time: {{ now_display }}</div>
     </header>
 
-    <section class="card">
-      <h2>Order &amp; Customer Search</h2>
-      <form class="search-form" method="get" action="/">
-        <input
-          type="text"
-          name="q"
-          maxlength="{{ max_query_length }}"
-          value="{{ query }}"
-          placeholder="Phone (e.g. +91 98765-00011), Order ID (DB10231), or AWB (DL883201)"
-        >
-        <button type="submit">Search</button>
-        {% if query %}
-          <a class="btn-link btn-secondary" href="/">Clear</a>
-        {% endif %}
-      </form>
-
-      {% if query_error %}
-        <div class="error-box">{{ query_error }}</div>
-      {% elif search_result is not none %}
-        {% if search_result.found %}
-          <p style="margin-top: 14px;">
-            <strong>{{ search_result.customer.name }}</strong>
-            &middot; Phone: <code>{{ search_result.customer.phone }}</code>
-            &middot; <span class="badge badge-info">Matched by: {{ search_result.matched_by }}</span>
-            &middot; {{ search_result.orders | length }} order(s), newest first
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>Order ID</th>
-                <th>Created At</th>
-                <th>Status</th>
-                <th>Courier</th>
-                <th>AWB</th>
-                <th>Items</th>
-                <th>Total (INR)</th>
-                <th>Age</th>
-                <th>Flags</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for order in search_result.orders %}
-                <tr>
-                  <td><code>{{ order.order_id }}</code></td>
-                  <td>{{ order.created_at }}</td>
-                  <td>{{ order.status }}</td>
-                  <td>{{ order.courier or "—" }}</td>
-                  <td><code>{{ order.awb or "—" }}</code></td>
-                  <td>{{ order["items"] }}</td>
-                  <td>{{ order.total }}</td>
-                  <td>{{ order.days_since_created }}d</td>
-                  <td>
-                    {% if order.stale_shipped %}
-                      <span class="badge badge-stale">Shipped {{ order.days_since_created | int }} days ago, not delivered</span>
-                    {% else %}
-                      —
-                    {% endif %}
-                  </td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        {% else %}
-          <div class="error-box">{{ search_result.message }}</div>
-        {% endif %}
-      {% endif %}
+    <section class="summary-grid" aria-label="Operational summary">
+      <a class="summary-card" href="#open-tickets">
+        <span><span class="summary-label">Open tickets</span><span class="muted">Needs a support reply</span></span>
+        <span class="summary-count">{{ open_tickets | length }}</span>
+      </a>
+      <a class="summary-card" href="#operational-flags">
+        <span><span class="summary-label">Stale shipped orders</span><span class="muted">Older than 7 days by creation time</span></span>
+        <span class="summary-count">{{ flags.stale_shipped_orders | length }}</span>
+      </a>
+      <a class="summary-card" href="#multiple-ticket-customers">
+        <span><span class="summary-label">Multiple open tickets</span><span class="muted">Customers with more than one</span></span>
+        <span class="summary-count">{{ flags.multi_ticket_customers | length }}</span>
+      </a>
     </section>
 
-    <section class="card">
-      <h2>Open Tickets ({{ open_tickets | length }})</h2>
-      <div class="demo-note">
-        Demo only: suggested replies can be edited and copied below, and nothing is actually sent.
-      </div>
+    <nav class="section-nav" aria-label="Dashboard sections">
+      <a href="#customer-search">Customer search</a>
+      <a href="#open-tickets" class="secondary">Open tickets</a>
+      <a href="#operational-flags" class="secondary">Operational flags</a>
+    </nav>
 
-      {% for entry in open_tickets %}
-        <div class="ticket-card">
-          <div class="ticket-header">
-            <div>
-              <strong>{{ entry.ticket.ticket_id }}</strong>
-              &middot; <span class="badge badge-info">{{ entry.ticket.channel }}</span>
-              &middot; <span class="muted">{{ entry.ticket.created_at }}</span>
-              &middot; Customer:
-              {% if entry.customer.name %}
-                <strong>{{ entry.customer.name }}</strong>
-              {% else %}
-                <span class="muted">Unknown</span>
-              {% endif %}
-              (<code>{{ entry.customer.phone }}</code>)
-            </div>
-            <div>
-              {% if entry.flags.stale_shipped_latest %}
-                <span class="badge badge-stale">Shipped {{ entry.latest_order.days_since_created | int }} days ago, not delivered</span>
-              {% endif %}
-              {% if entry.flags.multi_open_tickets %}
-                <span class="badge badge-multi">Multiple open tickets ({{ entry.open_ticket_count }})</span>
-              {% endif %}
-              {% if entry.flags.no_orders %}
-                <span class="badge badge-multi">No orders found</span>
-              {% endif %}
-            </div>
-          </div>
+    <main>
+      <section class="card" id="customer-search">
+        <h2>Order and customer search</h2>
+        <p class="section-intro muted">Search a registered phone number, order ID, or AWB. Phone, order ID, and AWB matches show all orders for that customer, newest first.</p>
+        <form class="search-form" method="get" action="/">
+          <input type="text" name="q" maxlength="{{ max_query_length }}" value="{{ query }}"
+            aria-label="Phone number, order ID, or AWB"
+            placeholder="e.g. +91 98765-00011, DB10231, or DL883201">
+          <button class="button" type="submit">Search</button>
+          {% if query %}<a class="button button-secondary button-link" href="/">Clear</a>{% endif %}
+        </form>
 
-          <div class="ticket-message">
-            <strong>Customer message:</strong> {{ entry.ticket.message }}
-          </div>
-
-          {% if entry.latest_order %}
-            <div class="muted">
-              Latest order: <code>{{ entry.latest_order.order_id }}</code>
-              &middot; Status: <strong>{{ entry.latest_order.status }}</strong>
-              &middot; Courier: {{ entry.latest_order.courier or "—" }}
-              &middot; AWB: <code>{{ entry.latest_order.awb or "—" }}</code>
-              &middot; <a href="/?q={{ entry.customer.phone }}">View all orders</a>
+        {% if query_error %}
+          <div class="error-box" role="alert">{{ query_error }}</div>
+        {% elif search_result is not none %}
+          {% if search_result.found %}
+            <p class="result-heading">
+              <strong>{{ search_result.customer.name }}</strong>
+              &middot; Phone: <code>{{ search_result.customer.phone }}</code>
+              &middot; <span class="badge badge-info">Matched by: {{ search_result.matched_by }}</span>
+              &middot; {{ search_result.orders | length }} order(s), newest first
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th>Order ID</th><th>Created at</th><th>Status</th><th>Courier</th><th>AWB</th>
+                  <th>Items</th><th>Total (INR)</th><th>Age</th><th>Flags</th>
+                </tr></thead>
+                <tbody>
+                  {% for order in search_result.orders %}
+                    <tr>
+                      <td><code>{{ order.order_id }}</code></td>
+                      <td>{{ order.created_at }}</td>
+                      <td>{{ order.status }}</td>
+                      <td>{{ order.courier or "—" }}</td>
+                      <td><code>{{ order.awb or "—" }}</code></td>
+                      <td>{{ order["items"] }}</td>
+                      <td>{{ order.total }}</td>
+                      <td>{{ order.days_since_created }} days</td>
+                      <td>{% if order.stale_shipped %}<span class="badge badge-stale">Stale-shipment review</span>{% else %}—{% endif %}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
             </div>
           {% else %}
-            <div class="muted">Latest order: none on file for this phone number.</div>
+            <div class="error-box" role="status">{{ search_result.message }}</div>
           {% endif %}
+        {% else %}
+          <div class="empty-state">Enter a phone number, order ID, or AWB to find a customer’s orders. Search results include every order on the matched customer account.</div>
+        {% endif %}
+      </section>
 
-          {% if entry.other_stale_shipped_orders %}
-            <div class="muted" style="margin-top: 4px;">
-              Other stale shipped orders for this customer:
-              {% for old in entry.other_stale_shipped_orders %}
-                <code>{{ old.order_id }}</code> (Shipped {{ old.days_since_created | int }} days ago){% if not loop.last %}, {% endif %}
-              {% endfor %}
-            </div>
-          {% endif %}
+      <section class="card" id="open-tickets">
+        <h2>Open tickets <span class="badge badge-info">{{ open_tickets | length }}</span></h2>
+        <p class="section-intro muted">Select a ticket to review its message, order details, flags, and suggested reply.</p>
+        <div class="demo-note">Suggested replies are editable drafts. Edits are temporary: they are not saved or sent.</div>
+        <div class="info-note">Courier and AWB values shown here are stored order details. This dashboard does not fetch live courier updates.</div>
 
-          <label for="reply-{{ entry.ticket.ticket_id }}" class="muted" style="display:block; margin-top:8px;">
-            Suggested reply (editable, demo only):
-          </label>
-          <textarea id="reply-{{ entry.ticket.ticket_id }}">{{ entry.suggested_reply }}</textarea>
-          <div class="reply-actions">
-            <button type="button" class="btn-secondary copy-btn" data-target="reply-{{ entry.ticket.ticket_id }}">
-              Copy reply
-            </button>
-            <span class="muted copy-status"></span>
+        {% if open_tickets %}
+          <div class="ticket-list">
+            {% for entry in open_tickets %}
+              <details class="ticket-card">
+                <summary class="ticket-summary">
+                  <span class="ticket-summary-main">
+                    <strong>{{ entry.ticket.ticket_id }}</strong>
+                    <span class="badge badge-info">{{ entry.ticket.channel }}</span>
+                    <span class="muted">{{ entry.ticket.created_at }}</span>
+                    <span>Customer: <strong>{{ entry.customer.name or "Unknown" }}</strong></span>
+                    <code>{{ entry.customer.phone }}</code>
+                  </span>
+                  <span>
+                    {% if entry.flags.stale_shipped_latest %}<span class="badge badge-stale">Stale-shipment review</span>{% endif %}
+                    {% if entry.flags.multi_open_tickets %}<span class="badge badge-multi">Multiple open tickets ({{ entry.open_ticket_count }})</span>{% endif %}
+                    {% if entry.flags.no_orders %}<span class="badge badge-multi">No orders found</span>{% endif %}
+                  </span>
+                </summary>
+                <div class="ticket-content">
+                  <div class="ticket-message"><strong>Customer message:</strong> {{ entry.ticket.message }}</div>
+
+                  {% if entry.latest_order %}
+                    <div>
+                      <strong>Latest order:</strong> <code>{{ entry.latest_order.order_id }}</code>
+                      &middot; Status: <strong>{{ entry.latest_order.status }}</strong>
+                      &middot; Created: {{ entry.latest_order.created_at }}
+                      &middot; Courier: {{ entry.latest_order.courier or "—" }}
+                      &middot; AWB: <code>{{ entry.latest_order.awb or "—" }}</code>
+                      &middot; <a href="{{ url_for('index', q=entry.customer.phone) }}">View all orders</a>
+                    </div>
+                  {% else %}
+                    <div class="muted">No order is on file for this phone number.</div>
+                  {% endif %}
+
+                  {% if entry.other_stale_shipped_orders %}
+                    <p class="muted"><strong>Other stale-shipment flags:</strong>
+                      {% for old in entry.other_stale_shipped_orders %}
+                        <code>{{ old.order_id }}</code> (created {{ old.days_since_created }} days ago){% if not loop.last %}, {% endif %}
+                      {% endfor %}
+                    </p>
+                  {% endif %}
+
+                  <label for="reply-{{ entry.ticket.ticket_id }}"><strong>Suggested reply</strong> <span class="muted">(editable, temporary draft)</span></label>
+                  <textarea id="reply-{{ entry.ticket.ticket_id }}">{{ entry.suggested_reply }}</textarea>
+                  <div class="reply-actions">
+                    <button type="button" class="button button-secondary copy-btn" data-target="reply-{{ entry.ticket.ticket_id }}">Copy reply</button>
+                    <span class="muted copy-status" role="status" aria-live="polite"></span>
+                  </div>
+                </div>
+              </details>
+            {% endfor %}
           </div>
+        {% else %}
+          <div class="empty-state">There are no open tickets in this dataset.</div>
+        {% endif %}
+      </section>
+
+      <section class="card" id="operational-flags">
+        <h2>Operational flags</h2>
+        <p class="info-note">Stale-shipment age is calculated from order creation time because shipment timestamps are unavailable. A flag is a review cue only; it does not confirm a courier update or a delivery delay. Reference time: <code>{{ flags.now }}</code>.</p>
+
+        <div class="flag-group" id="stale-shipments">
+          <h3>Shipped orders older than 7 days by creation time <span class="badge badge-stale">{{ flags.stale_shipped_orders | length }}</span></h3>
+          {% if flags.stale_shipped_orders %}
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Order ID</th><th>Customer</th><th>Phone</th><th>Courier</th><th>AWB</th><th>Age since created</th></tr></thead>
+                <tbody>
+                  {% for order in flags.stale_shipped_orders %}
+                    <tr>
+                      <td><a href="{{ url_for('index', q=order.order_id) }}"><code>{{ order.order_id }}</code></a></td>
+                      <td>{{ order.customer_name }}</td>
+                      <td><code>{{ order.customer_phone }}</code></td>
+                      <td>{{ order.courier or "—" }}</td>
+                      <td><code>{{ order.awb or "—" }}</code></td>
+                      <td>{{ order.days_since_created }} days</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="empty-state">No shipped orders exceed the seven-day creation-age threshold at {{ flags.now }}.</div>
+          {% endif %}
         </div>
-      {% else %}
-        <p class="muted">No open tickets.</p>
-      {% endfor %}
-    </section>
 
-    <section class="card">
-      <h2>Flags Summary</h2>
-
-      <h3>1. Stale Shipped Orders (&gt; 7 days since created, not delivered): {{ flags.stale_shipped_orders | length }}</h3>
-      {% if flags.stale_shipped_orders %}
-        <table>
-          <thead>
-            <tr>
-              <th>Order ID</th>
-              <th>Customer</th>
-              <th>Phone</th>
-              <th>Courier</th>
-              <th>AWB</th>
-              <th>Age (days)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for order in flags.stale_shipped_orders %}
-              <tr>
-                <td><a href="/?q={{ order.order_id }}"><code>{{ order.order_id }}</code></a></td>
-                <td>{{ order.customer_name }}</td>
-                <td><code>{{ order.customer_phone }}</code></td>
-                <td>{{ order.courier }}</td>
-                <td><code>{{ order.awb }}</code></td>
-                <td>{{ order.days_since_created }}</td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      {% else %}
-        <p class="muted">No stale shipped orders at {{ flags.now }}.</p>
-      {% endif %}
-
-      <h3>2. Customers with More Than 1 Open Ticket: {{ flags.multi_ticket_customers | length }}</h3>
-      {% if flags.multi_ticket_customers %}
-        <table>
-          <thead>
-            <tr>
-              <th>Phone</th>
-              <th>Customer Name</th>
-              <th>Open Tickets</th>
-              <th>Ticket IDs</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for cust in flags.multi_ticket_customers %}
-              <tr>
-                <td><a href="/?q={{ cust.customer_phone }}"><code>{{ cust.customer_phone }}</code></a></td>
-                <td>{{ cust.customer_name or "Unknown" }}</td>
-                <td>{{ cust.open_ticket_count }}</td>
-                <td><code>{{ cust.ticket_ids | join(", ") }}</code></td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      {% else %}
-        <p class="muted">No customers with multiple open tickets.</p>
-      {% endif %}
-    </section>
+        <div class="flag-group" id="multiple-ticket-customers">
+          <h3>Customers with more than one open ticket <span class="badge badge-multi">{{ flags.multi_ticket_customers | length }}</span></h3>
+          {% if flags.multi_ticket_customers %}
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Phone</th><th>Customer name</th><th>Open tickets</th><th>Ticket IDs</th></tr></thead>
+                <tbody>
+                  {% for cust in flags.multi_ticket_customers %}
+                    <tr>
+                      <td><a href="{{ url_for('index', q=cust.customer_phone) }}"><code>{{ cust.customer_phone }}</code></a></td>
+                      <td>{{ cust.customer_name or "Unknown" }}</td>
+                      <td>{{ cust.open_ticket_count }}</td>
+                      <td><code>{{ cust.ticket_ids | join(", ") }}</code></td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="empty-state">No customer has more than one open ticket.</div>
+          {% endif %}
+        </div>
+      </section>
+    </main>
   </div>
 
   <script>
-    document.querySelectorAll(".copy-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var box = document.getElementById(btn.dataset.target);
-        var status = btn.parentElement.querySelector(".copy-status");
-        if (!box) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(box.value).then(function () {
-            status.textContent = "Copied (demo only — not sent).";
-          });
-        } else {
-          box.select();
-          document.execCommand("copy");
-          status.textContent = "Copied (demo only — not sent).";
+    function showCopyStatus(status, message, failed) {
+      status.textContent = message;
+      status.classList.toggle("error", failed);
+    }
+
+    async function copyReply(button) {
+      var box = document.getElementById(button.dataset.target);
+      var status = button.parentElement.querySelector(".copy-status");
+      if (!box || !status) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(box.value);
+          showCopyStatus(status, "Copied to clipboard. This draft was not sent.", false);
+          return;
+        } catch (error) {
+          // Fall through to the selection-based copy attempt.
         }
-      });
+      }
+
+      var copied = false;
+      try {
+        box.focus();
+        box.select();
+        copied = document.execCommand("copy");
+      } catch (error) {
+        copied = false;
+      }
+
+      if (copied) {
+        showCopyStatus(status, "Copied to clipboard. This draft was not sent.", false);
+      } else {
+        showCopyStatus(status, "Copy was blocked. Select the reply text and press Ctrl+C (or Command+C).", true);
+      }
+    }
+
+    document.querySelectorAll(".copy-btn").forEach(function (button) {
+      button.addEventListener("click", function () { copyReply(button); });
     });
   </script>
 </body>
