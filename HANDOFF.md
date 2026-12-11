@@ -77,3 +77,8 @@ Need from others: none.
 Done: Added the exact V2 completeness instruction after the existing prompt and Hinglish instruction; V1 and local-route behavior are preserved. The first Codex evaluation run was blocked by WinError 10013 socket restrictions; the human then ran the four authorized Gemini commands once each through the regular VS Code PowerShell terminal. All 17 mocked tests passed. Verified the four generated result files as valid UTF-8 JSON with expected counts, nonempty answers, valid token/latency fields, and the reported local/LLM and token totals. Protected tracked benchmark, grade, evaluation, README, AI_NOTES, and AGENTS files match HEAD; brewbuddy-v1 tag is present. Held-out question and expected-answer contents were not opened.
 Unfinished: C3 evaluation outputs are recorded; manual grading is pending.
 Need from others: Human to grade the results; no push requested.
+
+## part-b 2026-12-11 17:48
+Done: Following the human's approved V2 selection in e499d18, changed answer() and the CLI default to V2 while keeping explicit --variant v1 and --variant v2 options. Added mocked tests for default V2 and explicit V1 behavior. All 19 tests pass; the default measure.py tables are unchanged. Protected results, grades, evaluation files, README, AI_NOTES, AGENTS and the brewbuddy-v1 tag remain unchanged.
+Unfinished: Final variant selection is implemented; no further Part B task is in progress.
+Need from others: none.

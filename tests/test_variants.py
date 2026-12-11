@@ -1,6 +1,10 @@
 """V1/V2 prompt behavior tests; the LLM is always mocked."""
 from pathlib import Path
+import contextlib
+import io
+import json
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -16,9 +20,12 @@ class VariantPromptTests(unittest.TestCase):
         self.mock_call = self.call_patch.start()
         self.addCleanup(self.call_patch.stop)
 
-    def captured_prompt(self, question, variant):
+    def captured_prompt(self, question, variant=None):
         self.mock_call.reset_mock()
-        result, ids = brewbuddy.answer(question, variant=variant)
+        if variant is None:
+            result, ids = brewbuddy.answer(question)
+        else:
+            result, ids = brewbuddy.answer(question, variant=variant)
         self.mock_call.assert_called_once()
         prompt = self.mock_call.call_args.args[0]
         expected_entries = brewbuddy.retrieve(brewbuddy.expand_hinglish_query(question)[0])
@@ -32,6 +39,43 @@ class VariantPromptTests(unittest.TestCase):
         question = "How do I make cold brew at home?"
         _, _, prompt, expected_v1 = self.captured_prompt(question, "v1")
         self.assertEqual(prompt, expected_v1)
+
+    def test_default_answer_uses_v2_and_explicit_v1_remains_available(self):
+        question = "How do I make cold brew at home?"
+        _, _, default_prompt, _ = self.captured_prompt(question)
+        _, _, explicit_v2_prompt, _ = self.captured_prompt(question, "v2")
+        self.assertEqual(default_prompt, explicit_v2_prompt)
+
+        _, _, explicit_v1_prompt, expected_v1 = self.captured_prompt(question, "v1")
+        self.assertEqual(explicit_v1_prompt, expected_v1)
+        self.assertNotIn(brewbuddy.V2_COMPLETENESS_INSTRUCTION, explicit_v1_prompt)
+
+    def test_cli_defaults_to_v2_and_accepts_explicit_v1(self):
+        question = "How do I make cold brew at home?"
+        with tempfile.TemporaryDirectory() as directory:
+            questions_path = Path(directory) / "questions.txt"
+            default_out = Path(directory) / "default.json"
+            v1_out = Path(directory) / "v1.json"
+            questions_path.write_text(question + "\n", encoding="utf-8")
+
+            self.mock_call.reset_mock()
+            with contextlib.redirect_stdout(io.StringIO()):
+                brewbuddy.main([
+                    "--questions", str(questions_path), "--out", str(default_out),
+                ])
+            default_prompt = self.mock_call.call_args.args[0]
+            self.assertIn(brewbuddy.V2_COMPLETENESS_INSTRUCTION, default_prompt)
+            self.assertEqual(json.loads(default_out.read_text(encoding="utf-8"))[0]["question"], question)
+
+            self.mock_call.reset_mock()
+            with contextlib.redirect_stdout(io.StringIO()):
+                brewbuddy.main([
+                    "--questions", str(questions_path), "--out", str(v1_out),
+                    "--variant", "v1",
+                ])
+            v1_prompt = self.mock_call.call_args.args[0]
+            self.assertNotIn(brewbuddy.V2_COMPLETENESS_INSTRUCTION, v1_prompt)
+            self.assertEqual(json.loads(v1_out.read_text(encoding="utf-8"))[0]["question"], question)
 
     def test_v2_prompt_is_v1_plus_exact_block(self):
         question = "How do I make cold brew at home?"

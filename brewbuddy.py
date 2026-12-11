@@ -251,7 +251,7 @@ KNOWLEDGE BASE:
 """
 
 
-def answer(question, variant="v1"):
+def answer(question, variant="v2"):
     local_start = time.perf_counter()
     expanded_query, is_hinglish, hinglish_health = expand_hinglish_query(question)
     health_question = is_health_question(question) or hinglish_health
@@ -315,7 +315,7 @@ def main(argv=None):
     parser.add_argument("--limit", type=int, help="run only the first N questions")
     parser.add_argument("--questions", default="eval/questions.txt", help="question file path")
     parser.add_argument("--out", default="results_mine.json", help="output JSON path")
-    parser.add_argument("--variant", choices=("v1", "v2"), default="v1")
+    parser.add_argument("--variant", choices=("v1", "v2"), default="v2")
     args = parser.parse_args(argv)
 
     with open(args.questions, encoding="utf-8") as questions_file:
