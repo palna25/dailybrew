@@ -72,3 +72,8 @@ Need from others: none.
 Done: Added --questions and --out options to baseline.py and brewbuddy.py while retaining defaults and --limit; brewbuddy.py accepts --variant v1/v2 with identical current behavior. measure.py now accepts alternate result, question, grade, column and label paths, prints an LLM-only comparison based on Brew Buddy's nonzero input-token rows, reports routing counts, and supports Markdown output. All 13 tests passed with mocked API calls; the existing V1 comparison remained 1097.00 vs 199.73 average input tokens, 7/15 vs 12/15 good answers. V1 result files and manual grades were not changed.
 Unfinished: C2 complete; C3 has not started.
 Need from others: none.
+
+## part-b 2026-12-11 17:33
+Done: Added the exact V2 completeness instruction after the existing prompt and Hinglish instruction; V1 and local-route behavior are preserved. The first Codex evaluation run was blocked by WinError 10013 socket restrictions; the human then ran the four authorized Gemini commands once each through the regular VS Code PowerShell terminal. All 17 mocked tests passed. Verified the four generated result files as valid UTF-8 JSON with expected counts, nonempty answers, valid token/latency fields, and the reported local/LLM and token totals. Protected tracked benchmark, grade, evaluation, README, AI_NOTES, and AGENTS files match HEAD; brewbuddy-v1 tag is present. Held-out question and expected-answer contents were not opened.
+Unfinished: C3 evaluation outputs are recorded; manual grading is pending.
+Need from others: Human to grade the results; no push requested.

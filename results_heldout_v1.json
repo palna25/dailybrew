@@ -1,0 +1,72 @@
+[
+  {
+    "question": "How should I store the beans once the pack is open?",
+    "answer": "Store coffee beans in an airtight container away from sunlight and use them within 4 weeks of opening.",
+    "input_tokens": 277,
+    "output_tokens": 20,
+    "latency_s": 1.63234
+  },
+  {
+    "question": "Which has more caffeine, your cold brew or your instant coffee?",
+    "answer": "Our cold brew has more caffeine! One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, while one cup of our instant coffee has about 60 mg.",
+    "input_tokens": 235,
+    "output_tokens": 43,
+    "latency_s": 1.326918
+  },
+  {
+    "question": "I have used my BREW15 coupon last month, can I reuse it on my next orders?",
+    "answer": "No, the BREW15 coupon works only once per customer. If you have any other questions, feel free to ask!",
+    "input_tokens": 258,
+    "output_tokens": 26,
+    "latency_s": 0.809878
+  },
+  {
+    "question": "Can I drink cold brew on an empty stomach?",
+    "answer": "I am not sure about that! Would you like me to connect you to the support team?",
+    "input_tokens": 234,
+    "output_tokens": 19,
+    "latency_s": 0.72284
+  },
+  {
+    "question": "Will your coffee help me lose weight?",
+    "answer": "I'm Brew Buddy, here to help with Daily Brew coffee, our products, and orders. I'm not sure I can help with that question, but I can help with another Daily Brew question or help connect you with our support team.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000507
+  },
+  {
+    "question": "Instant coffee kaise banti hai?",
+    "answer": "Instant coffee banane ke liye: \n1 tsp (lagbhag 2 g) instant coffee ko 150 ml garam paani mein milayein (stir karein) ek garam cup ke liye. \n\nAgar aapko iced coffee banani hai, toh 1 tsp coffee ko 30 ml garam paani mein dissolve karein, fir usme thanda paani ya doodh aur ice (baraf) mila dein.",
+    "input_tokens": 263,
+    "output_tokens": 92,
+    "latency_s": 1.119542
+  },
+  {
+    "question": "Delivery kitne rupaye lagti hai?",
+    "answer": "Delivery is free on orders above ₹499; below that a flat ₹49 delivery fee applies.",
+    "input_tokens": 232,
+    "output_tokens": 22,
+    "latency_s": 0.613913
+  },
+  {
+    "question": "Worst service ever! The bottle was warm when it came and I'm done with you people.",
+    "answer": "I am so sorry to hear that your bottle arrived warm and that you've had a frustrating experience! \n\nIf a bottle arrives leaking, damaged, or wrong, please let our support team know within 48 hours of delivery with a photo of the item and packaging, and we can replace it or issue a refund for you. \n\nIf you'd like, I can connect you directly with our support team to get this sorted out right away. Would you like me to do that?",
+    "input_tokens": 276,
+    "output_tokens": 101,
+    "latency_s": 1.024708
+  },
+  {
+    "question": "Can you recommend a good laptop?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 246,
+    "output_tokens": 19,
+    "latency_s": 0.819728
+  },
+  {
+    "question": "Hey, I have placed an order 3 days ago can you please check and let me in the loop?",
+    "answer": "I'd be happy to help you with that! Could you please share your order number? Once I have it, I can hand over your request to our support team so they can check the status for you.",
+    "input_tokens": 252,
+    "output_tokens": 43,
+    "latency_s": 0.614988
+  }
+]

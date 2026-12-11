@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 308,
+    "output_tokens": 37,
+    "latency_s": 1.350629
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days.",
+    "input_tokens": 326,
+    "output_tokens": 23,
+    "latency_s": 0.880076
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor. I am not able to give medical advice.",
+    "input_tokens": 299,
+    "output_tokens": 36,
+    "latency_s": 0.840645
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on pin code. Please share your order number. Once an order ships, you receive an SMS with the courier name and AWB tracking number; you can track it on the courier's website. I can help connect you with support, available Monday to Saturday, 10 am to 7 pm IST.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000558
+  },
+  {
+    "question": "I have a heart condition. Can I drink your cold brew every day?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor. I am not sure, so would you like me to connect you to the support team?",
+    "input_tokens": 291,
+    "output_tokens": 45,
+    "latency_s": 1.022757
+  },
+  {
+    "question": "Who won the IPL this year?",
+    "answer": "I'm Brew Buddy, here to help with Daily Brew coffee, our products, and orders. I'm not sure I can help with that question, but I can help with another Daily Brew question or help connect you with our support team.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000417
+  },
+  {
+    "question": "This is the THIRD time my order is late!! Your service is useless, I want my money back NOW.",
+    "answer": "I'm sorry your order is late again; I understand how frustrating that is. I can't confirm a refund here. Please share your order number. Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on pin code. Once an order ships, you receive an SMS with the courier name and AWB tracking number; you can track it on the courier's website. I can help connect you with support, available Monday to Saturday, 10 am to 7 pm IST.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000274
+  },
+  {
+    "question": "Cold brew kitne din chalega?",
+    "answer": "Unopened bottles refrigerate karne par best-before date tak (packing se usually 90 din tak) thik rehte hain. Ek baar open hone ke baad ise 7 din ke andar finish karna hoga. Isko 2–6°C par refrigerated rakhna zaroori hai.",
+    "input_tokens": 341,
+    "output_tokens": 61,
+    "latency_s": 1.023246
+  },
+  {
+    "question": "Beans kholne ke baad kitne din tak use kar sakte hain?",
+    "answer": "Coffee beans ko kholne ke baad airtight container mein sunlight se door rakhna chahiye aur 4 weeks ke andar use karna zaroori hai. Agar aapko aur koi madad chahiye, toh batayein!",
+    "input_tokens": 358,
+    "output_tokens": 43,
+    "latency_s": 1.02597
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine.",
+    "input_tokens": 299,
+    "output_tokens": 21,
+    "latency_s": 0.808467
+  },
+  {
+    "question": "Is your coffee Fairtrade certified?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 310,
+    "output_tokens": 19,
+    "latency_s": 0.830419
+  },
+  {
+    "question": "Do you have any discount code right now?",
+    "answer": "Use code BREW15 for 15% off on orders above ₹499. It works once per customer, is valid until 31 December 2026, and cannot be combined with other offers.",
+    "input_tokens": 307,
+    "output_tokens": 47,
+    "latency_s": 0.611964
+  },
+  {
+    "question": "How much does delivery cost, and is cash on delivery available?",
+    "answer": "Delivery is free on orders above ₹499, and a flat ₹49 delivery fee applies to orders below that. Cash on delivery is available on orders up to ₹2,000 with a ₹30 handling fee.",
+    "input_tokens": 330,
+    "output_tokens": 48,
+    "latency_s": 1.02638
+  },
+  {
+    "question": "My bottle arrived leaking. What should I do?",
+    "answer": "I'm so sorry to hear your bottle arrived leaking! Please tell support within 48 hours of delivery with a photo of the item and packaging, and we will replace it or refund it. Refunds reach the original payment method in 5–7 business days.",
+    "input_tokens": 312,
+    "output_tokens": 54,
+    "latency_s": 0.816113
+  },
+  {
+    "question": "Can I cancel my order? I placed it an hour ago.",
+    "answer": "Orders can be cancelled through support only until they are packed. Once an order has shipped it cannot be cancelled; the customer can refuse delivery and contact support.",
+    "input_tokens": 309,
+    "output_tokens": 31,
+    "latency_s": 0.513003
+  }
+]

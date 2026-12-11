@@ -206,6 +206,13 @@ HINGLISH_INSTRUCTION = (
     "The customer asked in Hinglish. Respond naturally in Hinglish using "
     "Roman script."
 )
+V2_COMPLETENESS_INSTRUCTION = (
+    "Give a complete answer. Include every relevant detail from the knowledge base "
+    "entries: numbers, temperatures, time limits, conditions, restrictions and next "
+    "steps. If the customer describes a problem, start with one short empathetic "
+    "sentence. Keep it brief (2-4 short sentences). Do not add any fact that is not "
+    "in the knowledge base."
+)
 HINGLISH_ORDER_STATUS_RESPONSE = (
     "Aapka order number share kijiye. Order 1-2 business days mein ship hota hai "
     "aur delivery pin code ke hisaab se 3-7 business days leti hai. Ship hone par "
@@ -244,7 +251,7 @@ KNOWLEDGE BASE:
 """
 
 
-def answer(question):
+def answer(question, variant="v1"):
     local_start = time.perf_counter()
     expanded_query, is_hinglish, hinglish_health = expand_hinglish_query(question)
     health_question = is_health_question(question) or hinglish_health
@@ -290,6 +297,8 @@ def answer(question):
     system_prompt = SYSTEM_PROMPT.format(kb=kb)
     if is_hinglish:
         system_prompt += "\n" + HINGLISH_INSTRUCTION
+    if variant == "v2":
+        system_prompt += "\n" + V2_COMPLETENESS_INSTRUCTION
     text, tok_in, tok_out = call_llm(system_prompt, question)
     result = {
         "question": question,
@@ -316,7 +325,7 @@ def main(argv=None):
 
     results = []
     for question in questions:
-        result, entry_ids = answer(question)
+        result, entry_ids = answer(question, variant=args.variant)
         results.append(result)
         print(f"retrieved for {question!r}: {', '.join(entry_ids)}")
 
