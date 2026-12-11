@@ -1,7 +1,7 @@
 # Order lookup scalability benchmark
 
 Run date: 2026-12-11  
-Dataset: 100,000 synthetic orders, 30,000 distinct customers  
+Dataset: 100,000 synthetic orders, 30,000 generated customer identities, 28,943 distinct customer phones represented in orders<br>
 Random seed: 20261211  
 Python: 3.11.8  
 SQLite: 3.43.1  
@@ -29,6 +29,13 @@ The tables report median and p95 per lookup in milliseconds, with 1,000 lookups 
 | AWB | 22.1038 | 24.9101 |
 
 Order ID lookup remains indexed in the second configuration because the `order_id` primary key is retained. AWB and phone lookups lose their secondary indexes.
+
+## Interpretation
+
+- The full order-ID search is faster with secondary indexes because the customer-history query that follows the primary-key match benefits from `idx_orders_phone_created`. The primary-key index is retained in both configurations; it was not added for the indexed run.
+- In this recorded benchmark, the stale-shipment SQL query was approximately 6.0 times slower with `(status, created_at)` than without secondary indexes (188.4593 ms versus 31.4059 ms median). Low selectivity, table-row retrieval, sorting, and cache behaviour are possible contributing factors; these timings do not prove a cause.
+- The stale-shipment timing measures the separate SQL query documented below. It does not measure the full `core.flags_summary` workflow, which also performs Python filtering and additional flag processing.
+- Indexed measurements ran first, followed by measurements without secondary indexes. Measurement order and cache effects can influence the results.
 
 ## Stale-shipment query
 
@@ -88,11 +95,11 @@ The order ID and AWB lookup plans show customer resolution; phone plans show fet
 
 ## Methodology and limitations
 
-- The script creates a disposable SQLite database under the system temporary directory and removes it when the run ends. Orders use the same columns and primary-key definition as `order_tool/core.py`; there are 100,000 rows across all four statuses and 30,000 generated customer identities.
+- The script creates a disposable SQLite database under the system temporary directory and removes it when the run ends. Orders use the same columns and primary-key definition as `order_tool/core.py`; there are 100,000 rows across all four statuses, 30,000 generated customer identities, and 28,943 distinct customer phones represented in those orders.
 - A fixed seed creates the data and the 1,000 query inputs per lookup type. The same query lists are run first with the `awb`, `(customer_phone, created_at)`, and `(status, created_at)` indexes, then after dropping those secondary indexes. The `order_id` primary-key index is preserved.
 - Each timed search invokes `core.search`; the timer includes SQL execution, fetched rows, Python order enrichment, and result assembly, using `time.perf_counter`. Median and nearest-rank p95 summarize the 1,000 elapsed times. Index setup, synthetic data generation, and database build time are excluded.
 - Stale-shipment results are fetched with the strict cutoff SQL in both configurations and compared by ordered order-ID list. The threshold is exactly seven days before the fixed reference time; equality at the cutoff is excluded.
-- These are single-machine timings on synthetic data, not production guarantees. They measure local application lookup logic and SQLite work, not Flask request overhead, browser rendering, network latency, concurrent load, or production storage characteristics. OS and SQLite cache state can affect the values.
+- These are single-machine timings on synthetic data, not production guarantees. They measure local application lookup logic and SQLite work, not Flask request overhead, browser rendering, network latency, concurrent load, or production storage characteristics. Indexed measurements ran first, so measurement order and cache effects are limitations.
 - A B-tree index keeps keys in sorted, searchable pages. For matching predicates, SQLite can seek to a small part of the index and visit matching rows; without a useful secondary index it scans the table. The primary-key B-tree still makes order-ID lookup indexed even when secondary indexes are removed.
 
 Run from the repository root with `.\.venv\Scripts\python.exe order_tool/bench_scale.py`.

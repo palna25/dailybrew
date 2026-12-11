@@ -11,6 +11,7 @@ import sys
 import tempfile
 import time
 from contextlib import closing
+from datetime import date
 from pathlib import Path
 
 import core
@@ -158,64 +159,67 @@ def format_plans(plans: dict[str, list[str]]) -> str:
 def run_benchmark() -> str:
     rng = random.Random(SEED + 1)
     rows = synthetic_rows()
+    distinct_order_phones = len({row[1] for row in rows})
     with tempfile.TemporaryDirectory(prefix="daily_brew_scale_") as temp_dir:
         db_path = Path(temp_dir) / "orders_scale.db"
         # Disable prepared-statement reuse so EXPLAIN is recompiled after DDL.
-        conn_context = closing(sqlite3.connect(db_path, cached_statements=0))
-        conn = conn_context.__enter__()
-        conn.row_factory = sqlite3.Row
-        conn.execute(CREATE_ORDERS)
-        conn.executemany(
-            "INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rows
-        )
-        conn.commit()
-        order_ids = [row[0] for row in rows]
-        awbs = [row[6] for row in rows]
-        phones_with_orders = [str(row[1]) for row in rows]
-        inputs = {
-            "Phone (all customer orders)": [rng.choice(phones_with_orders) for _ in range(LOOKUP_COUNT)],
-            "Order ID": [rng.choice(order_ids) for _ in range(LOOKUP_COUNT)],
-            "AWB": [rng.choice(awbs) for _ in range(LOOKUP_COUNT)],
-        }
-
-        for statement in SECONDARY_INDEXES:
-            conn.execute(statement)
-        conn.commit()
-        indexed_plans = plan_groups(conn)
-        indexed_timings = timed_searches(conn, inputs)
-        indexed_stale, indexed_stale_timings = timed_stale_queries(conn)
-        indexed_stale_plan = query_plan(
-            conn, STALE_SQL, ((NOW - core.STALE_SHIPPED_AGE).isoformat(timespec="seconds"),)
-        )
-
-        for index_name in (
-            "idx_orders_awb", "idx_orders_phone_created", "idx_orders_status_created"
-        ):
-            conn.execute(f"DROP INDEX {index_name}")
-        conn.commit()
-        remaining_indexes = {
-            row[0]
-            for row in conn.execute(
-                "SELECT name FROM sqlite_master WHERE type = 'index'"
+        with closing(sqlite3.connect(db_path, cached_statements=0)) as conn:
+            conn.row_factory = sqlite3.Row
+            conn.execute(CREATE_ORDERS)
+            conn.executemany(
+                "INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", rows
             )
-        }
-        if remaining_indexes != {"sqlite_autoindex_orders_1"}:
-            raise AssertionError(f"Unexpected indexes remain: {sorted(remaining_indexes)}")
-        unindexed_plans = plan_groups(conn)
-        unindexed_timings = timed_searches(conn, inputs)
-        unindexed_stale, unindexed_stale_timings = timed_stale_queries(conn)
-        unindexed_stale_plan = query_plan(
-            conn, STALE_SQL, ((NOW - core.STALE_SHIPPED_AGE).isoformat(timespec="seconds"),)
-        )
-        conn_context.__exit__(None, None, None)
+            conn.commit()
+            order_ids = [row[0] for row in rows]
+            awbs = [row[6] for row in rows]
+            phones_with_orders = [str(row[1]) for row in rows]
+            inputs = {
+                "Phone (all customer orders)": [rng.choice(phones_with_orders) for _ in range(LOOKUP_COUNT)],
+                "Order ID": [rng.choice(order_ids) for _ in range(LOOKUP_COUNT)],
+                "AWB": [rng.choice(awbs) for _ in range(LOOKUP_COUNT)],
+            }
+
+            for statement in SECONDARY_INDEXES:
+                conn.execute(statement)
+            conn.commit()
+            indexed_plans = plan_groups(conn)
+            indexed_timings = timed_searches(conn, inputs)
+            indexed_stale, indexed_stale_timings = timed_stale_queries(conn)
+            indexed_stale_plan = query_plan(
+                conn, STALE_SQL, ((NOW - core.STALE_SHIPPED_AGE).isoformat(timespec="seconds"),)
+            )
+
+            for index_name in (
+                "idx_orders_awb", "idx_orders_phone_created", "idx_orders_status_created"
+            ):
+                conn.execute(f"DROP INDEX {index_name}")
+            conn.commit()
+            remaining_indexes = {
+                row[0]
+                for row in conn.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'index'"
+                )
+            }
+            if remaining_indexes != {"sqlite_autoindex_orders_1"}:
+                raise AssertionError(f"Unexpected indexes remain: {sorted(remaining_indexes)}")
+            unindexed_plans = plan_groups(conn)
+            unindexed_timings = timed_searches(conn, inputs)
+            unindexed_stale, unindexed_stale_timings = timed_stale_queries(conn)
+            unindexed_stale_plan = query_plan(
+                conn, STALE_SQL, ((NOW - core.STALE_SHIPPED_AGE).isoformat(timespec="seconds"),)
+            )
 
     if indexed_stale != unindexed_stale:
         raise AssertionError("Stale-shipment results differ between index configurations")
     status_counts = {status: sum(row[4] == status for row in rows) for status in STATUSES}
+    stale_slowdown = (
+        statistics.median(indexed_stale_timings)
+        / statistics.median(unindexed_stale_timings)
+    )
     report = f"""# Order lookup scalability benchmark
 
-Run date: 2026-12-11  
-Dataset: {ORDER_COUNT:,} synthetic orders, {CUSTOMER_COUNT:,} distinct customers  
+Run date: {date.today().isoformat()}<br>
+Dataset: {ORDER_COUNT:,} synthetic orders, {CUSTOMER_COUNT:,} generated customer identities, {distinct_order_phones:,} distinct customer phones represented in orders<br>
 Random seed: {SEED}  
 Python: {sys.version.split()[0]}  
 SQLite: {sqlite3.sqlite_version}  
@@ -235,6 +239,13 @@ The tables report median and p95 per lookup in milliseconds, with {LOOKUP_COUNT:
 {format_table(unindexed_timings)}
 
 Order ID lookup remains indexed in the second configuration because the `order_id` primary key is retained. AWB and phone lookups lose their secondary indexes.
+
+## Interpretation
+
+- The full order-ID search is faster with secondary indexes because the customer-history query that follows the primary-key match benefits from `idx_orders_phone_created`. The primary-key index is retained in both configurations; it was not added for the indexed run.
+- In this run, the stale-shipment SQL query was approximately {stale_slowdown:.1f} times slower with `(status, created_at)` than without secondary indexes ({statistics.median(indexed_stale_timings):.4f} ms versus {statistics.median(unindexed_stale_timings):.4f} ms median). Low selectivity, table-row retrieval, sorting, and cache behaviour are possible contributing factors; these timings do not prove a cause.
+- The stale-shipment timing measures the separate SQL query documented below. It does not measure the full `core.flags_summary` workflow, which also performs Python filtering and additional flag processing.
+- Indexed measurements ran first, followed by measurements without secondary indexes. Measurement order and cache effects can influence the results.
 
 ## Stale-shipment query
 
@@ -262,11 +273,11 @@ The order ID and AWB lookup plans show customer resolution; phone plans show fet
 
 ## Methodology and limitations
 
-- The script creates a disposable SQLite database under the system temporary directory and removes it when the run ends. Orders use the same columns and primary-key definition as `order_tool/core.py`; there are 100,000 rows across all four statuses and 30,000 generated customer identities.
+- The script creates a disposable SQLite database under the system temporary directory and removes it when the run ends. Orders use the same columns and primary-key definition as `order_tool/core.py`; there are 100,000 rows across all four statuses, 30,000 generated customer identities, and the reported number of distinct customer phones represented in those orders.
 - A fixed seed creates the data and the 1,000 query inputs per lookup type. The same query lists are run first with the `awb`, `(customer_phone, created_at)`, and `(status, created_at)` indexes, then after dropping those secondary indexes. The `order_id` primary-key index is preserved.
 - Each timed search invokes `core.search`; the timer includes SQL execution, fetched rows, Python order enrichment, and result assembly, using `time.perf_counter`. Median and nearest-rank p95 summarize the 1,000 elapsed times. Index setup, synthetic data generation, and database build time are excluded.
 - Stale-shipment results are fetched with the strict cutoff SQL in both configurations and compared by ordered order-ID list. The threshold is exactly seven days before the fixed reference time; equality at the cutoff is excluded.
-- These are single-machine timings on synthetic data, not production guarantees. They measure local application lookup logic and SQLite work, not Flask request overhead, browser rendering, network latency, concurrent load, or production storage characteristics. OS and SQLite cache state can affect the values.
+- These are single-machine timings on synthetic data, not production guarantees. They measure local application lookup logic and SQLite work, not Flask request overhead, browser rendering, network latency, concurrent load, or production storage characteristics. Indexed measurements ran first, so measurement order and cache effects are limitations.
 - A B-tree index keeps keys in sorted, searchable pages. For matching predicates, SQLite can seek to a small part of the index and visit matching rows; without a useful secondary index it scans the table. The primary-key B-tree still makes order-ID lookup indexed even when secondary indexes are removed.
 
 Run from the repository root with `.\\.venv\\Scripts\\python.exe order_tool/bench_scale.py`.
