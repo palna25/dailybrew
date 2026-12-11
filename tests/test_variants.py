@@ -77,6 +77,30 @@ class VariantPromptTests(unittest.TestCase):
             self.assertNotIn(brewbuddy.V2_COMPLETENESS_INSTRUCTION, v1_prompt)
             self.assertEqual(json.loads(v1_out.read_text(encoding="utf-8"))[0]["question"], question)
 
+    def test_cli_requires_out_before_any_llm_call(self):
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors), self.assertRaises(SystemExit) as raised:
+            brewbuddy.main([])
+        self.assertEqual(raised.exception.code, 2)
+        self.assertIn("--out", errors.getvalue())
+        self.mock_call.assert_not_called()
+
+    def test_cli_rejects_protected_outputs_for_relative_and_absolute_paths(self):
+        project_root = Path(brewbuddy.__file__).resolve().parent
+        protected_names = sorted(brewbuddy.PROTECTED_RESULT_FILENAMES)
+        for name in protected_names:
+            relative_paths = (name, str(Path("nested") / ".." / name))
+            absolute_path = str(project_root / name)
+            for output_path in (*relative_paths, absolute_path):
+                with self.subTest(output_path=output_path):
+                    errors = io.StringIO()
+                    self.mock_call.reset_mock()
+                    with contextlib.redirect_stderr(errors), self.assertRaises(SystemExit) as raised:
+                        brewbuddy.main(["--out", output_path])
+                    self.assertEqual(raised.exception.code, 2)
+                    self.assertIn("protected results file", errors.getvalue())
+                    self.mock_call.assert_not_called()
+
     def test_v2_prompt_is_v1_plus_exact_block(self):
         question = "How do I make cold brew at home?"
         _, _, v1_prompt, _ = self.captured_prompt(question, "v1")

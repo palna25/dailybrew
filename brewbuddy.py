@@ -2,14 +2,25 @@
 import argparse
 import glob
 import json
+import os
 import re
 import time
+from pathlib import Path
 
 from rank_bm25 import BM25Okapi
 
 from llm import call_llm
 
 BM25_SCORE_THRESHOLD = 1.0
+PROJECT_ROOT = Path(__file__).resolve().parent
+PROTECTED_RESULT_FILENAMES = {
+    "results_baseline.json",
+    "results_mine.json",
+    "results_mine_v2.json",
+    "results_heldout_baseline.json",
+    "results_heldout_v1.json",
+    "results_heldout_v2.json",
+}
 
 
 def tokenize(text):
@@ -310,13 +321,29 @@ def answer(question, variant="v2"):
     return result, [entry["id"] for entry in entries]
 
 
+def validated_output_path(path):
+    output_path = Path(path).resolve()
+    output_key = os.path.normcase(str(output_path))
+    protected_paths = {
+        os.path.normcase(str((PROJECT_ROOT / name).resolve()))
+        for name in PROTECTED_RESULT_FILENAMES
+    }
+    if output_key in protected_paths:
+        raise ValueError(f"--out cannot overwrite protected results file: {output_path}")
+    return output_path
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, help="run only the first N questions")
     parser.add_argument("--questions", default="eval/questions.txt", help="question file path")
-    parser.add_argument("--out", default="results_mine.json", help="output JSON path")
+    parser.add_argument("--out", required=True, help="output JSON path (required)")
     parser.add_argument("--variant", choices=("v1", "v2"), default="v2")
     args = parser.parse_args(argv)
+    try:
+        output_path = validated_output_path(args.out)
+    except ValueError as error:
+        parser.error(str(error))
 
     with open(args.questions, encoding="utf-8") as questions_file:
         questions = [q.strip() for q in questions_file if q.strip()]
@@ -329,7 +356,7 @@ def main(argv=None):
         results.append(result)
         print(f"retrieved for {question!r}: {', '.join(entry_ids)}")
 
-    with open(args.out, "w", encoding="utf-8") as output_file:
+    with open(output_path, "w", encoding="utf-8") as output_file:
         json.dump(results, output_file, indent=2, ensure_ascii=False)
     print("done:", len(results), "questions")
 

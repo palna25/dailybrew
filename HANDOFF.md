@@ -82,3 +82,8 @@ Need from others: Human to grade the results; no push requested.
 Done: Following the human's approved V2 selection in e499d18, changed answer() and the CLI default to V2 while keeping explicit --variant v1 and --variant v2 options. Added mocked tests for default V2 and explicit V1 behavior. All 19 tests pass; the default measure.py tables are unchanged. Protected results, grades, evaluation files, README, AI_NOTES, AGENTS and the brewbuddy-v1 tag remain unchanged.
 Unfinished: Final variant selection is implemented; no further Part B task is in progress.
 Need from others: none.
+
+## part-b 2026-12-11 17:54
+Done: Made --out mandatory for the Brew Buddy CLI and reject resolved paths matching the six protected benchmark/evaluation result files. Validation occurs before reading the question file or making any LLM calls; equivalent relative, normalized-relative and absolute paths are covered by mocked tests. V2 remains the default and explicit v1/v2 selection is preserved. All 21 mocked unit tests pass; no result files or API calls were involved.
+Unfinished: This CLI safety correction is complete.
+Need from others: none.
