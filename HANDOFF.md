@@ -18,3 +18,8 @@ Need from others: none yet.
 Done: created `order_tool/data/orders.csv` (expanded to 1,000 rows preserving the 4 sample orders), `order_tool/data/tickets.csv` (preserving the 2 sample tickets), and `order_tool/generate_data.py` (seeded standard-library generator with `SEED=42`, reference timestamp `2026-11-27T12:00:00`, repeat customers, KB-aligned pricing, and shipment-age edge cases). Validated all 9 checks including byte-identical reruns.
 Unfinished: Part C SQLite schema/indexing, phone normalization, order search, stale-shipment and multi-ticket flags, suggested replies, and UI/CLI.
 Need from others: none yet.
+
+## [antigravity] 2026-12-11 17:05
+Done: Task A1 on `part-c` — extended `order_tool/generate_data.py` with 14 deterministic extra tickets (`T503`–`T516`, 16 total: 13 open, 3 closed) covering X1–X10 while preserving the 2 original tickets and `orders.csv` (1,000 rows, LF-normalized SHA-256 `45A86FAA60BF8B515C35F9FD6B4DEA143828F90562B6F736E49473CCAD3CE9E8`); implemented `order_tool/core.py` (Indian mobile phone normalization, SQLite schema and indexes built from CSVs, parameterised search by phone/order_id/AWB, `latest_order`, KB-grounded `suggest_reply`, `open_tickets_view`, `flags_summary`, and CLI); added 10 deterministic `unittest` tests in `order_tool/tests/test_core.py` using temporary DBs. Run/test commands from repo root: `.\.venv\Scripts\python.exe order_tool/generate_data.py --validate`, `.\.venv\Scripts\python.exe -m unittest discover -s order_tool/tests -v`, and `.\.venv\Scripts\python.exe order_tool/core.py search 9876500011 --now 2026-11-27T12:00:00` (also `open-tickets` and `flags`).
+Unfinished: Task A2 (Flask UI and bench script). Do not start A2 until human review.
+Need from others: human review of Task A1 on `part-c`.

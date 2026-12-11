@@ -101,9 +101,11 @@ def _ensure_originals_intact() -> tuple[set[str], set[str]]:
     if TICKETS_PATH.exists():
         with TICKETS_PATH.open("r", encoding="utf-8", newline="") as handle:
             existing_tickets = list(csv.reader(handle))
-        if existing_tickets != expected_ticket_rows:
+        if len(existing_tickets) < len(expected_ticket_rows):
+            raise ValueError("Existing tickets.csv has fewer than 2 sample tickets.")
+        if existing_tickets[: len(expected_ticket_rows)] != expected_ticket_rows:
             raise ValueError(
-                "Existing tickets.csv does not match the 2 preserved sample tickets."
+                "Original 2 sample tickets in tickets.csv do not match expected records."
             )
 
     reserved_phones = {row[1] for row in expected_order_rows[1:]}
@@ -249,8 +251,132 @@ def _generate_courier_and_awb(
             return courier, awb
 
 
+TICKET_WINDOW_START = datetime(2026, 11, 24, 0, 0, 0)
+TICKET_WINDOW_END = datetime(2026, 11, 27, 11, 0, 0)
+EXTRA_TICKET_COUNT = 14
+
+
+def _normalize_phone_digits(raw: str) -> str:
+    """Return 10-digit Indian phone for joining generated tickets in validation."""
+    digits = "".join(ch for ch in raw if ch.isdigit())
+    if len(digits) == 12 and digits.startswith("91"):
+        return digits[2:]
+    if len(digits) == 11 and digits.startswith("0"):
+        return digits[1:]
+    return digits
+
+
+def _ticket_timestamp(rng: random.Random) -> str:
+    """Return a deterministic timestamp in [2026-11-24T00:00:00, 2026-11-27T11:00:00]."""
+    span_seconds = int((TICKET_WINDOW_END - TICKET_WINDOW_START).total_seconds())
+    offset = rng.randint(0, span_seconds)
+    return (TICKET_WINDOW_START + timedelta(seconds=offset)).isoformat(timespec="seconds")
+
+
+def _generate_extra_tickets(all_order_rows: list[list[str | int]]) -> list[list[str]]:
+    """Build 14 deterministic extra tickets (T503..T516) covering X1-X10 scenarios.
+
+    Uses its own RNG seeded from SEED + 1 so order generation remains identical.
+    """
+    ticket_rng = random.Random(SEED + 1)
+    sample_phones = {row[1] for row in _parse_csv_lines(ORIGINAL_ORDER_LINES)}
+
+    by_phone: dict[str, list[dict[str, str]]] = {}
+    for row in all_order_rows:
+        phone = str(row[1])
+        by_phone.setdefault(phone, []).append({
+            "order_id": str(row[0]),
+            "created_at": str(row[3]),
+            "status": str(row[4]),
+        })
+    for orders in by_phone.values():
+        orders.sort(key=lambda r: (r["created_at"], r["order_id"]), reverse=True)
+
+    used_phones = set(sample_phones)
+    seven_days = timedelta(days=7)
+
+    def pick_customer(predicate) -> str:
+        candidates = sorted(
+            phone
+            for phone, orders in by_phone.items()
+            if phone not in used_phones and predicate(orders)
+        )
+        if not candidates:
+            raise RuntimeError("No eligible customer found for test ticket scenario.")
+        chosen = ticket_rng.choice(candidates)
+        used_phones.add(chosen)
+        return chosen
+
+    # X1: latest order shipped > 7 days old, 2 open tickets (whatsapp + email)
+    x1_phone = pick_customer(
+        lambda orders: (
+            orders[0]["status"] == "shipped"
+            and (REFERENCE_NOW - datetime.fromisoformat(orders[0]["created_at"])) > seven_days
+        )
+    )
+    # X2: customer with 3 tickets (2 open, 1 closed)
+    x2_phone = pick_customer(lambda orders: True)
+    # X3: customer with 2 tickets (1 open, 1 closed)
+    x3_phone = pick_customer(lambda orders: True)
+    # X4: open ticket from a phone number with no orders
+    all_phones = set(by_phone.keys())
+    while True:
+        x4_phone = ticket_rng.choice(["6", "7", "8", "9"]) + "".join(
+            ticket_rng.choices("0123456789", k=9)
+        )
+        if x4_phone not in all_phones and x4_phone not in used_phones:
+            used_phones.add(x4_phone)
+            break
+    # X5: latest order delivered (missing / not received message)
+    x5_phone = pick_customer(lambda orders: orders[0]["status"] == "delivered")
+    # X6: latest order shipped < 7 days old
+    x6_phone = pick_customer(
+        lambda orders: (
+            orders[0]["status"] == "shipped"
+            and (REFERENCE_NOW - datetime.fromisoformat(orders[0]["created_at"])) < seven_days
+        )
+    )
+    # X7: phone formatted as "+91 98765-00022" to test normalization on join
+    x7_phone = "+91 98765-00022"
+    # X8: Hinglish message
+    x8_phone = pick_customer(lambda orders: True)
+    # X9: latest order packed (not Asha R)
+    x9_phone = pick_customer(lambda orders: orders[0]["status"] == "packed")
+    # X10: closed ticket only
+    x10_phone = pick_customer(lambda orders: True)
+
+    specs = [
+        (x1_phone, "whatsapp", "Still waiting for my cold brew shipment, tracking hasn't moved", "open"),
+        (x1_phone, "email", "Following up on my delayed shipment, please check with courier", "open"),
+        (x2_phone, "whatsapp", "Hi, can you share an update on my order?", "open"),
+        (x2_phone, "email", "Checking again on the same order status", "open"),
+        (x2_phone, "whatsapp", "Previous address update query resolved, thanks", "closed"),
+        (x3_phone, "whatsapp", "Any update on when my coffee will arrive?", "open"),
+        (x3_phone, "email", "Invoice copy request from last week", "closed"),
+        (x4_phone, "whatsapp", "I placed an order yesterday from another number, please help", "open"),
+        (x5_phone, "email", "Tracking says delivered but one bottle is missing from the box", "open"),
+        (x6_phone, "whatsapp", "When will my shipped order be delivered?", "open"),
+        (x7_phone, "whatsapp", "Order shows delivered on tracker but I have not received it", "open"),
+        (x8_phone, "whatsapp", "mera order kahan hai?", "open"),
+        (x9_phone, "email", "Has my order been dispatched yet?", "open"),
+        (x10_phone, "email", "Got my package today, closing this request", "closed"),
+    ]
+
+    rows: list[list[str]] = []
+    for idx, (phone, channel, message, status) in enumerate(specs, start=503):
+        rows.append([
+            f"T{idx}",
+            phone,
+            _ticket_timestamp(ticket_rng),
+            channel,
+            message,
+            status,
+        ])
+    return rows
+
+
 def generate_dataset() -> None:
-    """Write ``orders.csv`` (1,000 rows) and ensure ``tickets.csv`` (2 rows) exists."""
+    """Write ``orders.csv`` (1,000 rows) and ``tickets.csv`` (16 rows)."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     reserved_phones, seen_awbs = _ensure_originals_intact()
 
@@ -288,11 +414,14 @@ def generate_dataset() -> None:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerows(generated_rows)
 
-    if not TICKETS_PATH.exists():
-        with TICKETS_PATH.open("w", encoding="utf-8", newline="") as handle:
-            handle.write(TICKETS_HEADER + "\n")
-            for line in ORIGINAL_TICKET_LINES:
-                handle.write(line + "\n")
+    all_order_rows = _parse_csv_lines(ORIGINAL_ORDER_LINES) + generated_rows
+    extra_tickets = _generate_extra_tickets(all_order_rows)
+    with TICKETS_PATH.open("w", encoding="utf-8", newline="") as handle:
+        handle.write(TICKETS_HEADER + "\n")
+        for line in ORIGINAL_TICKET_LINES:
+            handle.write(line + "\n")
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerows(extra_tickets)
 
 
 def validate_dataset() -> dict[str, object]:
@@ -303,8 +432,9 @@ def validate_dataset() -> dict[str, object]:
     with TICKETS_PATH.open("r", encoding="utf-8", newline="") as handle:
         tickets = list(csv.DictReader(handle))
 
+    expected_tickets = len(ORIGINAL_TICKET_LINES) + EXTRA_TICKET_COUNT
     assert len(orders) == TARGET_TOTAL_ORDERS, f"Expected 1000 orders, got {len(orders)}"
-    assert len(tickets) == 2, f"Expected 2 tickets, got {len(tickets)}"
+    assert len(tickets) == expected_tickets, f"Expected {expected_tickets} tickets, got {len(tickets)}"
 
     with ORDERS_PATH.open("r", encoding="utf-8", newline="") as handle:
         raw_order_lines = [line.rstrip("\r\n") for line in handle]
@@ -383,9 +513,119 @@ def validate_dataset() -> dict[str, object]:
     assert shipped_gt_7d > 0 and shipped_eq_7d > 0 and shipped_lt_7d > 0
     assert old_delivered > 0 and old_returned > 0
 
+    # Validate extra tickets and all X1-X10 scenarios.
+    ticket_ids = [row["ticket_id"] for row in tickets]
+    assert len(ticket_ids) == len(set(ticket_ids)), "Duplicate ticket_ids found"
+    assert ticket_ids == [f"T{501 + i}" for i in range(expected_tickets)]
+
+    orders_by_phone: dict[str, list[dict[str, str]]] = {}
+    for row in orders:
+        orders_by_phone.setdefault(row["customer_phone"], []).append(row)
+    for cust_orders in orders_by_phone.values():
+        cust_orders.sort(key=lambda r: (r["created_at"], r["order_id"]), reverse=True)
+
+    tickets_by_norm_phone: dict[str, list[dict[str, str]]] = {}
+    for row in tickets[len(ORIGINAL_TICKET_LINES) :]:
+        ts = datetime.fromisoformat(row["created_at"])
+        assert TICKET_WINDOW_START <= ts <= TICKET_WINDOW_END, (
+            f"Ticket {row['ticket_id']} timestamp {row['created_at']} out of range"
+        )
+        assert row["status"] in {"open", "closed"}, f"Invalid ticket status {row['status']}"
+        assert row["channel"] in {"whatsapp", "email"}, f"Invalid channel {row['channel']}"
+
+    for row in tickets:
+        norm = _normalize_phone_digits(row["customer_phone"])
+        assert len(norm) == 10, f"Invalid ticket phone {row['customer_phone']}"
+        tickets_by_norm_phone.setdefault(norm, []).append(row)
+
+    # X1: latest shipped > 7d with 2 open tickets (one whatsapp, one email)
+    assert any(
+        len([t for t in t_list if t["status"] == "open"]) == 2
+        and {t["channel"] for t in t_list if t["status"] == "open"} == {"whatsapp", "email"}
+        and phone in orders_by_phone
+        and orders_by_phone[phone][0]["status"] == "shipped"
+        and (REFERENCE_NOW - datetime.fromisoformat(orders_by_phone[phone][0]["created_at"])) > seven_days
+        for phone, t_list in tickets_by_norm_phone.items()
+    ), "Missing X1 scenario"
+
+    # X2: 2 open + 1 closed tickets for same customer
+    assert any(
+        len([t for t in t_list if t["status"] == "open"]) == 2
+        and len([t for t in t_list if t["status"] == "closed"]) == 1
+        for t_list in tickets_by_norm_phone.values()
+    ), "Missing X2 scenario"
+
+    # X3: 1 open + 1 closed tickets for same customer
+    assert any(
+        len([t for t in t_list if t["status"] == "open"]) == 1
+        and len([t for t in t_list if t["status"] == "closed"]) == 1
+        for t_list in tickets_by_norm_phone.values()
+    ), "Missing X3 scenario"
+
+    # X4: open ticket from phone with no orders
+    assert any(
+        t["status"] == "open" and phone not in orders_by_phone
+        for phone, t_list in tickets_by_norm_phone.items()
+        for t in t_list
+    ), "Missing X4 scenario"
+
+    # X5: open ticket with latest delivered
+    assert any(
+        t["status"] == "open"
+        and phone in orders_by_phone
+        and orders_by_phone[phone][0]["status"] == "delivered"
+        for phone, t_list in tickets_by_norm_phone.items()
+        for t in t_list
+    ), "Missing X5 scenario"
+
+    # X6: open ticket with latest shipped < 7d
+    assert any(
+        t["status"] == "open"
+        and phone in orders_by_phone
+        and orders_by_phone[phone][0]["status"] == "shipped"
+        and (REFERENCE_NOW - datetime.fromisoformat(orders_by_phone[phone][0]["created_at"])) < seven_days
+        for phone, t_list in tickets_by_norm_phone.items()
+        for t in t_list
+    ), "Missing X6 scenario"
+
+    # X7: raw phone formatted like "+91 98765-00022" joining to orders
+    assert any(
+        t["status"] == "open"
+        and t["customer_phone"] == "+91 98765-00022"
+        and _normalize_phone_digits(t["customer_phone"]) in orders_by_phone
+        for t in tickets
+    ), "Missing X7 scenario"
+
+    # X8: Hinglish open ticket
+    assert any(
+        t["status"] == "open" and "mera order kahan hai?" in t["message"].lower()
+        for t in tickets
+    ), "Missing X8 scenario"
+
+    # X9: open ticket with latest packed (not Asha R)
+    assert any(
+        t["status"] == "open"
+        and phone != "9876500011"
+        and phone in orders_by_phone
+        and orders_by_phone[phone][0]["status"] == "packed"
+        for phone, t_list in tickets_by_norm_phone.items()
+        for t in t_list
+    ), "Missing X9 scenario"
+
+    # X10: customer with only closed ticket
+    assert any(
+        len(t_list) == 1 and t_list[0]["status"] == "closed"
+        for t_list in tickets_by_norm_phone.values()
+    ), "Missing X10 scenario"
+
+    open_tickets = sum(1 for row in tickets if row["status"] == "open")
+    closed_tickets = sum(1 for row in tickets if row["status"] == "closed")
+
     return {
         "total_orders": len(orders),
         "total_tickets": len(tickets),
+        "open_tickets": open_tickets,
+        "closed_tickets": closed_tickets,
         "unique_customers": len(phone_counts),
         "repeat_customers": repeat_customers,
         "unique_non_empty_awbs": len(awbs),
