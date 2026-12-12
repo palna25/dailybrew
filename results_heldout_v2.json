@@ -1,0 +1,72 @@
+[
+  {
+    "question": "How should I store the beans once the pack is open?",
+    "answer": "Store coffee beans in an airtight container away from sunlight, and use them within 4 weeks of opening.",
+    "input_tokens": 343,
+    "output_tokens": 21,
+    "latency_s": 1.76666
+  },
+  {
+    "question": "Which has more caffeine, your cold brew or your instant coffee?",
+    "answer": "Our cold brew has about 150 mg of caffeine in one 200 ml bottle, while one cup of our instant coffee has about 60 mg. Therefore, the cold brew has more caffeine!",
+    "input_tokens": 301,
+    "output_tokens": 44,
+    "latency_s": 0.908009
+  },
+  {
+    "question": "I have used my BREW15 coupon last month, can I reuse it on my next orders?",
+    "answer": "No, the coupon code BREW15 works only once per customer. It is valid until 31 December 2026 for 15% off on orders above ₹499, but it cannot be reused on your next orders.",
+    "input_tokens": 324,
+    "output_tokens": 52,
+    "latency_s": 0.920813
+  },
+  {
+    "question": "Can I drink cold brew on an empty stomach?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 300,
+    "output_tokens": 19,
+    "latency_s": 5.735495
+  },
+  {
+    "question": "Will your coffee help me lose weight?",
+    "answer": "I'm Brew Buddy, here to help with Daily Brew coffee, our products, and orders. I'm not sure I can help with that question, but I can help with another Daily Brew question or help connect you with our support team.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.000934
+  },
+  {
+    "question": "Instant coffee kaise banti hai?",
+    "answer": "Stir 1 tsp (about 2 g) into 150 ml hot water for a hot cup. For iced coffee, dissolve 1 tsp in 30 ml hot water, then add cold water or milk and ice.",
+    "input_tokens": 329,
+    "output_tokens": 49,
+    "latency_s": 0.512952
+  },
+  {
+    "question": "Delivery kitne rupaye lagti hai?",
+    "answer": "Delivery is free on orders above ₹499; below that a flat ₹49 delivery fee applies. Cash on delivery is available on orders up to ₹2,000 with a ₹30 handling fee.",
+    "input_tokens": 298,
+    "output_tokens": 45,
+    "latency_s": 0.91668
+  },
+  {
+    "question": "Worst service ever! The bottle was warm when it came and I'm done with you people.",
+    "answer": "I am so sorry to hear that your bottle arrived warm! Please tell support within 48 hours of delivery with a photo of the item and packaging if it arrived leaking, damaged, or wrong, and we will replace it or refund it. Refunds reach the original payment method in 5–7 business days, and opened products cannot be returned unless defective.",
+    "input_tokens": 342,
+    "output_tokens": 72,
+    "latency_s": 1.024661
+  },
+  {
+    "question": "Can you recommend a good laptop?",
+    "answer": "I am not sure about that, but I can connect you to the support team if you'd like!",
+    "input_tokens": 312,
+    "output_tokens": 22,
+    "latency_s": 1.009825
+  },
+  {
+    "question": "Hey, I have placed an order 3 days ago can you please check and let me in the loop?",
+    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. To check your order status, please share your order number so I can hand over this request to the support team.",
+    "input_tokens": 318,
+    "output_tokens": 48,
+    "latency_s": 1.039813
+  }
+]

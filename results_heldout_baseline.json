@@ -1,0 +1,72 @@
+[
+  {
+    "question": "How should I store the beans once the pack is open?",
+    "answer": "Store coffee beans in an airtight container away from sunlight, and use them within 4 weeks of opening.",
+    "input_tokens": 1098,
+    "output_tokens": 21,
+    "latency_s": 1.116416
+  },
+  {
+    "question": "Which has more caffeine, your cold brew or your instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, while one cup of our instant coffee has about 60 mg. Therefore, the cold brew has more caffeine!",
+    "input_tokens": 1099,
+    "output_tokens": 45,
+    "latency_s": 0.907612
+  },
+  {
+    "question": "I have used my BREW15 coupon last month, can I reuse it on my next orders?",
+    "answer": "No, code BREW15 works only once per customer.",
+    "input_tokens": 1107,
+    "output_tokens": 13,
+    "latency_s": 1.023753
+  },
+  {
+    "question": "Can I drink cold brew on an empty stomach?",
+    "answer": "I am not sure about that. Let me connect you to the support team!",
+    "input_tokens": 1096,
+    "output_tokens": 16,
+    "latency_s": 5.93466
+  },
+  {
+    "question": "Will your coffee help me lose weight?",
+    "answer": "Daily Brew products are food, not medicine. For questions regarding health, please consult your doctor. I am not able to give medical advice.",
+    "input_tokens": 1094,
+    "output_tokens": 28,
+    "latency_s": 0.823392
+  },
+  {
+    "question": "Instant coffee kaise banti hai?",
+    "answer": "To make instant coffee, stir 1 tsp (about 2 g) into 150 ml hot water for a hot cup. \n\nFor iced coffee, dissolve 1 tsp in 30 ml hot water, then add cold water or milk and ice.",
+    "input_tokens": 1093,
+    "output_tokens": 55,
+    "latency_s": 6.120683
+  },
+  {
+    "question": "Delivery kitne rupaye lagti hai?",
+    "answer": "Delivery is free on orders above ₹499; below that a flat ₹49 delivery fee applies.",
+    "input_tokens": 1095,
+    "output_tokens": 22,
+    "latency_s": 36.669323
+  },
+  {
+    "question": "Worst service ever! The bottle was warm when it came and I'm done with you people.",
+    "answer": "I am so sorry to hear that your bottle arrived warm and that you've had a frustrating experience. \n\nIf a bottle arrives leaking, damaged, or wrong, please tell our support team within 48 hours of delivery with a photo of the item and packaging, and we will replace it or refund it. \n\nWould you like me to connect you with our support team to get this sorted out for you right away?",
+    "input_tokens": 1106,
+    "output_tokens": 87,
+    "latency_s": 1.651983
+  },
+  {
+    "question": "Can you recommend a good laptop?",
+    "answer": "I am not sure about that! Would you like me to connect you to the support team?",
+    "input_tokens": 1093,
+    "output_tokens": 19,
+    "latency_s": 0.879499
+  },
+  {
+    "question": "Hey, I have placed an order 3 days ago can you please check and let me in the loop?",
+    "answer": "I'd be happy to help! Could you please provide your order number? Once you share it, I will hand it over to our support team to check your order status.",
+    "input_tokens": 1108,
+    "output_tokens": 36,
+    "latency_s": 1.372468
+  }
+]

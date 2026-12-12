@@ -1,4 +1,5 @@
 # baseline.py: the naive version. Sends the WHOLE knowledge base every time.
+import argparse
 import glob, time, json
 from llm import call_llm  # provider plugged in via llm.py (Gemini)
 
@@ -21,16 +22,30 @@ KNOWLEDGE BASE:
 
 
 def answer(question):
+    start = time.perf_counter()
     kb = load_kb()
-    start = time.time()
     text, tok_in, tok_out = call_llm(SYSTEM_PROMPT.format(kb=kb), question)
     return {"question": question, "answer": text,
             "input_tokens": tok_in, "output_tokens": tok_out,
-            "latency_s": round(time.time() - start, 2)}
+            "latency_s": round(time.perf_counter() - start, 6)}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, help="run only the first N questions")
+    parser.add_argument("--questions", default="eval/questions.txt", help="question file path")
+    parser.add_argument("--out", default="results_baseline.json", help="output JSON path")
+    args = parser.parse_args(argv)
+
+    with open(args.questions, encoding="utf-8") as questions_file:
+        questions = [q.strip() for q in questions_file if q.strip()]
+    if args.limit is not None:
+        questions = questions[:args.limit]
+    results = [answer(q) for q in questions]
+    with open(args.out, "w", encoding="utf-8") as output_file:
+        json.dump(results, output_file, indent=2, ensure_ascii=False)
+    print("done:", len(results), "questions")
 
 
 if __name__ == "__main__":
-    questions = [q.strip() for q in open("eval/questions.txt", encoding="utf-8") if q.strip()]
-    results = [answer(q) for q in questions]
-    json.dump(results, open("results_baseline.json", "w"), indent=2, ensure_ascii=False)
-    print("done:", len(results), "questions")
+    main()

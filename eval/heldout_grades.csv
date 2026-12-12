@@ -1,0 +1,11 @@
+question_number,baseline,mine,v2
+1,good,good,good
+2,good,good,good
+3,bad,bad,bad
+4,good,good,good
+5,bad,good,good
+6,bad,good,bad
+7,bad,bad,bad
+8,bad,bad,bad
+9,bad,bad,bad
+10,bad,bad,good
