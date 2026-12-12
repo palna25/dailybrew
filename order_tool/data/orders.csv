@@ -1,0 +1,1001 @@
+order_id,customer_phone,customer_name,created_at,status,courier,awb,pincode,items,total
+DB10231,9876500011,Asha R,2026-11-20T10:12:00,shipped,Delhivery,DL883201,560034,"Cold Brew 6-pack x1",540
+DB10232,9876500022,Rohit K,2026-11-21T14:40:00,delivered,BlueDart,BD772110,400050,"Beans 250g x2",798
+DB10233,9876500011,Asha R,2026-11-25T09:05:00,packed,,,560034,"Instant Coffee x3",747
+DB10234,9876500033,Meera S,2026-11-18T18:22:00,returned,Delhivery,DL883355,110017,"Cold Brew 6-pack x1",540
+DB10235,9366644050,Shreya R,2026-11-23T23:38:56,returned,Xpressbees,XB690433,600069,Cold Brew 6-pack x1,540
+DB10236,6934658152,Deepak H,2026-11-11T16:35:06,delivered,Delhivery,DL246433,110094,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1",969
+DB10237,6165735254,Deepak T,2026-11-25T06:54:59,packed,,,226084,"Beans 250g x1, Instant Coffee x2",897
+DB10238,8499571295,Siddharth A,2026-11-20T23:20:20,shipped,BlueDart,BD357874,462041,"Beans 250g x1, Hazelnut Cold Brew 6-pack x3",2109
+DB10239,8038384486,Varun C,2026-11-23T10:23:43,packed,,,600042,Hazelnut Cold Brew 6-pack x1,570
+DB10240,6760062769,Divya H,2026-11-24T06:56:56,delivered,Delhivery,DL599676,400075,Cold Brew 6-pack x2,1080
+DB10241,7928104561,Suresh G,2026-11-25T08:50:28,shipped,BlueDart,BD830322,400032,"Instant Coffee x1, Beans 250g x2",1047
+DB10242,7437553014,Bhavna B,2026-11-24T03:34:45,shipped,BlueDart,BD664814,395094,Instant Coffee x2,498
+DB10243,9819934999,Akash A,2026-11-10T06:38:11,delivered,Delhivery,DL952262,600073,Beans 250g x1,399
+DB10244,6867302637,Aarav A,2026-11-24T05:32:20,packed,,,411057,"Cold Brew 6-pack x1, Instant Coffee x3",1287
+DB10245,6802621954,Rohan S,2026-11-06T00:35:49,delivered,BlueDart,BD332281,411025,"Beans 250g x3, Instant Coffee x1",1446
+DB10246,8864947389,Suresh B,2026-11-14T16:11:56,delivered,Delhivery,DL743241,411018,"Hazelnut Cold Brew 6-pack x3, Cold Brew 6-pack x3",3330
+DB10247,7287122368,Sanya L,2026-11-23T01:37:48,shipped,Delhivery,DL616777,600007,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x2",1650
+DB10248,6840608577,Karthik P,2026-11-07T18:08:17,delivered,Delhivery,DL390819,395044,Instant Coffee x1,249
+DB10249,9629142208,Manish P,2026-11-26T14:19:37,packed,,,302021,Hazelnut Cold Brew 6-pack x1,570
+DB10250,6346652635,Manish R,2026-11-25T05:40:08,packed,,,226007,Cold Brew 6-pack x1,540
+DB10251,7985974347,Lakshmi T,2026-11-03T16:52:46,delivered,DTDC,DT997034,400074,Beans 250g x1,399
+DB10252,9025364547,Isha R,2026-11-25T21:04:17,shipped,BlueDart,BD826648,440070,"Beans 250g x1, Instant Coffee x1",648
+DB10253,6867128617,Rajesh N,2026-11-27T02:42:56,shipped,DTDC,DT772101,560011,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x3",2250
+DB10254,6435642813,Rohan B,2026-10-20T04:11:07,returned,Delhivery,DL813213,500049,Instant Coffee x1,249
+DB10255,9897282127,Devika P,2026-10-18T04:37:41,returned,Xpressbees,XB856254,400081,Beans 250g x3,1197
+DB10256,7916700733,Suresh A,2026-10-25T11:47:02,returned,BlueDart,BD431603,682020,Hazelnut Cold Brew 6-pack x1,570
+DB10257,9484007225,Gaurav S,2026-11-17T01:41:46,shipped,DTDC,DT946906,380073,Hazelnut Cold Brew 6-pack x3,1710
+DB10258,7210570742,Karan S,2026-11-19T02:12:23,delivered,BlueDart,BD178056,395008,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10259,8038384486,Varun C,2026-10-30T20:11:02,delivered,BlueDart,BD129226,600042,Cold Brew 6-pack x1,540
+DB10260,7621650795,Yash M,2026-10-31T17:38:22,returned,BlueDart,BD450541,400038,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x3",2190
+DB10261,6345702711,Siddharth V,2026-11-24T00:53:30,delivered,Xpressbees,XB961545,700068,Hazelnut Cold Brew 6-pack x3,1710
+DB10262,7178619734,Pallavi B,2026-10-27T08:00:34,delivered,Xpressbees,XB749662,302083,Cold Brew 6-pack x1,540
+DB10263,9309896449,Yash P,2026-11-01T11:00:14,delivered,BlueDart,BD189689,411068,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x2, Beans 250g x2",3018
+DB10264,8119484034,Kavya D,2026-11-25T07:27:03,packed,,,682046,Instant Coffee x1,249
+DB10265,7604717059,Priya P,2026-11-19T00:22:11,delivered,BlueDart,BD552816,440061,Cold Brew 6-pack x1,540
+DB10266,6934658152,Deepak H,2026-11-24T18:35:46,shipped,Delhivery,DL499985,110094,Instant Coffee x1,249
+DB10267,8977575166,Pooja C,2026-11-24T07:08:05,delivered,BlueDart,BD791770,395088,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1",819
+DB10268,9577842436,Pranav R,2026-11-05T22:01:59,delivered,BlueDart,BD206197,110060,Cold Brew 6-pack x1,540
+DB10269,9936742531,Tanvi P,2026-11-19T19:21:53,shipped,Delhivery,DL301831,411011,Cold Brew 6-pack x1,540
+DB10270,8119484034,Kavya D,2026-11-20T20:12:33,returned,Delhivery,DL927763,682046,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB10271,6519167685,Aditi B,2026-10-30T17:23:09,delivered,BlueDart,BD751009,560083,Hazelnut Cold Brew 6-pack x1,570
+DB10272,8081273872,Aarav M,2026-11-22T07:28:28,shipped,Delhivery,DL233882,500011,Instant Coffee x1,249
+DB10273,9001674039,Shreya G,2026-11-23T02:54:15,shipped,BlueDart,BD475121,302002,Hazelnut Cold Brew 6-pack x1,570
+DB10274,9675304032,Yash T,2026-11-22T19:47:02,packed,,,395012,Beans 250g x1,399
+DB10275,9577842436,Pranav R,2026-11-25T16:36:13,shipped,DTDC,DT642827,110060,Hazelnut Cold Brew 6-pack x1,570
+DB10276,6545673925,Rahul G,2026-11-06T15:36:23,delivered,BlueDart,BD975744,682080,Cold Brew 6-pack x1,540
+DB10277,8152409709,Shreya K,2026-11-21T03:10:34,delivered,Delhivery,DL310105,462048,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x2",1650
+DB10278,9598409785,Bhavna B,2026-10-28T08:31:25,delivered,BlueDart,BD590106,160032,Beans 250g x2,798
+DB10279,6241029898,Suresh G,2026-11-27T06:26:53,packed,,,462057,Beans 250g x1,399
+DB10280,6626268288,Rahul P,2026-11-26T12:46:24,packed,,,395010,Hazelnut Cold Brew 6-pack x1,570
+DB10281,6998142403,Pooja G,2026-11-10T08:53:24,shipped,DTDC,DT144241,440059,Cold Brew 6-pack x1,540
+DB10282,8499571295,Siddharth A,2026-11-23T13:14:39,delivered,BlueDart,BD589199,462041,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x3",1887
+DB10283,9989967522,Gaurav R,2026-11-20T12:00:00,shipped,Delhivery,DL876031,462090,Instant Coffee x1,249
+DB10284,7843720138,Lakshmi H,2026-11-16T12:54:44,packed,,,226066,"Beans 250g x1, Cold Brew 6-pack x1, Instant Coffee x1",1188
+DB10285,6224929418,Rajesh C,2026-11-22T02:16:35,shipped,BlueDart,BD762002,440092,Beans 250g x1,399
+DB10286,9309896449,Yash P,2026-11-24T16:36:14,delivered,Delhivery,DL307434,411068,Hazelnut Cold Brew 6-pack x2,1140
+DB10287,9598409785,Bhavna B,2026-11-17T03:14:04,shipped,Xpressbees,XB456324,160032,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10288,9112527204,Karan R,2026-11-01T18:48:13,returned,Delhivery,DL206105,440062,Hazelnut Cold Brew 6-pack x1,570
+DB10289,9366644050,Shreya R,2026-11-26T15:42:15,shipped,Xpressbees,XB216359,600069,Hazelnut Cold Brew 6-pack x1,570
+DB10290,7657553918,Sanya D,2026-10-18T04:28:53,delivered,Delhivery,DL948809,682069,Hazelnut Cold Brew 6-pack x3,1710
+DB10291,8038384486,Varun C,2026-11-24T08:59:58,packed,,,600042,"Instant Coffee x1, Beans 250g x2, Cold Brew 6-pack x1",1587
+DB10292,9629142208,Manish P,2026-11-05T21:34:51,delivered,Delhivery,DL658424,302021,Beans 250g x1,399
+DB10293,8661956365,Isha K,2026-11-01T21:12:01,delivered,BlueDart,BD767044,226049,Cold Brew 6-pack x2,1080
+DB10294,8027931160,Vikram A,2026-11-22T22:21:07,shipped,BlueDart,BD995940,400096,Hazelnut Cold Brew 6-pack x1,570
+DB10295,9047796493,Pooja K,2026-11-24T02:15:17,shipped,Delhivery,DL934259,400088,Hazelnut Cold Brew 6-pack x2,1140
+DB10296,8261367723,Kavya L,2026-11-09T05:01:12,shipped,DTDC,DT612743,226077,Cold Brew 6-pack x2,1080
+DB10297,9897282127,Devika P,2026-11-24T07:24:16,shipped,Xpressbees,XB744755,400081,Instant Coffee x2,498
+DB10298,6029932774,Pranav B,2026-11-22T07:58:11,delivered,BlueDart,BD633891,226069,Instant Coffee x1,249
+DB10299,7528735633,Divya P,2026-10-29T23:23:05,delivered,Xpressbees,XB651001,302029,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1",819
+DB10300,9186781627,Nikhil V,2026-10-20T23:30:32,delivered,DTDC,DT712350,380077,"Hazelnut Cold Brew 6-pack x2, Cold Brew 6-pack x1",1680
+DB10301,6580800160,Divya A,2026-11-01T05:11:45,delivered,Delhivery,DL329212,500065,Instant Coffee x1,249
+DB10302,7528735633,Divya P,2026-10-18T16:32:22,delivered,DTDC,DT492279,302029,Cold Brew 6-pack x1,540
+DB10303,6884602367,Pranav N,2026-11-06T04:58:28,delivered,Delhivery,DL566097,226067,Hazelnut Cold Brew 6-pack x1,570
+DB10304,6048645848,Pallavi S,2026-10-27T18:01:16,delivered,BlueDart,BD751297,411047,Instant Coffee x1,249
+DB10305,7923574064,Divya T,2026-11-24T18:11:46,delivered,BlueDart,BD943584,110082,Beans 250g x1,399
+DB10306,6249568730,Nisha G,2026-11-21T11:16:15,delivered,Delhivery,DL345147,160050,Cold Brew 6-pack x1,540
+DB10307,9047796493,Pooja K,2026-10-30T16:10:17,delivered,Delhivery,DL983533,400088,Cold Brew 6-pack x2,1080
+DB10308,6623913362,Yash B,2026-10-19T09:06:18,delivered,DTDC,DT203189,462013,Beans 250g x1,399
+DB10309,8491810458,Isha H,2026-11-24T03:12:34,delivered,Delhivery,DL306198,411009,"Beans 250g x2, Hazelnut Cold Brew 6-pack x2",1938
+DB10310,8165669371,Chirag G,2026-10-31T22:17:08,delivered,Xpressbees,XB299903,500066,"Hazelnut Cold Brew 6-pack x2, Beans 250g x3",2337
+DB10311,9936742531,Tanvi P,2026-11-23T23:56:04,delivered,Delhivery,DL414021,411011,Beans 250g x2,798
+DB10312,9879635262,Chirag H,2026-11-26T03:51:19,delivered,BlueDart,BD525468,395072,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x3",2790
+DB10313,6299571813,Kavya N,2026-10-30T13:13:13,delivered,DTDC,DT516814,700003,Hazelnut Cold Brew 6-pack x1,570
+DB10314,7687203229,Neha D,2026-11-25T15:31:46,delivered,BlueDart,BD924154,226064,Instant Coffee x2,498
+DB10315,6557568651,Harsh T,2026-11-15T17:34:45,delivered,BlueDart,BD930382,462099,Hazelnut Cold Brew 6-pack x1,570
+DB10316,9874226756,Lakshmi L,2026-11-22T08:34:09,delivered,DTDC,DT537977,400092,Instant Coffee x2,498
+DB10317,8035032123,Aarav L,2026-11-22T10:59:53,shipped,Delhivery,DL245699,462056,Hazelnut Cold Brew 6-pack x1,570
+DB10318,7663690236,Pranav N,2026-11-18T15:27:07,delivered,Xpressbees,XB624078,500067,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1",969
+DB10319,7631557200,Megha L,2026-11-23T01:23:54,packed,,,226093,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1",969
+DB10320,7373988265,Devika P,2026-11-11T07:02:59,delivered,Delhivery,DL245893,600079,Beans 250g x1,399
+DB10321,7295618485,Rohan L,2026-11-24T06:51:43,returned,Xpressbees,XB737363,380044,Instant Coffee x3,747
+DB10322,8138783944,Shreya G,2026-10-19T09:57:10,delivered,Delhivery,DL509611,160011,Instant Coffee x1,249
+DB10323,9989238434,Pooja K,2026-11-23T22:16:57,delivered,Delhivery,DL697179,226084,"Beans 250g x1, Cold Brew 6-pack x1, Instant Coffee x1",1188
+DB10324,8760494453,Ananya M,2026-11-21T08:47:50,delivered,BlueDart,BD612348,160021,Hazelnut Cold Brew 6-pack x1,570
+DB10325,8377607302,Arjun H,2026-11-21T18:22:12,shipped,DTDC,DT397604,682099,Beans 250g x2,798
+DB10326,6679226110,Aarav K,2026-11-23T18:15:16,shipped,Delhivery,DL160244,380089,Cold Brew 6-pack x1,540
+DB10327,8592962567,Ananya V,2026-11-02T02:54:14,delivered,DTDC,DT530819,682096,Cold Brew 6-pack x1,540
+DB10328,8571542948,Bhavna L,2026-11-23T19:39:25,packed,,,700053,Cold Brew 6-pack x1,540
+DB10329,7624077096,Varun S,2026-11-27T07:52:13,packed,,,560029,"Hazelnut Cold Brew 6-pack x2, Cold Brew 6-pack x1",1680
+DB10330,6826617575,Aarav N,2026-11-20T12:00:00,shipped,Xpressbees,XB797085,700063,Beans 250g x1,399
+DB10331,8592962567,Ananya V,2026-11-20T18:28:37,shipped,BlueDart,BD818102,682096,Hazelnut Cold Brew 6-pack x1,570
+DB10332,8661956365,Isha K,2026-11-05T01:27:13,returned,Delhivery,DL167077,226049,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB10333,6820039907,Siddharth K,2026-11-20T14:15:53,shipped,BlueDart,BD585171,500025,Cold Brew 6-pack x1,540
+DB10334,7313554459,Harsh M,2026-11-20T19:22:44,delivered,DTDC,DT578472,110063,Beans 250g x1,399
+DB10335,6817754839,Aarav D,2026-11-25T12:47:31,delivered,Xpressbees,XB991125,440025,Hazelnut Cold Brew 6-pack x1,570
+DB10336,6048645848,Pallavi S,2026-11-25T10:29:29,delivered,BlueDart,BD553065,411047,Hazelnut Cold Brew 6-pack x2,1140
+DB10337,8329449379,Siddharth S,2026-10-21T02:38:39,delivered,Delhivery,DL832582,226028,"Hazelnut Cold Brew 6-pack x2, Cold Brew 6-pack x1, Instant Coffee x2",2178
+DB10338,8119484034,Kavya D,2026-11-25T05:37:32,shipped,Delhivery,DL861830,682046,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x2",1068
+DB10339,6557568651,Harsh T,2026-10-25T07:41:57,delivered,Delhivery,DL486643,462099,Cold Brew 6-pack x1,540
+DB10340,8207376773,Akash H,2026-11-02T04:32:11,delivered,Xpressbees,XB530016,302044,Beans 250g x1,399
+DB10341,6549038741,Shreya L,2026-11-24T00:15:06,delivered,Delhivery,DL128015,700089,Instant Coffee x1,249
+DB10342,6683226180,Nisha T,2026-11-27T07:14:36,shipped,Xpressbees,XB997343,440042,Cold Brew 6-pack x1,540
+DB10343,6345702711,Siddharth V,2026-11-09T00:40:08,returned,Delhivery,DL243110,700068,Instant Coffee x1,249
+DB10344,6435642813,Rohan B,2026-11-21T09:10:47,shipped,Delhivery,DL675069,500049,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10345,8120859208,Megha P,2026-10-18T01:25:56,delivered,Delhivery,DL979226,411015,Cold Brew 6-pack x1,540
+DB10346,8254094893,Priya A,2026-10-25T03:00:50,delivered,Delhivery,DL877462,682029,Cold Brew 6-pack x2,1080
+DB10347,8377607302,Arjun H,2026-11-23T13:18:40,delivered,Delhivery,DL386525,682099,Beans 250g x1,399
+DB10348,8728252172,Ananya P,2026-11-23T20:50:04,delivered,Xpressbees,XB807835,440068,Instant Coffee x2,498
+DB10349,9084565720,Nisha D,2026-11-26T17:48:25,packed,,,682054,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x1",1650
+DB10350,8081273872,Aarav M,2026-11-21T05:42:58,shipped,BlueDart,BD151028,500011,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10351,7604717059,Priya P,2026-11-13T01:57:26,shipped,Delhivery,DL542166,440061,Cold Brew 6-pack x1,540
+DB10352,8906079563,Manish K,2026-10-17T07:33:34,delivered,Delhivery,DL801444,411044,Cold Brew 6-pack x2,1080
+DB10353,7631557200,Megha L,2026-11-08T11:09:57,shipped,Xpressbees,XB276037,226093,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x2",1680
+DB10354,6351880188,Kavya A,2026-10-23T10:55:44,delivered,Delhivery,DL757233,380007,Hazelnut Cold Brew 6-pack x3,1710
+DB10355,7868692624,Kavya T,2026-10-22T04:15:41,delivered,Delhivery,DL548665,700013,Hazelnut Cold Brew 6-pack x1,570
+DB10356,6945965413,Sahil P,2026-11-26T14:04:46,packed,,,380098,Cold Brew 6-pack x1,540
+DB10357,9629142208,Manish P,2026-10-24T03:55:30,delivered,Delhivery,DL508091,302021,Hazelnut Cold Brew 6-pack x1,570
+DB10358,6652614498,Kiran M,2026-11-21T09:41:38,delivered,Xpressbees,XB781516,160023,"Cold Brew 6-pack x2, Instant Coffee x1",1329
+DB10359,8311446470,Bhavna H,2026-11-24T22:39:09,delivered,Xpressbees,XB623843,600042,"Cold Brew 6-pack x1, Beans 250g x1, Instant Coffee x1",1188
+DB10360,9373782005,Nisha D,2026-11-27T05:39:47,packed,,,226009,"Instant Coffee x3, Beans 250g x2",1545
+DB10361,9120303424,Harsh C,2026-11-26T01:02:53,shipped,Delhivery,DL283847,110011,"Beans 250g x1, Instant Coffee x1",648
+DB10362,9861175745,Pallavi D,2026-11-02T19:41:06,delivered,BlueDart,BD713455,110066,Hazelnut Cold Brew 6-pack x1,570
+DB10363,8044438411,Shreya P,2026-11-11T08:05:49,shipped,Xpressbees,XB113937,600079,Cold Brew 6-pack x1,540
+DB10364,6539538446,Sanya V,2026-11-08T13:12:48,shipped,Xpressbees,XB894029,110057,Cold Brew 6-pack x1,540
+DB10365,7604717059,Priya P,2026-11-25T22:51:24,delivered,Delhivery,DL411023,440061,Instant Coffee x1,249
+DB10366,9670326166,Pranav T,2026-10-23T02:37:45,delivered,Delhivery,DL860541,411066,Instant Coffee x2,498
+DB10367,8367606524,Lakshmi V,2026-11-26T03:44:23,shipped,Delhivery,DL391636,226089,Cold Brew 6-pack x1,540
+DB10368,8255833710,Bhavna H,2026-10-27T01:13:56,delivered,DTDC,DT779525,440057,"Cold Brew 6-pack x2, Instant Coffee x1",1329
+DB10369,7044402265,Isha L,2026-11-23T22:32:21,delivered,Delhivery,DL665509,400018,Hazelnut Cold Brew 6-pack x2,1140
+DB10370,6796856438,Karthik T,2026-11-17T19:18:08,returned,BlueDart,BD333249,380043,"Instant Coffee x1, Beans 250g x1",648
+DB10371,9091494998,Megha C,2026-11-23T01:33:12,delivered,Delhivery,DL615524,395036,Hazelnut Cold Brew 6-pack x1,570
+DB10372,7437553014,Bhavna B,2026-11-06T08:26:21,delivered,DTDC,DT314140,395094,Hazelnut Cold Brew 6-pack x1,570
+DB10373,8446425316,Tanvi L,2026-10-31T11:04:03,delivered,Xpressbees,XB314300,302086,Cold Brew 6-pack x1,540
+DB10374,6643312942,Devika C,2026-11-22T01:02:01,delivered,BlueDart,BD272132,400038,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB10375,8747747315,Harsh V,2026-11-23T10:31:41,packed,,,440070,Instant Coffee x3,747
+DB10376,6144318393,Pranav C,2026-11-21T14:38:27,delivered,Delhivery,DL919240,160048,Beans 250g x1,399
+DB10377,9728369577,Vikram A,2026-11-25T19:06:39,shipped,Delhivery,DL562816,682061,Instant Coffee x2,498
+DB10378,8185571588,Shreya C,2026-11-26T06:15:21,shipped,Xpressbees,XB932106,600022,Instant Coffee x1,249
+DB10379,9145537488,Rahul T,2026-11-25T11:58:10,packed,,,440071,Beans 250g x1,399
+DB10380,8251361799,Pranav T,2026-11-23T07:22:20,shipped,Delhivery,DL861945,160073,Instant Coffee x1,249
+DB10381,7399423598,Varun C,2026-10-30T03:42:28,returned,BlueDart,BD493370,395033,Instant Coffee x1,249
+DB10382,6779673232,Rhea M,2026-11-09T17:13:22,shipped,Delhivery,DL592053,226046,Hazelnut Cold Brew 6-pack x1,570
+DB10383,9728369577,Vikram A,2026-11-22T03:59:10,shipped,DTDC,DT865847,682061,"Instant Coffee x3, Hazelnut Cold Brew 6-pack x3",2457
+DB10384,7341339581,Vidya A,2026-11-25T13:20:31,packed,,,226011,"Beans 250g x1, Hazelnut Cold Brew 6-pack x3, Instant Coffee x1",2358
+DB10385,9112203253,Manish G,2026-11-24T13:44:36,packed,,,682035,"Cold Brew 6-pack x3, Hazelnut Cold Brew 6-pack x1",2190
+DB10386,6249568730,Nisha G,2026-10-20T07:29:26,returned,Xpressbees,XB367657,160050,"Beans 250g x2, Instant Coffee x1",1047
+DB10387,7190566037,Pooja T,2026-11-13T20:26:28,returned,Delhivery,DL160507,462094,"Instant Coffee x1, Beans 250g x1",648
+DB10388,7869411790,Isha A,2026-11-20T07:25:00,returned,DTDC,DT478970,160026,"Cold Brew 6-pack x2, Beans 250g x1",1479
+DB10389,8165669371,Chirag G,2026-11-23T04:22:26,packed,,,500066,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB10390,9945467688,Devika L,2026-10-26T22:52:18,delivered,BlueDart,BD269268,440063,Cold Brew 6-pack x1,540
+DB10391,7295618485,Rohan L,2026-11-15T14:25:32,delivered,DTDC,DT516983,380044,"Cold Brew 6-pack x3, Beans 250g x2",2418
+DB10392,9819934999,Akash A,2026-11-22T18:31:06,delivered,Delhivery,DL547607,600073,Beans 250g x1,399
+DB10393,8451235220,Vikram A,2026-11-21T17:46:55,delivered,BlueDart,BD501382,500009,Instant Coffee x2,498
+DB10394,7769243075,Isha H,2026-11-25T16:07:52,delivered,DTDC,DT193190,462092,Beans 250g x2,798
+DB10395,8311446470,Bhavna H,2026-11-03T21:24:27,delivered,Delhivery,DL319703,600042,"Instant Coffee x1, Beans 250g x1, Hazelnut Cold Brew 6-pack x1",1218
+DB10396,6165735254,Deepak T,2026-11-25T22:50:54,delivered,Delhivery,DL911329,226084,"Instant Coffee x1, Beans 250g x1",648
+DB10397,8906079563,Manish K,2026-11-25T03:12:28,shipped,Delhivery,DL295454,411044,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x3",1317
+DB10398,6333840628,Ananya T,2026-10-23T15:56:39,delivered,BlueDart,BD953929,226043,Hazelnut Cold Brew 6-pack x1,570
+DB10399,6643312942,Devika C,2026-11-21T08:07:48,returned,Delhivery,DL896041,400038,Instant Coffee x1,249
+DB10400,8454737221,Isha H,2026-11-21T14:58:35,delivered,DTDC,DT214499,400096,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10401,7091031647,Rohan T,2026-11-16T17:40:58,delivered,Delhivery,DL458772,395095,Hazelnut Cold Brew 6-pack x1,570
+DB10402,7553485815,Rajesh G,2026-11-24T03:57:43,packed,,,395034,"Cold Brew 6-pack x1, Instant Coffee x2",1038
+DB10403,8134030189,Sanya P,2026-11-22T06:06:39,delivered,Delhivery,DL710738,380053,"Cold Brew 6-pack x1, Instant Coffee x2",1038
+DB10404,6299571813,Kavya N,2026-11-20T16:16:48,shipped,Delhivery,DL645337,700003,"Beans 250g x2, Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",1617
+DB10405,9937553621,Harsh L,2026-11-26T12:06:17,shipped,BlueDart,BD459742,302050,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1, Beans 250g x1",1218
+DB10406,6519167685,Aditi B,2026-11-26T01:48:18,shipped,Delhivery,DL205043,560083,Instant Coffee x2,498
+DB10407,6826617575,Aarav N,2026-11-26T10:29:21,packed,,,700063,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x2",1650
+DB10408,6397578096,Rajesh L,2026-11-21T09:03:57,delivered,Delhivery,DL833232,226067,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x2",1068
+DB10409,7214104354,Karthik N,2026-11-27T03:20:15,packed,,,560094,"Instant Coffee x1, Beans 250g x3",1446
+DB10410,7017107214,Vikram P,2026-10-23T21:10:29,delivered,DTDC,DT952092,400075,Beans 250g x2,798
+DB10411,6713595939,Isha B,2026-11-16T11:29:53,packed,,,682089,"Beans 250g x1, Instant Coffee x1, Hazelnut Cold Brew 6-pack x2",1788
+DB10412,7070012089,Priya K,2026-11-24T11:42:41,shipped,Xpressbees,XB465254,380081,Instant Coffee x3,747
+DB10413,7184674840,Devika M,2026-10-30T22:47:00,delivered,DTDC,DT205335,411059,"Beans 250g x1, Instant Coffee x1",648
+DB10414,6580800160,Divya A,2026-11-21T05:42:33,delivered,BlueDart,BD699672,500065,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB10415,8909168088,Deepak A,2026-11-17T22:18:02,returned,Xpressbees,XB675402,380007,"Instant Coffee x3, Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1",1857
+DB10416,8635533402,Karthik R,2026-10-22T19:03:37,delivered,Delhivery,DL278711,462083,"Cold Brew 6-pack x1, Instant Coffee x2",1038
+DB10417,6817754839,Aarav D,2026-11-25T15:12:54,packed,,,440025,Beans 250g x3,1197
+DB10418,7869411790,Isha A,2026-10-27T10:38:36,delivered,Xpressbees,XB331081,160026,"Instant Coffee x1, Beans 250g x1",648
+DB10419,9582329718,Priya N,2026-11-22T22:17:50,shipped,BlueDart,BD860652,160003,Beans 250g x2,798
+DB10420,8451235220,Vikram A,2026-10-26T23:03:09,delivered,DTDC,DT903562,500009,"Cold Brew 6-pack x1, Beans 250g x2, Hazelnut Cold Brew 6-pack x2",2478
+DB10421,7023562904,Rajesh M,2026-11-20T12:01:00,shipped,Delhivery,DL773292,462071,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10422,7041282235,Suresh V,2026-11-23T06:00:43,packed,,,500094,Cold Brew 6-pack x1,540
+DB10423,6451505729,Vidya B,2026-11-23T04:36:31,shipped,BlueDart,BD297296,110013,"Cold Brew 6-pack x1, Beans 250g x2",1338
+DB10424,7373988265,Devika P,2026-10-23T23:03:48,delivered,DTDC,DT704941,600079,"Beans 250g x1, Cold Brew 6-pack x1",939
+DB10425,9047796493,Pooja K,2026-11-27T08:00:29,shipped,Delhivery,DL544280,400088,Beans 250g x2,798
+DB10426,9675304032,Yash T,2026-11-20T23:55:57,delivered,DTDC,DT232442,395012,Hazelnut Cold Brew 6-pack x1,570
+DB10427,9880429026,Pranav T,2026-11-20T16:43:25,shipped,Delhivery,DL993766,500011,Hazelnut Cold Brew 6-pack x2,1140
+DB10428,9347262672,Aditi T,2026-10-19T07:27:14,returned,Delhivery,DL329537,395085,Instant Coffee x1,249
+DB10429,8709426280,Yash S,2026-10-14T04:42:50,delivered,Delhivery,DL883349,560012,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10430,7151148088,Chirag A,2026-11-23T06:35:43,packed,,,226070,"Beans 250g x1, Instant Coffee x1",648
+DB10431,9675304032,Yash T,2026-11-22T12:04:27,delivered,Delhivery,DL405654,395012,"Instant Coffee x3, Cold Brew 6-pack x1",1287
+DB10432,9001674039,Shreya G,2026-11-22T14:00:26,delivered,Xpressbees,XB320843,302002,"Hazelnut Cold Brew 6-pack x2, Beans 250g x3",2337
+DB10433,6353616997,Suresh M,2026-11-24T12:33:51,shipped,Xpressbees,XB998397,400029,Instant Coffee x1,249
+DB10434,9936742531,Tanvi P,2026-11-16T17:51:04,delivered,Xpressbees,XB989735,411011,Cold Brew 6-pack x1,540
+DB10435,6165735254,Deepak T,2026-11-22T07:16:00,shipped,Delhivery,DL810828,226084,Beans 250g x2,798
+DB10436,7739888271,Akash T,2026-11-25T00:59:35,delivered,Delhivery,DL653485,380029,"Beans 250g x3, Instant Coffee x2",1695
+DB10437,6048645848,Pallavi S,2026-11-25T18:05:02,packed,,,411047,Cold Brew 6-pack x1,540
+DB10438,7295618485,Rohan L,2026-11-26T18:28:44,packed,,,380044,"Cold Brew 6-pack x1, Beans 250g x2",1338
+DB10439,8642152281,Rhea V,2026-10-26T10:33:05,delivered,BlueDart,BD563348,560072,"Beans 250g x1, Cold Brew 6-pack x2",1479
+DB10440,9181933685,Sanya T,2026-11-22T03:46:23,delivered,Delhivery,DL782872,302069,Cold Brew 6-pack x2,1080
+DB10441,9955884584,Kavya L,2026-11-05T19:19:22,delivered,DTDC,DT254775,600011,Instant Coffee x2,498
+DB10442,8377607302,Arjun H,2026-11-22T12:17:04,shipped,Delhivery,DL159067,682099,Instant Coffee x1,249
+DB10443,9874226756,Lakshmi L,2026-11-23T10:27:18,packed,,,400092,Beans 250g x1,399
+DB10444,8570220212,Vikram T,2026-11-21T16:29:52,returned,DTDC,DT757428,700021,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10445,6580800160,Divya A,2026-10-27T19:04:26,delivered,Delhivery,DL725114,500065,"Instant Coffee x2, Beans 250g x2, Cold Brew 6-pack x2",2376
+DB10446,9181933685,Sanya T,2026-11-24T19:32:48,delivered,Delhivery,DL784925,302069,Cold Brew 6-pack x1,540
+DB10447,6333840628,Ananya T,2026-11-20T22:33:03,shipped,Delhivery,DL612982,226043,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x3",2190
+DB10448,7631557200,Megha L,2026-11-23T13:53:11,shipped,BlueDart,BD827424,226093,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB10449,9861175745,Pallavi D,2026-11-23T22:02:09,returned,BlueDart,BD699180,110066,Beans 250g x1,399
+DB10450,7631557200,Megha L,2026-11-25T06:34:59,delivered,DTDC,DT933853,226093,Instant Coffee x2,498
+DB10451,9936742531,Tanvi P,2026-11-25T18:11:32,delivered,Delhivery,DL683071,411011,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10452,6802621954,Rohan S,2026-11-26T22:46:30,packed,,,411025,"Cold Brew 6-pack x3, Instant Coffee x2",2118
+DB10453,9120303424,Harsh C,2026-11-20T07:08:40,shipped,Delhivery,DL728204,110011,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10454,8061132227,Nikhil G,2026-10-29T09:18:44,delivered,Delhivery,DL703016,682093,Hazelnut Cold Brew 6-pack x1,570
+DB10455,6755943945,Siddharth H,2026-11-26T07:04:46,packed,,,226099,Cold Brew 6-pack x1,540
+DB10456,9585907571,Divya C,2026-11-03T04:07:00,delivered,Delhivery,DL413081,682076,Hazelnut Cold Brew 6-pack x1,570
+DB10457,7698013752,Deepak L,2026-11-21T12:02:19,delivered,DTDC,DT100089,462039,Cold Brew 6-pack x3,1620
+DB10458,7440872706,Shreya M,2026-11-08T19:45:27,returned,BlueDart,BD920827,500045,Instant Coffee x1,249
+DB10459,6139822507,Arjun S,2026-11-23T08:53:44,packed,,,302099,Beans 250g x1,399
+DB10460,8759986228,Priya S,2026-11-24T14:17:04,delivered,DTDC,DT469221,440043,"Hazelnut Cold Brew 6-pack x1, Beans 250g x2",1368
+DB10461,9309896449,Yash P,2026-10-24T13:47:42,delivered,Delhivery,DL297209,411068,Hazelnut Cold Brew 6-pack x3,1710
+DB10462,6755943945,Siddharth H,2026-11-21T08:22:45,shipped,BlueDart,BD326534,226099,Beans 250g x1,399
+DB10463,8747747315,Harsh V,2026-11-19T03:50:08,delivered,BlueDart,BD177971,440070,Beans 250g x1,399
+DB10464,6049505800,Kavya K,2026-11-22T20:23:09,delivered,DTDC,DT519492,400073,Beans 250g x2,798
+DB10465,8038384486,Varun C,2026-10-30T22:54:29,returned,DTDC,DT250202,600042,Cold Brew 6-pack x1,540
+DB10466,8788211676,Harsh S,2026-11-21T09:15:57,delivered,Delhivery,DL763874,226064,"Hazelnut Cold Brew 6-pack x1, Beans 250g x2",1368
+DB10467,8593311846,Yash P,2026-11-26T22:01:54,packed,,,682003,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x1",1389
+DB10468,7178619734,Pallavi B,2026-10-21T14:40:25,delivered,Xpressbees,XB497349,302083,Hazelnut Cold Brew 6-pack x1,570
+DB10469,7475946336,Akash R,2026-11-09T16:13:23,shipped,Delhivery,DL215333,440071,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10470,9231050305,Devika S,2026-11-24T05:05:17,packed,,,110062,"Beans 250g x2, Cold Brew 6-pack x1",1338
+DB10471,7337530740,Akash S,2026-11-23T07:59:04,delivered,Delhivery,DL495476,462015,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x1, Cold Brew 6-pack x1",1929
+DB10472,9485329247,Suresh N,2026-11-25T15:34:56,packed,,,226049,"Instant Coffee x1, Cold Brew 6-pack x2",1329
+DB10473,6753116493,Pooja N,2026-11-20T12:00:00,shipped,DTDC,DT678333,411076,Cold Brew 6-pack x2,1080
+DB10474,7172575982,Pallavi C,2026-11-11T18:20:19,delivered,Delhivery,DL888395,600002,Beans 250g x2,798
+DB10475,7210570742,Karan S,2026-11-26T12:21:29,shipped,BlueDart,BD927061,395008,Instant Coffee x1,249
+DB10476,7214104354,Karthik N,2026-11-20T16:33:48,returned,Delhivery,DL109958,560094,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB10477,9145537488,Rahul T,2026-11-23T23:02:06,shipped,Xpressbees,XB155432,440071,"Beans 250g x2, Instant Coffee x2",1296
+DB10478,8329449379,Siddharth S,2026-11-20T11:59:00,shipped,BlueDart,BD580024,226028,Beans 250g x2,798
+DB10479,6580800160,Divya A,2026-11-23T11:41:57,delivered,BlueDart,BD389221,500065,"Hazelnut Cold Brew 6-pack x3, Instant Coffee x1, Cold Brew 6-pack x1",2499
+DB10480,9099418475,Lakshmi K,2026-11-10T15:43:57,delivered,Delhivery,DL183335,395062,Hazelnut Cold Brew 6-pack x3,1710
+DB10481,9485329247,Suresh N,2026-11-25T01:19:40,delivered,Delhivery,DL160200,226049,Beans 250g x1,399
+DB10482,6545673925,Rahul G,2026-11-22T15:05:43,delivered,BlueDart,BD111214,682080,"Instant Coffee x1, Beans 250g x1, Cold Brew 6-pack x3",2268
+DB10483,7930086875,Pooja B,2026-11-12T08:51:55,delivered,DTDC,DT831782,302038,Cold Brew 6-pack x1,540
+DB10484,8491810458,Isha H,2026-11-10T17:40:35,delivered,DTDC,DT882150,411009,Instant Coffee x2,498
+DB10485,6342202362,Gaurav T,2026-11-21T21:29:25,returned,Xpressbees,XB356089,700074,"Cold Brew 6-pack x3, Beans 250g x2, Hazelnut Cold Brew 6-pack x2",3558
+DB10486,9936742531,Tanvi P,2026-10-27T14:08:15,returned,BlueDart,BD336001,411011,Beans 250g x2,798
+DB10487,8311446470,Bhavna H,2026-11-23T03:50:06,packed,,,600042,Cold Brew 6-pack x1,540
+DB10488,9930777463,Arjun S,2026-11-22T09:29:40,shipped,Delhivery,DL491416,302051,"Beans 250g x2, Instant Coffee x2, Cold Brew 6-pack x2",2376
+DB10489,7959560481,Kiran K,2026-11-05T07:22:40,delivered,Delhivery,DL606592,700028,Hazelnut Cold Brew 6-pack x1,570
+DB10490,6271751360,Vikram G,2026-11-25T05:10:43,shipped,BlueDart,BD512742,160069,Beans 250g x3,1197
+DB10491,7739888271,Akash T,2026-11-21T15:19:49,shipped,DTDC,DT640571,380029,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x2",2220
+DB10492,6557568651,Harsh T,2026-10-23T09:21:22,delivered,Delhivery,DL106177,462099,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1",969
+DB10493,9350014475,Chirag V,2026-11-20T12:00:00,shipped,DTDC,DT295200,302006,Cold Brew 6-pack x1,540
+DB10494,9388158690,Nisha N,2026-11-24T14:46:28,delivered,BlueDart,BD188860,682019,Hazelnut Cold Brew 6-pack x1,570
+DB10495,7607714195,Ananya M,2026-11-01T00:41:31,delivered,DTDC,DT107246,500016,Beans 250g x1,399
+DB10496,9582329718,Priya N,2026-11-17T01:53:59,delivered,Delhivery,DL413823,160003,Hazelnut Cold Brew 6-pack x1,570
+DB10497,7936617056,Nikhil T,2026-11-23T20:29:01,delivered,Delhivery,DL559876,110086,"Instant Coffee x1, Cold Brew 6-pack x2",1329
+DB10498,7399423598,Varun C,2026-10-17T22:17:48,returned,Delhivery,DL843670,395033,Hazelnut Cold Brew 6-pack x1,570
+DB10499,7055721252,Sneha P,2026-10-15T16:24:02,returned,Delhivery,DL541508,226044,"Cold Brew 6-pack x2, Instant Coffee x3",1827
+DB10500,8165669371,Chirag G,2026-11-25T12:14:04,shipped,DTDC,DT378711,500066,Instant Coffee x1,249
+DB10501,8592962567,Ananya V,2026-11-21T06:48:51,delivered,Xpressbees,XB849019,682096,Instant Coffee x1,249
+DB10502,7287122368,Sanya L,2026-10-24T13:38:29,delivered,DTDC,DT984015,600007,"Hazelnut Cold Brew 6-pack x3, Cold Brew 6-pack x2",2790
+DB10503,6791011652,Kiran S,2026-11-26T07:45:22,delivered,Delhivery,DL460836,700022,Hazelnut Cold Brew 6-pack x1,570
+DB10504,8122457665,Varun V,2026-11-26T03:56:33,delivered,Xpressbees,XB550536,226089,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1, Beans 250g x2",1908
+DB10505,6518230973,Rajesh D,2026-11-21T00:50:40,delivered,Delhivery,DL259903,462005,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10506,9366644050,Shreya R,2026-11-24T10:46:02,packed,,,600069,Hazelnut Cold Brew 6-pack x2,1140
+DB10507,9366644050,Shreya R,2026-11-02T20:14:36,returned,BlueDart,BD596912,600069,"Cold Brew 6-pack x2, Beans 250g x1",1479
+DB10508,9954004320,Suresh N,2026-11-20T03:53:55,shipped,Delhivery,DL996398,560098,Hazelnut Cold Brew 6-pack x1,570
+DB10509,7044402265,Isha L,2026-11-18T07:28:31,shipped,Delhivery,DL140230,400018,Hazelnut Cold Brew 6-pack x3,1710
+DB10510,6826617575,Aarav N,2026-11-01T20:02:20,delivered,BlueDart,BD746412,700063,Cold Brew 6-pack x1,540
+DB10511,8612529222,Sahil H,2026-11-23T19:18:23,shipped,BlueDart,BD834169,380045,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10512,6680319147,Sneha A,2026-11-08T04:15:13,returned,BlueDart,BD775149,400010,Cold Brew 6-pack x1,540
+DB10513,6299571813,Kavya N,2026-10-30T13:32:25,delivered,Delhivery,DL468075,700003,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x1",1389
+DB10514,8977575166,Pooja C,2026-11-26T00:14:08,shipped,Delhivery,DL792511,395088,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x3",1317
+DB10515,9683082590,Varun K,2026-11-15T16:24:38,packed,,,700094,Hazelnut Cold Brew 6-pack x1,570
+DB10516,8728252172,Ananya P,2026-10-30T07:02:01,delivered,BlueDart,BD450520,440068,Cold Brew 6-pack x2,1080
+DB10517,6680319147,Sneha A,2026-10-21T03:19:14,delivered,BlueDart,BD907889,400010,"Beans 250g x2, Hazelnut Cold Brew 6-pack x1",1368
+DB10518,7747664702,Kavya G,2026-10-22T15:20:52,delivered,Xpressbees,XB654552,226075,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB10519,8081273872,Aarav M,2026-10-27T22:28:42,delivered,Delhivery,DL211532,500011,Cold Brew 6-pack x1,540
+DB10520,8122457665,Varun V,2026-11-24T18:11:35,packed,,,226089,"Hazelnut Cold Brew 6-pack x3, Cold Brew 6-pack x1, Instant Coffee x1",2499
+DB10521,9457848634,Divya A,2026-10-19T23:55:44,delivered,Delhivery,DL860585,380014,Hazelnut Cold Brew 6-pack x1,570
+DB10522,7916700733,Suresh A,2026-11-24T21:07:30,delivered,Delhivery,DL234041,682020,Beans 250g x2,798
+DB10523,8149857469,Devika L,2026-11-21T01:53:34,shipped,Xpressbees,XB987187,560068,"Beans 250g x1, Hazelnut Cold Brew 6-pack x2",1539
+DB10524,7930086875,Pooja B,2026-11-25T06:19:27,shipped,DTDC,DT170997,302038,Cold Brew 6-pack x1,540
+DB10525,7719577117,Lakshmi R,2026-11-26T11:16:18,packed,,,440016,Hazelnut Cold Brew 6-pack x1,570
+DB10526,9774956686,Divya L,2026-11-05T06:57:30,delivered,DTDC,DT163746,400061,"Hazelnut Cold Brew 6-pack x2, Beans 250g x1",1539
+DB10527,6451505729,Vidya B,2026-11-24T20:35:18,shipped,BlueDart,BD638430,110013,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1, Beans 250g x1",1218
+DB10528,7955947327,Manish C,2026-11-21T00:55:59,returned,Delhivery,DL103775,380065,Hazelnut Cold Brew 6-pack x1,570
+DB10529,7172575982,Pallavi C,2026-11-22T18:14:50,returned,Delhivery,DL929053,600002,Beans 250g x1,399
+DB10530,9577842436,Pranav R,2026-10-24T21:02:37,delivered,Delhivery,DL842658,110060,Cold Brew 6-pack x1,540
+DB10531,8479646706,Pranav H,2026-11-16T19:14:41,delivered,Delhivery,DL349788,302096,Hazelnut Cold Brew 6-pack x3,1710
+DB10532,8122457665,Varun V,2026-10-18T14:47:56,delivered,Delhivery,DL239430,226089,Cold Brew 6-pack x1,540
+DB10533,9395316400,Nikhil S,2026-11-03T12:31:45,delivered,Delhivery,DL963408,380067,Cold Brew 6-pack x1,540
+DB10534,9989238434,Pooja K,2026-11-24T16:47:53,packed,,,226084,Beans 250g x1,399
+DB10535,7044402265,Isha L,2026-11-21T06:19:52,delivered,DTDC,DT675956,400018,Hazelnut Cold Brew 6-pack x1,570
+DB10536,7868692624,Kavya T,2026-11-24T16:43:13,shipped,BlueDart,BD440404,700013,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",1899
+DB10537,8977575166,Pooja C,2026-10-25T06:33:45,delivered,Delhivery,DL789247,395088,"Cold Brew 6-pack x3, Beans 250g x1, Hazelnut Cold Brew 6-pack x1",2589
+DB10538,7631557200,Megha L,2026-11-06T20:10:29,shipped,BlueDart,BD316173,226093,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB10539,7657553918,Sanya D,2026-11-21T04:04:19,shipped,Xpressbees,XB889470,682069,Instant Coffee x1,249
+DB10540,8822594153,Sneha S,2026-11-24T20:58:45,delivered,Xpressbees,XB486547,302049,Instant Coffee x1,249
+DB10541,6333840628,Ananya T,2026-11-25T13:23:17,packed,,,226043,Hazelnut Cold Brew 6-pack x2,1140
+DB10542,6652614498,Kiran M,2026-11-26T03:24:26,packed,,,160023,Instant Coffee x3,747
+DB10543,6826617575,Aarav N,2026-11-24T23:19:41,delivered,Delhivery,DL395744,700063,Hazelnut Cold Brew 6-pack x2,1140
+DB10544,6025362524,Vidya H,2026-11-26T07:05:12,shipped,Xpressbees,XB820756,700024,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB10545,8044438411,Shreya P,2026-10-30T10:37:22,delivered,DTDC,DT522056,600079,Hazelnut Cold Brew 6-pack x2,1140
+DB10546,7657553918,Sanya D,2026-11-24T04:52:35,packed,,,682069,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1",1110
+DB10547,7609055953,Rohan A,2026-10-26T05:12:57,delivered,Delhivery,DL970860,226050,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB10548,8570220212,Vikram T,2026-11-21T10:35:00,shipped,Delhivery,DL757860,700021,Cold Brew 6-pack x3,1620
+DB10549,8119484034,Kavya D,2026-11-21T20:30:42,delivered,Delhivery,DL871889,682046,"Cold Brew 6-pack x1, Instant Coffee x2",1038
+DB10550,8120859208,Megha P,2026-11-24T23:10:22,shipped,DTDC,DT955076,411015,Beans 250g x1,399
+DB10551,7739888271,Akash T,2026-11-23T05:41:07,shipped,Delhivery,DL669928,380029,"Cold Brew 6-pack x2, Instant Coffee x1",1329
+DB10552,8081273872,Aarav M,2026-11-22T12:15:18,delivered,Delhivery,DL636391,500011,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10553,6563020204,Arjun M,2026-11-26T15:11:43,packed,,,560009,Instant Coffee x1,249
+DB10554,6061962755,Pooja P,2026-11-08T23:43:30,shipped,BlueDart,BD336856,411047,"Instant Coffee x1, Beans 250g x3, Cold Brew 6-pack x1",1986
+DB10555,7295618485,Rohan L,2026-11-26T22:36:58,shipped,DTDC,DT395503,380044,Beans 250g x1,399
+DB10556,9800699740,Vikram R,2026-10-30T04:37:31,delivered,DTDC,DT188923,395013,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10557,6924300529,Pallavi D,2026-11-09T03:41:14,delivered,Delhivery,DL545901,560041,Beans 250g x1,399
+DB10558,8496696399,Pooja G,2026-11-25T21:30:34,shipped,Delhivery,DL208970,302093,Instant Coffee x2,498
+DB10559,6771865953,Suresh K,2026-11-23T04:34:50,shipped,DTDC,DT950100,400008,"Cold Brew 6-pack x2, Instant Coffee x3",1827
+DB10560,9936742531,Tanvi P,2026-11-05T07:29:09,delivered,Xpressbees,XB253709,411011,Instant Coffee x1,249
+DB10561,7607714195,Ananya M,2026-11-25T06:45:15,shipped,Xpressbees,XB601672,500016,"Cold Brew 6-pack x1, Beans 250g x2",1338
+DB10562,8490446490,Bhavna H,2026-10-27T15:27:49,delivered,Delhivery,DL438746,682019,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1, Beans 250g x2",1617
+DB10563,6397578096,Rajesh L,2026-11-25T12:51:54,packed,,,226067,Beans 250g x1,399
+DB10564,8788211676,Harsh S,2026-10-28T08:47:47,delivered,DTDC,DT357853,226064,Instant Coffee x1,249
+DB10565,7235285368,Yash B,2026-11-22T22:09:03,delivered,BlueDart,BD662259,600090,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10566,6802621954,Rohan S,2026-11-25T01:36:06,packed,,,411025,Hazelnut Cold Brew 6-pack x2,1140
+DB10567,7635024564,Rajesh P,2026-11-24T00:31:34,delivered,Delhivery,DL103005,500066,Cold Brew 6-pack x1,540
+DB10568,9797541812,Kiran R,2026-11-12T07:36:21,shipped,BlueDart,BD240082,462096,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x2, Beans 250g x2",3018
+DB10569,9047796493,Pooja K,2026-11-18T07:58:13,shipped,Delhivery,DL251141,400088,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10570,9457848634,Divya A,2026-10-14T04:12:57,delivered,Xpressbees,XB222930,380014,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x1, Cold Brew 6-pack x1",1929
+DB10571,7595577567,Rahul V,2026-11-24T01:01:53,shipped,Delhivery,DL709859,400022,Hazelnut Cold Brew 6-pack x1,570
+DB10572,7337530740,Akash S,2026-11-20T19:32:37,delivered,Delhivery,DL182830,462015,Cold Brew 6-pack x1,540
+DB10573,8367606524,Lakshmi V,2026-11-17T11:26:10,delivered,Xpressbees,XB256989,226089,"Instant Coffee x1, Beans 250g x1",648
+DB10574,9989967522,Gaurav R,2026-11-07T16:07:39,delivered,DTDC,DT593024,462090,Beans 250g x1,399
+DB10575,6779673232,Rhea M,2026-11-21T01:26:13,delivered,BlueDart,BD113851,226046,Hazelnut Cold Brew 6-pack x1,570
+DB10576,9629142208,Manish P,2026-10-19T07:36:20,delivered,BlueDart,BD733521,302021,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10577,6165735254,Deepak T,2026-10-29T03:27:42,delivered,DTDC,DT576364,226084,Beans 250g x3,1197
+DB10578,7869411790,Isha A,2026-11-01T14:23:55,returned,BlueDart,BD843810,160026,Hazelnut Cold Brew 6-pack x1,570
+DB10579,8238013124,Nikhil M,2026-10-25T05:14:18,delivered,Delhivery,DL495900,380054,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1, Cold Brew 6-pack x1",1509
+DB10580,7055721252,Sneha P,2026-11-24T20:39:49,shipped,Xpressbees,XB686462,226044,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10581,6924300529,Pallavi D,2026-11-26T02:27:31,shipped,BlueDart,BD967438,560041,Cold Brew 6-pack x2,1080
+DB10582,7631557200,Megha L,2026-11-26T17:44:16,shipped,BlueDart,BD304189,226093,Cold Brew 6-pack x1,540
+DB10583,8160250488,Megha H,2026-11-08T10:30:32,delivered,BlueDart,BD987734,400071,Hazelnut Cold Brew 6-pack x1,570
+DB10584,9457848634,Divya A,2026-11-15T00:12:27,shipped,BlueDart,BD168492,380014,Cold Brew 6-pack x2,1080
+DB10585,6329566172,Sahil B,2026-11-23T17:24:20,packed,,,226080,Hazelnut Cold Brew 6-pack x1,570
+DB10586,7631557200,Megha L,2026-11-20T12:00:00,shipped,Delhivery,DL382243,226093,Cold Brew 6-pack x1,540
+DB10587,9983705466,Tanvi K,2026-11-25T16:27:24,packed,,,395082,"Cold Brew 6-pack x1, Instant Coffee x3",1287
+DB10588,6535027729,Sanya C,2026-11-14T01:58:47,shipped,Delhivery,DL473973,110024,"Instant Coffee x1, Beans 250g x2",1047
+DB10589,7843720138,Lakshmi H,2026-11-15T05:20:55,shipped,Xpressbees,XB235808,226066,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x2",1680
+DB10590,6139822507,Arjun S,2026-10-31T09:51:55,returned,Delhivery,DL946719,302099,"Cold Brew 6-pack x2, Beans 250g x1",1479
+DB10591,7151148088,Chirag A,2026-11-17T03:30:29,delivered,DTDC,DT139225,226070,Hazelnut Cold Brew 6-pack x2,1140
+DB10592,7687203229,Neha D,2026-11-25T17:57:29,packed,,,226064,Cold Brew 6-pack x3,1620
+DB10593,6266293801,Karthik C,2026-11-21T07:50:34,delivered,Delhivery,DL326122,462051,"Hazelnut Cold Brew 6-pack x1, Beans 250g x3",1767
+DB10594,6004731095,Deepak K,2026-11-23T00:50:46,delivered,BlueDart,BD864118,700086,"Beans 250g x2, Hazelnut Cold Brew 6-pack x1",1368
+DB10595,7743240302,Pallavi K,2026-11-23T14:50:40,delivered,Delhivery,DL997531,380059,"Cold Brew 6-pack x1, Beans 250g x3, Hazelnut Cold Brew 6-pack x1",2307
+DB10596,7889510060,Rohan A,2026-11-14T20:10:25,delivered,DTDC,DT694438,700079,"Instant Coffee x2, Cold Brew 6-pack x1",1038
+DB10597,8454737221,Isha H,2026-11-22T16:32:35,packed,,,400096,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1",1110
+DB10598,6451505729,Vidya B,2026-10-29T10:54:43,returned,DTDC,DT269316,110013,Beans 250g x1,399
+DB10599,6358979217,Harsh V,2026-11-14T21:37:53,delivered,Delhivery,DL845175,411004,"Beans 250g x3, Hazelnut Cold Brew 6-pack x2",2337
+DB10600,8822594153,Sneha S,2026-11-26T12:37:22,shipped,BlueDart,BD247269,302049,"Instant Coffee x2, Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x2",2178
+DB10601,8138783944,Shreya G,2026-11-05T04:30:44,delivered,DTDC,DT235249,160011,Beans 250g x1,399
+DB10602,7657553918,Sanya D,2026-11-13T11:24:33,shipped,BlueDart,BD630519,682069,Cold Brew 6-pack x1,540
+DB10603,7413376973,Lakshmi T,2026-11-16T01:51:03,returned,BlueDart,BD877039,160051,"Cold Brew 6-pack x2, Instant Coffee x1",1329
+DB10604,7868692624,Kavya T,2026-11-20T12:00:00,shipped,Delhivery,DL518675,700013,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x2",1638
+DB10605,9819934999,Akash A,2026-11-25T19:24:46,shipped,Delhivery,DL591246,600073,"Instant Coffee x1, Cold Brew 6-pack x2",1329
+DB10606,6924300529,Pallavi D,2026-10-16T15:11:05,returned,DTDC,DT516226,560041,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB10607,6680319147,Sneha A,2026-11-20T12:00:00,shipped,DTDC,DT609917,400010,Instant Coffee x1,249
+DB10608,9456421515,Suresh C,2026-11-04T01:40:28,delivered,BlueDart,BD671559,560022,Instant Coffee x1,249
+DB10609,7044402265,Isha L,2026-11-01T07:00:41,delivered,Delhivery,DL695807,400018,Instant Coffee x1,249
+DB10610,8081273872,Aarav M,2026-11-26T02:07:53,shipped,Xpressbees,XB927912,500011,Instant Coffee x1,249
+DB10611,7109674857,Pooja L,2026-11-20T17:50:03,delivered,Delhivery,DL124057,411032,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1, Beans 250g x1",1218
+DB10612,9253958827,Priya H,2026-10-14T07:55:25,delivered,BlueDart,BD412828,440065,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x2",1389
+DB10613,6680319147,Sneha A,2026-11-05T18:16:04,delivered,Delhivery,DL970893,400010,Instant Coffee x1,249
+DB10614,9350014475,Chirag V,2026-11-10T05:52:56,returned,Xpressbees,XB272525,302006,Instant Coffee x1,249
+DB10615,7287122368,Sanya L,2026-11-21T00:57:53,shipped,BlueDart,BD921934,600007,Instant Coffee x1,249
+DB10616,9672207627,Akash V,2026-11-21T23:17:34,delivered,BlueDart,BD508040,440023,"Hazelnut Cold Brew 6-pack x2, Cold Brew 6-pack x1",1680
+DB10617,8479646706,Pranav H,2026-10-15T15:25:04,returned,Delhivery,DL796320,302096,"Beans 250g x2, Cold Brew 6-pack x3, Instant Coffee x1",2667
+DB10618,6721507228,Nikhil S,2026-11-26T12:00:57,packed,,,110077,Instant Coffee x1,249
+DB10619,7663952026,Lakshmi A,2026-10-22T01:10:29,returned,Xpressbees,XB572445,380084,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1, Instant Coffee x1",1218
+DB10620,8491810458,Isha H,2026-11-22T08:48:28,shipped,Xpressbees,XB296772,411009,Hazelnut Cold Brew 6-pack x1,570
+DB10621,7109674857,Pooja L,2026-11-24T21:13:14,packed,,,411032,Hazelnut Cold Brew 6-pack x3,1710
+DB10622,9489519554,Vikram V,2026-11-20T19:45:29,delivered,DTDC,DT704856,682056,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x2",2049
+DB10623,7831880171,Deepak T,2026-11-26T00:10:08,shipped,Delhivery,DL623376,302047,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1",819
+DB10624,7869411790,Isha A,2026-11-27T08:12:59,packed,,,160026,Beans 250g x1,399
+DB10625,8235834366,Suresh N,2026-11-18T11:28:42,packed,,,226084,Instant Coffee x1,249
+DB10626,6557568651,Harsh T,2026-11-26T09:06:03,delivered,BlueDart,BD270558,462099,Instant Coffee x1,249
+DB10627,8377607302,Arjun H,2026-11-15T08:27:58,delivered,BlueDart,BD813327,682099,Beans 250g x2,798
+DB10628,6945965413,Sahil P,2026-11-24T03:15:39,packed,,,380098,"Cold Brew 6-pack x1, Instant Coffee x1, Beans 250g x3",1986
+DB10629,6613279642,Chirag C,2026-11-11T20:55:57,delivered,Delhivery,DL886372,160016,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10630,7318769608,Megha V,2026-11-25T00:34:53,packed,,,226014,Beans 250g x2,798
+DB10631,8559332808,Lakshmi V,2026-11-16T23:19:27,shipped,Delhivery,DL914617,302066,Instant Coffee x1,249
+DB10632,9350014475,Chirag V,2026-11-23T12:35:11,delivered,DTDC,DT230485,302006,Instant Coffee x1,249
+DB10633,9577842436,Pranav R,2026-11-22T15:40:40,delivered,Xpressbees,XB838024,110060,"Instant Coffee x3, Cold Brew 6-pack x2",1827
+DB10634,7609055953,Rohan A,2026-11-04T03:34:11,delivered,BlueDart,BD380608,226050,"Beans 250g x2, Hazelnut Cold Brew 6-pack x2",1938
+DB10635,7959560481,Kiran K,2026-10-17T17:01:18,returned,BlueDart,BD353288,700028,Instant Coffee x1,249
+DB10636,7843720138,Lakshmi H,2026-11-21T08:08:33,shipped,Delhivery,DL928909,226066,Beans 250g x1,399
+DB10637,6973549531,Neha N,2026-11-26T19:35:43,shipped,DTDC,DT550908,500004,Instant Coffee x1,249
+DB10638,8377607302,Arjun H,2026-10-31T16:28:55,delivered,BlueDart,BD968797,682099,Instant Coffee x1,249
+DB10639,8382800087,Karan T,2026-11-23T06:25:02,delivered,BlueDart,BD863481,500083,Beans 250g x1,399
+DB10640,6643312942,Devika C,2026-11-20T13:00:00,shipped,BlueDart,BD204415,400038,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB10641,6700289392,Varun D,2026-11-23T06:18:29,delivered,Delhivery,DL899195,380052,"Beans 250g x1, Instant Coffee x1",648
+DB10642,7868692624,Kavya T,2026-10-17T10:43:21,returned,Delhivery,DL126885,700013,Hazelnut Cold Brew 6-pack x1,570
+DB10643,6519167685,Aditi B,2026-11-27T09:44:21,shipped,Xpressbees,XB182598,560083,Cold Brew 6-pack x2,1080
+DB10644,9797626609,Kavya P,2026-11-09T06:04:24,delivered,Delhivery,DL575745,600029,"Beans 250g x1, Cold Brew 6-pack x2",1479
+DB10645,9309896449,Yash P,2026-11-06T23:12:54,shipped,Delhivery,DL661425,411068,"Instant Coffee x2, Hazelnut Cold Brew 6-pack x1",1068
+DB10646,8466438604,Lakshmi V,2026-11-01T13:41:19,delivered,DTDC,DT757916,700003,Cold Brew 6-pack x1,540
+DB10647,7184674840,Devika M,2026-10-14T17:25:05,returned,DTDC,DT228643,411059,Beans 250g x1,399
+DB10648,8916977395,Sneha C,2026-11-23T17:27:19,shipped,Delhivery,DL181140,400006,Beans 250g x3,1197
+DB10649,9989967522,Gaurav R,2026-11-25T01:36:40,delivered,Delhivery,DL205561,462090,Cold Brew 6-pack x1,540
+DB10650,8674646294,Pranav G,2026-10-23T16:19:37,delivered,BlueDart,BD756075,380010,Instant Coffee x1,249
+DB10651,9774956686,Divya L,2026-10-23T18:29:24,delivered,Delhivery,DL572780,400061,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB10652,6049505800,Kavya K,2026-11-19T14:24:46,delivered,BlueDart,BD736123,400073,"Cold Brew 6-pack x3, Hazelnut Cold Brew 6-pack x1",2190
+DB10653,8185571588,Shreya C,2026-11-24T00:43:32,delivered,BlueDart,BD673028,600022,Beans 250g x3,1197
+DB10654,6557568651,Harsh T,2026-11-21T23:00:37,delivered,Delhivery,DL130990,462099,Hazelnut Cold Brew 6-pack x1,570
+DB10655,9433503969,Rajesh N,2026-11-25T06:46:43,delivered,Delhivery,DL327496,110057,Hazelnut Cold Brew 6-pack x1,570
+DB10656,8661956365,Isha K,2026-11-25T20:26:39,delivered,Xpressbees,XB232729,226049,Instant Coffee x1,249
+DB10657,7631557200,Megha L,2026-11-21T02:37:48,shipped,Delhivery,DL842479,226093,Beans 250g x1,399
+DB10658,6713595939,Isha B,2026-10-16T09:39:00,delivered,Xpressbees,XB557244,682089,Instant Coffee x3,747
+DB10659,7869411790,Isha A,2026-11-20T16:54:19,delivered,Delhivery,DL307488,160026,"Beans 250g x1, Hazelnut Cold Brew 6-pack x2",1539
+DB10660,8207376773,Akash H,2026-11-21T19:59:21,delivered,BlueDart,BD273699,302044,"Instant Coffee x2, Hazelnut Cold Brew 6-pack x1",1068
+DB10661,7152563374,Rhea V,2026-11-21T04:04:47,returned,Xpressbees,XB955524,400041,Cold Brew 6-pack x1,540
+DB10662,8428284177,Suresh M,2026-11-22T08:47:56,returned,BlueDart,BD694691,400067,Cold Brew 6-pack x1,540
+DB10663,6333840628,Ananya T,2026-11-05T17:55:39,delivered,DTDC,DT636196,226043,Instant Coffee x1,249
+DB10664,6557568651,Harsh T,2026-10-28T15:45:36,delivered,Xpressbees,XB776434,462099,"Beans 250g x1, Hazelnut Cold Brew 6-pack x2, Cold Brew 6-pack x1",2079
+DB10665,9874226756,Lakshmi L,2026-11-27T04:36:32,packed,,,400092,Hazelnut Cold Brew 6-pack x1,570
+DB10666,7184674840,Devika M,2026-11-21T07:56:05,shipped,BlueDart,BD490032,411059,Beans 250g x1,399
+DB10667,8788211676,Harsh S,2026-11-25T19:32:56,delivered,Delhivery,DL111430,226064,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB10668,7287122368,Sanya L,2026-11-26T22:23:37,shipped,Delhivery,DL169452,600007,Hazelnut Cold Brew 6-pack x1,570
+DB10669,6345702711,Siddharth V,2026-10-14T07:29:04,delivered,Delhivery,DL391554,700068,"Cold Brew 6-pack x2, Beans 250g x1",1479
+DB10670,8499065055,Devika V,2026-11-21T00:44:22,shipped,Xpressbees,XB433219,700009,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10671,9954004320,Suresh N,2026-11-13T22:18:36,delivered,Delhivery,DL387745,560098,Cold Brew 6-pack x1,540
+DB10672,6165735254,Deepak T,2026-10-22T17:25:40,delivered,BlueDart,BD719887,226084,Cold Brew 6-pack x1,540
+DB10673,7936617056,Nikhil T,2026-11-27T10:52:29,packed,,,110086,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x2",1680
+DB10674,7055721252,Sneha P,2026-11-24T15:07:10,delivered,BlueDart,BD659380,226044,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1",1110
+DB10675,9068530636,Rahul C,2026-11-07T12:22:00,delivered,Delhivery,DL941496,462057,Beans 250g x1,399
+DB10676,6545673925,Rahul G,2026-11-21T03:37:07,shipped,Xpressbees,XB519791,682080,Beans 250g x1,399
+DB10677,8367606524,Lakshmi V,2026-11-23T15:30:06,returned,Delhivery,DL412941,226089,"Instant Coffee x2, Hazelnut Cold Brew 6-pack x3",2208
+DB10678,6393131197,Sahil P,2026-11-26T02:52:06,shipped,Delhivery,DL492068,700023,"Cold Brew 6-pack x1, Instant Coffee x1, Beans 250g x1",1188
+DB10679,9989238434,Pooja K,2026-11-10T12:28:19,shipped,Delhivery,DL820999,226084,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x2",1650
+DB10680,9373782005,Nisha D,2026-10-23T20:14:09,delivered,Xpressbees,XB955792,226009,"Cold Brew 6-pack x2, Beans 250g x1",1479
+DB10681,7288400985,Akash C,2026-11-17T05:40:36,returned,Xpressbees,XB216185,440041,Beans 250g x1,399
+DB10682,9774956686,Divya L,2026-11-21T03:55:24,delivered,Delhivery,DL742515,400061,"Instant Coffee x2, Hazelnut Cold Brew 6-pack x3",2208
+DB10683,8642152281,Rhea V,2026-11-25T16:26:05,shipped,BlueDart,BD225725,560072,Hazelnut Cold Brew 6-pack x2,1140
+DB10684,7145284257,Isha R,2026-11-14T05:38:19,delivered,DTDC,DT533370,600052,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10685,9485329247,Suresh N,2026-11-23T19:59:49,delivered,BlueDart,BD394169,226049,Instant Coffee x1,249
+DB10686,9120303424,Harsh C,2026-11-26T13:57:15,packed,,,110011,Beans 250g x2,798
+DB10687,6934658152,Deepak H,2026-11-19T11:13:47,delivered,Delhivery,DL976129,110094,"Hazelnut Cold Brew 6-pack x1, Beans 250g x3",1767
+DB10688,9683082590,Varun K,2026-11-27T02:37:24,shipped,Delhivery,DL113765,700094,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1",819
+DB10689,8491810458,Isha H,2026-11-23T10:34:19,packed,,,411009,Beans 250g x2,798
+DB10690,9047796493,Pooja K,2026-11-08T01:16:55,returned,Delhivery,DL576076,400088,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB10691,6647277575,Isha K,2026-11-21T00:06:16,delivered,DTDC,DT750618,440072,Instant Coffee x1,249
+DB10692,8086891011,Shreya G,2026-11-26T12:05:00,packed,,,395046,Hazelnut Cold Brew 6-pack x2,1140
+DB10693,8451235220,Vikram A,2026-10-29T21:45:15,delivered,DTDC,DT705282,500009,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x2",1638
+DB10694,7492088836,Rahul R,2026-10-26T21:04:40,returned,Delhivery,DL583232,400013,Cold Brew 6-pack x1,540
+DB10695,9574103868,Pallavi B,2026-11-23T01:48:13,shipped,BlueDart,BD469053,411014,Cold Brew 6-pack x1,540
+DB10696,9485329247,Suresh N,2026-11-06T22:30:10,delivered,Delhivery,DL516209,226049,Beans 250g x1,399
+DB10697,9975986617,Harsh C,2026-11-20T20:07:54,delivered,Delhivery,DL202564,500025,Instant Coffee x2,498
+DB10698,7607714195,Ananya M,2026-11-02T14:54:00,delivered,BlueDart,BD408287,500016,Hazelnut Cold Brew 6-pack x1,570
+DB10699,8367606524,Lakshmi V,2026-11-19T03:39:34,delivered,BlueDart,BD617594,226089,Cold Brew 6-pack x2,1080
+DB10700,6165735254,Deepak T,2026-10-20T14:39:14,delivered,BlueDart,BD216478,226084,Cold Brew 6-pack x2,1080
+DB10701,9511783807,Siddharth D,2026-11-26T06:53:29,shipped,BlueDart,BD350365,411014,Cold Brew 6-pack x1,540
+DB10702,9897282127,Devika P,2026-11-23T15:56:43,delivered,DTDC,DT833491,400081,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x2",1389
+DB10703,6563020204,Arjun M,2026-11-06T00:28:38,returned,DTDC,DT381298,560009,Hazelnut Cold Brew 6-pack x2,1140
+DB10704,8451235220,Vikram A,2026-10-31T19:58:09,delivered,Delhivery,DL401982,500009,"Beans 250g x1, Instant Coffee x1",648
+DB10705,9145537488,Rahul T,2026-10-31T00:17:54,delivered,DTDC,DT752338,440071,Beans 250g x2,798
+DB10706,6299571813,Kavya N,2026-11-24T03:37:25,packed,,,700003,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x1",1389
+DB10707,7528735633,Divya P,2026-11-22T19:23:50,packed,,,302029,Instant Coffee x1,249
+DB10708,6048645848,Pallavi S,2026-11-21T13:45:47,shipped,Delhivery,DL597654,411047,Cold Brew 6-pack x1,540
+DB10709,8254094893,Priya A,2026-11-25T01:00:31,packed,,,682029,Cold Brew 6-pack x1,540
+DB10710,9001674039,Shreya G,2026-11-07T18:56:53,returned,Xpressbees,XB110206,302002,Instant Coffee x1,249
+DB10711,9081323886,Divya B,2026-11-12T02:04:10,shipped,BlueDart,BD359533,302073,Cold Brew 6-pack x2,1080
+DB10712,9861175745,Pallavi D,2026-11-25T01:16:07,delivered,BlueDart,BD404777,110066,"Hazelnut Cold Brew 6-pack x2, Cold Brew 6-pack x1",1680
+DB10713,9227746976,Isha K,2026-11-20T12:00:00,shipped,Xpressbees,XB451983,400070,Beans 250g x3,1197
+DB10714,6721507228,Nikhil S,2026-11-01T18:41:52,delivered,Delhivery,DL610125,110077,Instant Coffee x1,249
+DB10715,8788211676,Harsh S,2026-11-25T21:34:32,packed,,,226064,Beans 250g x2,798
+DB10716,7295618485,Rohan L,2026-11-21T20:42:41,shipped,Xpressbees,XB998583,380044,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10717,8906079563,Manish K,2026-11-01T23:36:00,delivered,BlueDart,BD255084,411044,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1, Cold Brew 6-pack x1",1509
+DB10718,6451505729,Vidya B,2026-11-16T08:02:09,delivered,BlueDart,BD551643,110013,Cold Brew 6-pack x1,540
+DB10719,6577442871,Rahul H,2026-11-23T08:45:29,packed,,,600020,"Cold Brew 6-pack x3, Hazelnut Cold Brew 6-pack x2, Beans 250g x1",3159
+DB10720,9022180490,Neha N,2026-11-23T04:31:13,delivered,DTDC,DT465790,560081,"Instant Coffee x1, Beans 250g x3",1446
+DB10721,8499571295,Siddharth A,2026-11-24T05:46:58,packed,,,462041,Cold Brew 6-pack x1,540
+DB10722,8491810458,Isha H,2026-11-25T10:22:14,delivered,Xpressbees,XB974692,411009,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x2",1389
+DB10723,6580800160,Divya A,2026-10-14T08:51:46,delivered,Delhivery,DL215543,500065,"Instant Coffee x1, Beans 250g x1, Cold Brew 6-pack x3",2268
+DB10724,8996067712,Sneha S,2026-11-25T14:29:00,delivered,BlueDart,BD796590,226097,Instant Coffee x1,249
+DB10725,8499065055,Devika V,2026-11-22T20:25:45,shipped,Xpressbees,XB116349,700009,Hazelnut Cold Brew 6-pack x1,570
+DB10726,9181933685,Sanya T,2026-11-26T08:33:31,shipped,BlueDart,BD155777,302069,Cold Brew 6-pack x1,540
+DB10727,8906079563,Manish K,2026-11-26T13:57:14,packed,,,411044,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB10728,9937553621,Harsh L,2026-11-27T07:53:20,packed,,,302050,Hazelnut Cold Brew 6-pack x3,1710
+DB10729,7500653263,Kiran K,2026-11-24T18:14:01,shipped,Xpressbees,XB249573,110086,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1, Cold Brew 6-pack x3",2439
+DB10730,7604717059,Priya P,2026-11-23T13:14:18,packed,,,440061,Instant Coffee x1,249
+DB10731,8454737221,Isha H,2026-11-18T17:04:45,delivered,DTDC,DT202905,400096,"Beans 250g x1, Instant Coffee x1",648
+DB10732,8759864268,Manish D,2026-10-17T04:22:54,delivered,BlueDart,BD438144,560077,"Hazelnut Cold Brew 6-pack x2, Beans 250g x1",1539
+DB10733,7226119666,Siddharth A,2026-11-24T13:00:56,returned,BlueDart,BD309215,395062,Cold Brew 6-pack x1,540
+DB10734,9983705466,Tanvi K,2026-11-23T14:47:27,delivered,DTDC,DT583555,395082,Instant Coffee x2,498
+DB10735,8728561035,Harsh T,2026-11-25T08:03:01,delivered,Xpressbees,XB200707,380076,Instant Coffee x2,498
+DB10736,9675304032,Yash T,2026-11-05T05:55:03,delivered,BlueDart,BD818445,395012,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1",819
+DB10737,6826617575,Aarav N,2026-11-25T01:48:32,shipped,BlueDart,BD129017,700063,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1",1110
+DB10738,7947434392,Rajesh V,2026-11-23T19:08:22,shipped,DTDC,DT924843,110005,Beans 250g x1,399
+DB10739,9145537488,Rahul T,2026-10-14T05:40:56,returned,BlueDart,BD693047,440071,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x2",1680
+DB10740,9819934999,Akash A,2026-11-21T14:11:26,delivered,BlueDart,BD900058,600073,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10741,7959560481,Kiran K,2026-10-27T05:23:09,delivered,DTDC,DT212248,700028,Cold Brew 6-pack x2,1080
+DB10742,9399350267,Rajesh T,2026-11-23T20:35:31,delivered,BlueDart,BD824139,500082,Cold Brew 6-pack x1,540
+DB10743,7528735633,Divya P,2026-11-06T21:11:43,shipped,BlueDart,BD635634,302029,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10744,8238013124,Nikhil M,2026-11-26T06:08:01,shipped,Xpressbees,XB619364,380054,Hazelnut Cold Brew 6-pack x1,570
+DB10745,8499571295,Siddharth A,2026-11-25T08:58:03,shipped,Delhivery,DL106764,462041,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10746,9989967522,Gaurav R,2026-11-22T09:26:21,shipped,DTDC,DT645073,462090,Hazelnut Cold Brew 6-pack x1,570
+DB10747,7746160271,Gaurav L,2026-11-08T06:15:20,delivered,Delhivery,DL630374,160098,Cold Brew 6-pack x3,1620
+DB10748,9819934999,Akash A,2026-10-25T10:42:30,delivered,Delhivery,DL607216,600073,"Hazelnut Cold Brew 6-pack x2, Beans 250g x2, Instant Coffee x2",2436
+DB10749,6685188272,Sanya C,2026-11-21T14:31:04,delivered,BlueDart,BD553355,395056,Cold Brew 6-pack x1,540
+DB10750,9773202751,Gaurav L,2026-11-20T12:00:00,shipped,Xpressbees,XB789402,380041,Hazelnut Cold Brew 6-pack x1,570
+DB10751,7009125339,Siddharth K,2026-11-07T14:04:19,delivered,Delhivery,DL799961,682096,Instant Coffee x1,249
+DB10752,6545673925,Rahul G,2026-11-04T00:27:56,delivered,Delhivery,DL504562,682080,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1",1110
+DB10753,9068530636,Rahul C,2026-11-27T02:28:40,shipped,Delhivery,DL579285,462057,Instant Coffee x1,249
+DB10754,7916700733,Suresh A,2026-11-26T08:55:52,delivered,Delhivery,DL776445,682020,"Instant Coffee x3, Cold Brew 6-pack x1",1287
+DB10755,9574103868,Pallavi B,2026-11-13T03:04:35,shipped,Delhivery,DL858188,411014,Cold Brew 6-pack x3,1620
+DB10756,7287122368,Sanya L,2026-10-29T22:23:45,returned,Delhivery,DL997412,600007,"Hazelnut Cold Brew 6-pack x3, Instant Coffee x1",1959
+DB10757,6205540318,Devika L,2026-11-13T10:51:31,shipped,BlueDart,BD282973,400030,"Beans 250g x2, Instant Coffee x1",1047
+DB10758,9861175745,Pallavi D,2026-11-10T02:53:32,delivered,Xpressbees,XB924911,110066,Beans 250g x3,1197
+DB10759,6044476904,Nikhil S,2026-11-03T08:00:02,delivered,Delhivery,DL980096,395014,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1",819
+DB10760,6259461962,Gaurav G,2026-10-16T19:43:11,delivered,Xpressbees,XB631607,302002,"Beans 250g x2, Cold Brew 6-pack x1",1338
+DB10761,7413376973,Lakshmi T,2026-11-24T02:12:31,shipped,BlueDart,BD712885,160051,"Instant Coffee x1, Cold Brew 6-pack x2",1329
+DB10762,6366261817,Deepak G,2026-11-22T02:46:56,delivered,Delhivery,DL201229,400014,"Instant Coffee x1, Beans 250g x2",1047
+DB10763,7868692624,Kavya T,2026-11-12T20:53:05,delivered,DTDC,DT947831,700013,"Hazelnut Cold Brew 6-pack x2, Cold Brew 6-pack x1",1680
+DB10764,6259461962,Gaurav G,2026-10-20T22:53:41,delivered,DTDC,DT892528,302002,"Cold Brew 6-pack x1, Instant Coffee x2, Hazelnut Cold Brew 6-pack x1",1608
+DB10765,9099418475,Lakshmi K,2026-10-27T14:11:18,delivered,Xpressbees,XB735996,395062,"Cold Brew 6-pack x1, Instant Coffee x2",1038
+DB10766,6358979217,Harsh V,2026-10-31T08:17:21,delivered,Delhivery,DL768357,411004,Hazelnut Cold Brew 6-pack x1,570
+DB10767,8828487319,Divya S,2026-11-26T11:49:13,packed,,,500087,Beans 250g x1,399
+DB10768,8479646706,Pranav H,2026-11-20T18:38:32,delivered,Xpressbees,XB555148,302096,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10769,7635024564,Rajesh P,2026-11-17T18:03:42,delivered,BlueDart,BD313426,500066,Hazelnut Cold Brew 6-pack x2,1140
+DB10770,8828487319,Divya S,2026-11-25T21:38:02,packed,,,500087,Instant Coffee x1,249
+DB10771,8254094893,Priya A,2026-11-25T05:11:26,packed,,,682029,"Beans 250g x2, Cold Brew 6-pack x3",2418
+DB10772,7959560481,Kiran K,2026-11-21T15:02:55,shipped,Xpressbees,XB653810,700028,Hazelnut Cold Brew 6-pack x1,570
+DB10773,9577944501,Arjun K,2026-11-12T11:45:30,delivered,BlueDart,BD469209,226029,Hazelnut Cold Brew 6-pack x2,1140
+DB10774,6004731095,Deepak K,2026-10-18T16:26:18,delivered,BlueDart,BD755853,700086,Cold Brew 6-pack x1,540
+DB10775,9734060367,Sneha M,2026-10-18T11:40:11,delivered,Delhivery,DL642372,700090,Cold Brew 6-pack x1,540
+DB10776,9099418475,Lakshmi K,2026-10-22T07:29:44,delivered,Delhivery,DL666795,395062,Hazelnut Cold Brew 6-pack x2,1140
+DB10777,8120859208,Megha P,2026-11-13T01:02:57,delivered,Delhivery,DL968376,411015,Beans 250g x1,399
+DB10778,7959560481,Kiran K,2026-11-26T09:57:42,packed,,,700028,"Beans 250g x1, Cold Brew 6-pack x1",939
+DB10779,8138783944,Shreya G,2026-11-10T01:34:43,delivered,BlueDart,BD740939,160011,Instant Coffee x1,249
+DB10780,8827821788,Varun K,2026-10-23T14:48:00,delivered,BlueDart,BD216260,226041,Beans 250g x2,798
+DB10781,7337530740,Akash S,2026-11-19T20:06:13,delivered,Delhivery,DL541875,462015,Beans 250g x2,798
+DB10782,7609055953,Rohan A,2026-10-29T10:57:02,delivered,Delhivery,DL314154,226050,Beans 250g x3,1197
+DB10783,6866192115,Rhea D,2026-11-25T14:37:57,packed,,,160052,"Cold Brew 6-pack x1, Instant Coffee x2",1038
+DB10784,9120303424,Harsh C,2026-11-24T06:17:21,packed,,,110011,Cold Brew 6-pack x1,540
+DB10785,6048645848,Pallavi S,2026-11-24T09:18:18,shipped,Delhivery,DL536459,411047,Cold Brew 6-pack x2,1080
+DB10786,6802621954,Rohan S,2026-11-25T05:39:46,packed,,,411025,Hazelnut Cold Brew 6-pack x1,570
+DB10787,6224929418,Rajesh C,2026-11-18T11:41:16,delivered,Delhivery,DL137329,440092,Hazelnut Cold Brew 6-pack x2,1140
+DB10788,7751217053,Sneha C,2026-11-21T20:52:20,shipped,BlueDart,BD418157,682012,"Hazelnut Cold Brew 6-pack x3, Cold Brew 6-pack x1",2250
+DB10789,7484837332,Divya P,2026-11-13T04:08:20,shipped,Xpressbees,XB305703,440061,Instant Coffee x2,498
+DB10790,8571542948,Bhavna L,2026-11-26T17:57:28,shipped,Xpressbees,XB679334,700053,Instant Coffee x2,498
+DB10791,7152563374,Rhea V,2026-11-25T00:07:24,delivered,BlueDart,BD550592,400041,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x2",1650
+DB10792,7585113878,Nisha D,2026-11-26T02:28:21,packed,,,226032,"Beans 250g x1, Hazelnut Cold Brew 6-pack x3, Cold Brew 6-pack x1",2649
+DB10793,6358979217,Harsh V,2026-10-14T11:14:04,returned,Delhivery,DL110537,411004,Cold Brew 6-pack x3,1620
+DB10794,7294384972,Tanvi R,2026-11-23T03:47:52,delivered,Delhivery,DL854793,700091,Cold Brew 6-pack x1,540
+DB10795,8697728842,Megha P,2026-10-16T06:04:49,delivered,Delhivery,DL289365,302080,Beans 250g x1,399
+DB10796,6016171228,Manish D,2026-11-11T22:19:16,shipped,BlueDart,BD356108,160070,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1, Instant Coffee x1",1218
+DB10797,9137448083,Varun A,2026-11-18T08:51:22,shipped,Delhivery,DL670054,500042,Beans 250g x2,798
+DB10798,6826617575,Aarav N,2026-11-22T13:47:07,delivered,DTDC,DT565087,700063,"Beans 250g x1, Instant Coffee x2",897
+DB10799,7631557200,Megha L,2026-11-25T05:20:17,packed,,,226093,Beans 250g x1,399
+DB10800,7703796772,Kavya G,2026-10-28T09:16:20,delivered,BlueDart,BD209448,160061,Instant Coffee x2,498
+DB10801,8570220212,Vikram T,2026-11-13T22:10:12,delivered,BlueDart,BD393374,700021,Hazelnut Cold Brew 6-pack x2,1140
+DB10802,6817754839,Aarav D,2026-11-21T03:00:28,delivered,BlueDart,BD419751,440025,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x2",1650
+DB10803,8027931160,Vikram A,2026-10-15T09:28:22,delivered,Delhivery,DL346525,400096,"Instant Coffee x1, Cold Brew 6-pack x2",1329
+DB10804,9936742531,Tanvi P,2026-11-23T16:14:52,shipped,Delhivery,DL716814,411011,Cold Brew 6-pack x1,540
+DB10805,9120303424,Harsh C,2026-11-23T23:56:42,packed,,,110011,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1",819
+DB10806,7703796772,Kavya G,2026-11-01T12:16:00,delivered,BlueDart,BD335351,160061,Hazelnut Cold Brew 6-pack x2,1140
+DB10807,6139822507,Arjun S,2026-11-15T03:33:39,delivered,BlueDart,BD792482,302099,Beans 250g x3,1197
+DB10808,8593311846,Yash P,2026-11-21T18:04:45,delivered,DTDC,DT891127,682003,"Beans 250g x1, Instant Coffee x1",648
+DB10809,6857069509,Yash K,2026-11-25T11:34:03,shipped,Xpressbees,XB751721,302054,Instant Coffee x2,498
+DB10810,8788211676,Harsh S,2026-11-25T03:16:06,packed,,,226064,"Cold Brew 6-pack x3, Instant Coffee x3, Hazelnut Cold Brew 6-pack x1",2937
+DB10811,6230940759,Chirag G,2026-10-18T12:56:52,delivered,DTDC,DT660737,682020,Beans 250g x1,399
+DB10812,9373782005,Nisha D,2026-11-20T12:00:00,shipped,Delhivery,DL881853,226009,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x2, Beans 250g x1",2049
+DB10813,6174026711,Neha T,2026-11-25T08:04:23,packed,,,500098,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",1218
+DB10814,7006281537,Arjun B,2026-11-13T10:22:32,shipped,Delhivery,DL784752,411072,"Cold Brew 6-pack x1, Instant Coffee x2",1038
+DB10815,9683082590,Varun K,2026-10-17T16:08:59,delivered,Xpressbees,XB988765,700094,Instant Coffee x1,249
+DB10816,7657553918,Sanya D,2026-11-27T03:29:07,packed,,,682069,Cold Brew 6-pack x3,1620
+DB10817,7664933165,Manish B,2026-11-18T19:31:30,returned,BlueDart,BD985339,380017,Instant Coffee x1,249
+DB10818,9457848634,Divya A,2026-10-17T13:12:34,returned,DTDC,DT389874,380014,"Beans 250g x1, Cold Brew 6-pack x1",939
+DB10819,8200154970,Chirag V,2026-11-23T19:22:45,packed,,,600083,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1",969
+DB10820,9923876716,Ananya T,2026-11-24T18:37:32,packed,,,110014,Cold Brew 6-pack x1,540
+DB10821,8464903367,Varun P,2026-11-23T10:22:39,packed,,,411035,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB10822,6474661886,Aarav P,2026-11-25T04:15:01,delivered,Delhivery,DL680290,440021,"Cold Brew 6-pack x3, Beans 250g x3",2817
+DB10823,8642152281,Rhea V,2026-10-19T08:35:59,delivered,Delhivery,DL985974,560072,"Beans 250g x2, Instant Coffee x1",1047
+DB10824,7545636150,Devika C,2026-11-25T18:25:49,delivered,Delhivery,DL181242,395005,Cold Brew 6-pack x1,540
+DB10825,6577442871,Rahul H,2026-11-25T18:30:34,shipped,Delhivery,DL441614,600020,Instant Coffee x1,249
+DB10826,8593311846,Yash P,2026-11-04T14:04:08,delivered,BlueDart,BD396835,682003,Beans 250g x1,399
+DB10827,6791011652,Kiran S,2026-11-09T11:50:19,delivered,Delhivery,DL527963,700022,"Beans 250g x3, Hazelnut Cold Brew 6-pack x1",1767
+DB10828,7295618485,Rohan L,2026-11-21T06:43:35,delivered,Delhivery,DL486192,380044,Hazelnut Cold Brew 6-pack x3,1710
+DB10829,6328414525,Suresh H,2026-10-15T15:24:10,delivered,Delhivery,DL738622,682036,Beans 250g x1,399
+DB10830,8027931160,Vikram A,2026-11-07T16:59:24,shipped,Xpressbees,XB632867,400096,"Beans 250g x1, Cold Brew 6-pack x1",939
+DB10831,8977575166,Pooja C,2026-11-24T00:53:17,packed,,,395088,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x1",1389
+DB10832,8642152281,Rhea V,2026-11-20T20:19:57,delivered,DTDC,DT335490,560072,Instant Coffee x1,249
+DB10833,8451235220,Vikram A,2026-11-23T22:24:55,delivered,Delhivery,DL653392,500009,"Instant Coffee x1, Beans 250g x1",648
+DB10834,6451505729,Vidya B,2026-11-25T14:05:09,delivered,Delhivery,DL976618,110013,Hazelnut Cold Brew 6-pack x1,570
+DB10835,7928104561,Suresh G,2026-11-22T16:33:17,packed,,,400032,"Beans 250g x1, Cold Brew 6-pack x2",1479
+DB10836,7413376973,Lakshmi T,2026-10-16T17:07:20,delivered,Delhivery,DL352755,160051,Instant Coffee x1,249
+DB10837,8455461947,Gaurav V,2026-11-07T04:30:25,delivered,Delhivery,DL630205,440052,Beans 250g x2,798
+DB10838,8081273872,Aarav M,2026-11-25T06:21:17,delivered,BlueDart,BD570777,500011,"Hazelnut Cold Brew 6-pack x2, Beans 250g x3",2337
+DB10839,6755943945,Siddharth H,2026-11-21T05:19:32,shipped,DTDC,DT356842,226099,"Instant Coffee x1, Beans 250g x1",648
+DB10840,9989967522,Gaurav R,2026-11-24T09:36:12,packed,,,462090,Beans 250g x1,399
+DB10841,9984351486,Karthik C,2026-11-15T14:55:27,shipped,Delhivery,DL528346,380010,Hazelnut Cold Brew 6-pack x1,570
+DB10842,9574103868,Pallavi B,2026-11-24T13:35:34,delivered,BlueDart,BD910176,411014,Hazelnut Cold Brew 6-pack x2,1140
+DB10843,8138783944,Shreya G,2026-11-11T04:36:12,shipped,Delhivery,DL226656,160011,Instant Coffee x2,498
+DB10844,9236344741,Yash N,2026-11-15T23:51:41,delivered,Delhivery,DL135730,400036,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10845,8238013124,Nikhil M,2026-11-23T13:02:03,shipped,BlueDart,BD655021,380054,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x2",1389
+DB10846,7413376973,Lakshmi T,2026-10-14T06:34:40,delivered,Delhivery,DL407643,160051,Beans 250g x1,399
+DB10847,8238013124,Nikhil M,2026-10-20T04:52:57,delivered,BlueDart,BD857260,380054,Beans 250g x3,1197
+DB10848,7413376973,Lakshmi T,2026-11-09T01:38:44,delivered,DTDC,DT761475,160051,Instant Coffee x1,249
+DB10849,6545673925,Rahul G,2026-11-24T17:00:20,shipped,BlueDart,BD241144,682080,"Cold Brew 6-pack x2, Instant Coffee x1",1329
+DB10850,9068530636,Rahul C,2026-11-25T20:46:34,shipped,Delhivery,DL780950,462057,Beans 250g x1,399
+DB10851,6501801412,Divya D,2026-11-25T14:09:37,delivered,BlueDart,BD716647,462088,Cold Brew 6-pack x1,540
+DB10852,9227746976,Isha K,2026-11-06T12:12:24,delivered,BlueDart,BD150633,400070,Instant Coffee x1,249
+DB10853,7337947389,Ananya G,2026-11-10T11:05:58,delivered,Delhivery,DL894086,160051,Hazelnut Cold Brew 6-pack x1,570
+DB10854,7109674857,Pooja L,2026-11-21T13:27:23,returned,DTDC,DT866493,411032,Beans 250g x1,399
+DB10855,6345296450,Suresh C,2026-11-20T20:51:23,returned,BlueDart,BD204298,700021,Hazelnut Cold Brew 6-pack x1,570
+DB10856,8822594153,Sneha S,2026-11-22T00:37:56,delivered,Delhivery,DL560237,302049,Hazelnut Cold Brew 6-pack x1,570
+DB10857,7703796772,Kavya G,2026-11-11T12:55:41,returned,DTDC,DT735615,160061,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB10858,6012083346,Bhavna P,2026-11-23T14:06:08,packed,,,302050,Hazelnut Cold Brew 6-pack x1,570
+DB10859,9774956686,Divya L,2026-11-25T14:51:49,packed,,,400061,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x2",1650
+DB10860,8027931160,Vikram A,2026-11-22T14:19:59,returned,Delhivery,DL395528,400096,"Instant Coffee x1, Beans 250g x2, Hazelnut Cold Brew 6-pack x1",1617
+DB10861,9047796493,Pooja K,2026-11-21T11:05:29,delivered,Delhivery,DL840632,400088,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x1",1650
+DB10862,9395316400,Nikhil S,2026-11-23T16:24:07,delivered,Delhivery,DL243464,380067,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",1899
+DB10863,8061132227,Nikhil G,2026-11-26T20:48:39,shipped,Delhivery,DL451626,682093,Cold Brew 6-pack x2,1080
+DB10864,9670326166,Pranav T,2026-11-26T15:05:44,shipped,Delhivery,DL140220,411066,Beans 250g x1,399
+DB10865,8770176731,Aarav G,2026-11-25T04:49:06,delivered,BlueDart,BD978323,380047,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10866,9937553621,Harsh L,2026-11-21T16:59:46,delivered,BlueDart,BD330906,302050,"Beans 250g x1, Hazelnut Cold Brew 6-pack x2",1539
+DB10867,7109674857,Pooja L,2026-11-13T07:17:49,delivered,Xpressbees,XB396327,411032,Cold Brew 6-pack x3,1620
+DB10868,7698013752,Deepak L,2026-11-22T20:26:22,delivered,DTDC,DT885851,462039,Instant Coffee x1,249
+DB10869,9598409785,Bhavna B,2026-10-18T11:45:18,delivered,BlueDart,BD318677,160032,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x1",1650
+DB10870,8238013124,Nikhil M,2026-11-16T07:57:40,delivered,BlueDart,BD346117,380054,"Instant Coffee x2, Beans 250g x1",897
+DB10871,9181933685,Sanya T,2026-10-24T22:08:30,delivered,Delhivery,DL343157,302069,"Instant Coffee x2, Hazelnut Cold Brew 6-pack x1",1068
+DB10872,7007283153,Arjun T,2026-11-24T18:33:02,packed,,,560039,Instant Coffee x1,249
+DB10873,8477592561,Lakshmi G,2026-10-16T14:48:40,delivered,Delhivery,DL891634,600064,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x2",1389
+DB10874,9861175745,Pallavi D,2026-11-24T20:00:59,delivered,Delhivery,DL587310,110066,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x2, Beans 250g x1",2619
+DB10875,7009125339,Siddharth K,2026-11-25T19:27:43,delivered,Xpressbees,XB612936,682096,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB10876,6563020204,Arjun M,2026-10-26T20:40:09,delivered,DTDC,DT920854,560009,Beans 250g x1,399
+DB10877,7044402265,Isha L,2026-11-23T23:49:44,packed,,,400018,Instant Coffee x2,498
+DB10878,8104551055,Neha T,2026-11-22T14:10:05,delivered,BlueDart,BD373363,411002,"Beans 250g x2, Hazelnut Cold Brew 6-pack x1",1368
+DB10879,6755943945,Siddharth H,2026-11-26T12:44:49,shipped,Xpressbees,XB423496,226099,Hazelnut Cold Brew 6-pack x1,570
+DB10880,8207376773,Akash H,2026-11-13T11:57:53,delivered,Delhivery,DL316217,302044,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10881,6044476904,Nikhil S,2026-11-18T20:42:57,delivered,BlueDart,BD857311,395014,Instant Coffee x1,249
+DB10882,8228485908,Sanya B,2026-10-18T20:31:52,returned,Xpressbees,XB469833,395088,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10883,9450439704,Akash M,2026-11-21T01:23:53,delivered,BlueDart,BD264618,302001,"Instant Coffee x1, Beans 250g x2",1047
+DB10884,8539972994,Devika C,2026-11-22T23:28:13,delivered,DTDC,DT447605,411078,Hazelnut Cold Brew 6-pack x3,1710
+DB10885,8674646294,Pranav G,2026-11-26T02:44:25,delivered,Delhivery,DL121001,380010,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10886,9395316400,Nikhil S,2026-11-23T05:34:36,shipped,Delhivery,DL416110,380067,Hazelnut Cold Brew 6-pack x1,570
+DB10887,9509985526,Rohan B,2026-11-17T21:25:21,delivered,Xpressbees,XB952487,700036,"Instant Coffee x2, Cold Brew 6-pack x2",1578
+DB10888,6011771619,Pranav D,2026-11-25T11:15:14,packed,,,380025,"Cold Brew 6-pack x1, Instant Coffee x2",1038
+DB10889,7009125339,Siddharth K,2026-11-10T19:02:52,delivered,Xpressbees,XB121133,682096,Hazelnut Cold Brew 6-pack x1,570
+DB10890,8499065055,Devika V,2026-11-01T09:09:02,returned,BlueDart,BD510123,700009,Beans 250g x2,798
+DB10891,8674646294,Pranav G,2026-11-05T10:40:34,returned,BlueDart,BD879598,380010,Beans 250g x1,399
+DB10892,8490446490,Bhavna H,2026-11-24T14:28:55,packed,,,682019,Instant Coffee x1,249
+DB10893,6866192115,Rhea D,2026-10-24T10:26:12,delivered,BlueDart,BD333049,160052,"Beans 250g x3, Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",2016
+DB10894,8756792161,Harsh R,2026-10-19T01:26:14,delivered,Delhivery,DL621178,302016,"Beans 250g x2, Instant Coffee x1",1047
+DB10895,7843720138,Lakshmi H,2026-10-13T14:57:13,delivered,BlueDart,BD126101,226066,Hazelnut Cold Brew 6-pack x1,570
+DB10896,8446425316,Tanvi L,2026-10-14T23:18:41,delivered,BlueDart,BD214240,302086,"Beans 250g x2, Cold Brew 6-pack x3",2418
+DB10897,6299571813,Kavya N,2026-11-09T15:26:00,shipped,Delhivery,DL277477,700003,Instant Coffee x1,249
+DB10898,7928104561,Suresh G,2026-11-09T11:49:26,delivered,Delhivery,DL522780,400032,"Instant Coffee x2, Beans 250g x1",897
+DB10899,7747664702,Kavya G,2026-10-13T14:52:02,returned,Delhivery,DL904686,226075,Instant Coffee x1,249
+DB10900,7288400985,Akash C,2026-11-06T22:04:08,delivered,Delhivery,DL257928,440041,Instant Coffee x2,498
+DB10901,9068530636,Rahul C,2026-11-25T00:44:20,shipped,Delhivery,DL319387,462057,"Instant Coffee x1, Beans 250g x3",1446
+DB10902,8661956365,Isha K,2026-11-18T22:11:07,delivered,Delhivery,DL583783,226049,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB10903,8451235220,Vikram A,2026-11-20T15:38:19,delivered,Delhivery,DL114286,500009,Cold Brew 6-pack x1,540
+DB10904,6224929418,Rajesh C,2026-11-25T19:41:56,delivered,BlueDart,BD219185,440092,Instant Coffee x1,249
+DB10905,6144440579,Neha S,2026-11-14T16:06:05,delivered,BlueDart,BD650071,395068,Instant Coffee x1,249
+DB10906,9728369577,Vikram A,2026-11-03T23:24:29,delivered,Delhivery,DL556633,682061,"Beans 250g x1, Instant Coffee x1, Hazelnut Cold Brew 6-pack x2",1788
+DB10907,7145284257,Isha R,2026-11-12T06:25:24,delivered,Delhivery,DL648668,600052,"Beans 250g x1, Instant Coffee x1",648
+DB10908,7091031647,Rohan T,2026-11-15T22:38:37,shipped,Delhivery,DL446215,395095,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1, Instant Coffee x1",1359
+DB10909,9874226756,Lakshmi L,2026-11-05T02:14:03,delivered,Delhivery,DL105874,400092,Hazelnut Cold Brew 6-pack x1,570
+DB10910,8709426280,Yash S,2026-11-23T00:15:36,shipped,Delhivery,DL580870,560012,Cold Brew 6-pack x1,540
+DB10911,6386329645,Yash A,2026-10-26T02:03:16,delivered,BlueDart,BD170015,400086,Hazelnut Cold Brew 6-pack x1,570
+DB10912,9309896449,Yash P,2026-11-24T01:10:56,packed,,,411068,Hazelnut Cold Brew 6-pack x1,570
+DB10913,8475786363,Arjun P,2026-11-24T19:33:08,delivered,Xpressbees,XB546867,302050,Beans 250g x1,399
+DB10914,9675304032,Yash T,2026-11-05T20:26:24,returned,Xpressbees,XB367124,395012,Hazelnut Cold Brew 6-pack x1,570
+DB10915,9818740418,Vikram M,2026-11-23T02:28:11,delivered,Delhivery,DL866150,302093,Hazelnut Cold Brew 6-pack x1,570
+DB10916,6998142403,Pooja G,2026-11-24T03:55:55,shipped,Delhivery,DL935593,440059,Instant Coffee x1,249
+DB10917,7484837332,Divya P,2026-11-15T14:57:14,delivered,Xpressbees,XB720935,440061,"Instant Coffee x1, Cold Brew 6-pack x2",1329
+DB10918,7413376973,Lakshmi T,2026-11-11T09:39:59,delivered,DTDC,DT195775,160051,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1, Beans 250g x1",1509
+DB10919,6577442871,Rahul H,2026-10-27T05:29:41,delivered,DTDC,DT243628,600020,Instant Coffee x1,249
+DB10920,8499571295,Siddharth A,2026-10-21T06:21:23,delivered,BlueDart,BD417255,462041,Cold Brew 6-pack x1,540
+DB10921,6044476904,Nikhil S,2026-11-16T17:16:29,shipped,Delhivery,DL911513,395014,Instant Coffee x1,249
+DB10922,9582329718,Priya N,2026-10-14T08:54:59,delivered,Xpressbees,XB432369,160003,Hazelnut Cold Brew 6-pack x3,1710
+DB10923,8278481266,Lakshmi R,2026-11-03T09:03:28,returned,DTDC,DT974098,682063,Hazelnut Cold Brew 6-pack x2,1140
+DB10924,6022768040,Karan D,2026-11-23T00:56:50,packed,,,302078,Instant Coffee x2,498
+DB10925,8770176731,Aarav G,2026-10-19T19:54:17,delivered,Delhivery,DL226080,380047,Instant Coffee x2,498
+DB10926,6713595939,Isha B,2026-11-24T19:47:42,shipped,Delhivery,DL483450,682089,"Beans 250g x1, Instant Coffee x1",648
+DB10927,6791011652,Kiran S,2026-11-26T07:10:53,packed,,,700022,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x3",1317
+DB10928,9253958827,Priya H,2026-10-19T12:38:42,delivered,DTDC,DT305349,440065,Hazelnut Cold Brew 6-pack x1,570
+DB10929,7440872706,Shreya M,2026-11-26T00:27:23,shipped,Delhivery,DL198679,500045,"Beans 250g x3, Instant Coffee x1",1446
+DB10930,9001674039,Shreya G,2026-11-15T12:29:07,delivered,Delhivery,DL388307,302002,"Instant Coffee x3, Cold Brew 6-pack x2",1827
+DB10931,6945965413,Sahil P,2026-10-21T04:52:53,delivered,Delhivery,DL160006,380098,"Cold Brew 6-pack x3, Beans 250g x1, Hazelnut Cold Brew 6-pack x1",2589
+DB10932,7373988265,Devika P,2026-11-27T05:56:17,shipped,BlueDart,BD779003,600079,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB10933,6144318393,Pranav C,2026-11-25T19:01:27,packed,,,160048,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x2",1650
+DB10934,6874462677,Arjun L,2026-11-26T02:37:02,delivered,Delhivery,DL564915,682062,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1",1110
+DB10935,8832460819,Rajesh S,2026-11-15T20:37:39,delivered,DTDC,DT303614,395042,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x2",2220
+DB10936,8027931160,Vikram A,2026-10-15T13:28:44,returned,Delhivery,DL843764,400096,Beans 250g x1,399
+DB10937,6680319147,Sneha A,2026-11-24T02:11:53,delivered,DTDC,DT522757,400010,Cold Brew 6-pack x1,540
+DB10938,6652614498,Kiran M,2026-10-18T02:31:58,delivered,Xpressbees,XB625887,160023,Beans 250g x1,399
+DB10939,8122457665,Varun V,2026-11-23T01:46:42,shipped,BlueDart,BD388909,226089,"Instant Coffee x1, Cold Brew 6-pack x2",1329
+DB10940,6397578096,Rajesh L,2026-11-16T11:35:07,shipped,DTDC,DT426279,226067,Beans 250g x1,399
+DB10941,8454737221,Isha H,2026-11-20T12:00:00,shipped,BlueDart,BD976720,400096,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10942,6545979618,Chirag K,2026-11-22T00:08:31,returned,Xpressbees,XB294677,226077,Cold Brew 6-pack x2,1080
+DB10943,6557568651,Harsh T,2026-11-22T20:38:41,delivered,Xpressbees,XB328092,462099,"Instant Coffee x2, Cold Brew 6-pack x3",2118
+DB10944,9672207627,Akash V,2026-11-20T19:30:57,delivered,Delhivery,DL813965,440023,"Hazelnut Cold Brew 6-pack x2, Beans 250g x1",1539
+DB10945,6721507228,Nikhil S,2026-11-27T05:53:23,shipped,Delhivery,DL840204,110077,Beans 250g x1,399
+DB10946,8747747315,Harsh V,2026-11-13T19:46:28,shipped,Delhivery,DL336936,440070,"Beans 250g x1, Cold Brew 6-pack x1",939
+DB10947,7373988265,Devika P,2026-11-23T22:34:24,shipped,BlueDart,BD377395,600079,Beans 250g x1,399
+DB10948,7178619734,Pallavi B,2026-10-29T06:37:11,delivered,Delhivery,DL773003,302083,Hazelnut Cold Brew 6-pack x1,570
+DB10949,8138783944,Shreya G,2026-11-24T19:06:50,packed,,,160011,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10950,6926170726,Divya T,2026-11-25T14:59:17,delivered,Xpressbees,XB463773,395037,"Beans 250g x1, Cold Brew 6-pack x3",2019
+DB10951,7609055953,Rohan A,2026-10-29T02:00:06,delivered,BlueDart,BD879230,226050,"Cold Brew 6-pack x2, Beans 250g x1",1479
+DB10952,8728252172,Ananya P,2026-10-28T15:37:19,delivered,BlueDart,BD132975,440068,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1, Cold Brew 6-pack x1",1359
+DB10953,6249568730,Nisha G,2026-11-22T19:34:36,packed,,,160050,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x1",1650
+DB10954,7607714195,Ananya M,2026-11-23T04:30:58,packed,,,500016,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB10955,7461672073,Suresh B,2026-11-27T05:31:21,shipped,BlueDart,BD205075,400086,Beans 250g x1,399
+DB10956,8120859208,Megha P,2026-11-23T11:08:46,delivered,BlueDart,BD295203,411015,"Instant Coffee x1, Beans 250g x1",648
+DB10957,6874462677,Arjun L,2026-11-18T03:37:20,delivered,BlueDart,BD518731,682062,Hazelnut Cold Brew 6-pack x1,570
+DB10958,8377607302,Arjun H,2026-11-26T17:04:52,packed,,,682099,Beans 250g x1,399
+DB10959,6016389273,Nikhil C,2026-11-20T12:00:00,shipped,BlueDart,BD142078,400052,"Hazelnut Cold Brew 6-pack x1, Beans 250g x2, Cold Brew 6-pack x3",2988
+DB10960,8311446470,Bhavna H,2026-11-24T08:57:56,packed,,,600042,Cold Brew 6-pack x1,540
+DB10961,8620354000,Vikram N,2026-11-02T16:06:05,delivered,Delhivery,DL415183,380026,"Hazelnut Cold Brew 6-pack x2, Beans 250g x1",1539
+DB10962,8311446470,Bhavna H,2026-11-22T05:23:25,shipped,Delhivery,DL156413,600042,"Beans 250g x1, Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1",1509
+DB10963,9629142208,Manish P,2026-11-07T04:57:50,delivered,Delhivery,DL280426,302021,Cold Brew 6-pack x1,540
+DB10964,9001674039,Shreya G,2026-10-17T22:05:07,delivered,DTDC,DT557754,302002,Hazelnut Cold Brew 6-pack x1,570
+DB10965,6333840628,Ananya T,2026-11-04T02:33:19,delivered,BlueDart,BD913284,226043,Instant Coffee x1,249
+DB10966,6451505729,Vidya B,2026-11-26T00:51:10,packed,,,110013,Instant Coffee x2,498
+DB10967,7163784402,Lakshmi S,2026-11-21T05:26:19,shipped,DTDC,DT800906,462009,Instant Coffee x2,498
+DB10968,8095799162,Ananya S,2026-11-20T14:44:41,delivered,Xpressbees,XB200479,500074,Beans 250g x2,798
+DB10969,7110634650,Karthik N,2026-11-24T07:04:16,delivered,Delhivery,DL910822,462010,Beans 250g x2,798
+DB10970,9598409785,Bhavna B,2026-11-05T15:45:05,delivered,Xpressbees,XB545217,160032,Cold Brew 6-pack x1,540
+DB10971,7109674857,Pooja L,2026-11-23T01:24:28,shipped,BlueDart,BD714915,411032,Hazelnut Cold Brew 6-pack x2,1140
+DB10972,9728369577,Vikram A,2026-10-14T07:49:21,delivered,Delhivery,DL456359,682061,Cold Brew 6-pack x1,540
+DB10973,6435642813,Rohan B,2026-11-04T07:21:02,returned,Xpressbees,XB181023,500049,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB10974,6519167685,Aditi B,2026-10-27T06:37:51,delivered,BlueDart,BD456082,560083,Hazelnut Cold Brew 6-pack x1,570
+DB10975,8977575166,Pooja C,2026-10-25T16:15:58,delivered,Delhivery,DL505605,395088,"Instant Coffee x1, Cold Brew 6-pack x3",1869
+DB10976,6874462677,Arjun L,2026-11-22T02:10:45,delivered,Delhivery,DL517559,682062,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x1",1650
+DB10977,9951226980,Isha A,2026-10-31T19:47:21,delivered,Xpressbees,XB787728,600049,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB10978,9954004320,Suresh N,2026-11-23T04:45:41,packed,,,560098,Instant Coffee x1,249
+DB10979,6934658152,Deepak H,2026-10-20T10:34:14,returned,BlueDart,BD802750,110094,Cold Brew 6-pack x1,540
+DB10980,8086891011,Shreya G,2026-11-12T23:31:39,shipped,Delhivery,DL764920,395046,Instant Coffee x1,249
+DB10981,8709426280,Yash S,2026-11-24T06:26:39,delivered,Xpressbees,XB846610,560012,Beans 250g x1,399
+DB10982,6945965413,Sahil P,2026-11-23T17:34:01,packed,,,380098,Instant Coffee x1,249
+DB10983,9373782005,Nisha D,2026-10-22T16:39:03,delivered,Delhivery,DL807494,226009,Cold Brew 6-pack x1,540
+DB10984,6755943945,Siddharth H,2026-11-23T03:39:02,shipped,DTDC,DT718820,226099,Instant Coffee x1,249
+DB10985,7484837332,Divya P,2026-11-04T12:43:05,delivered,BlueDart,BD141779,440061,Instant Coffee x1,249
+DB10986,7091031647,Rohan T,2026-11-26T06:59:49,packed,,,395095,Beans 250g x1,399
+DB10987,9309896449,Yash P,2026-10-18T20:34:33,delivered,Delhivery,DL410529,411068,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB10988,6022768040,Karan D,2026-10-14T09:31:32,delivered,BlueDart,BD568472,302078,Cold Brew 6-pack x1,540
+DB10989,7109674857,Pooja L,2026-11-25T13:58:58,shipped,Delhivery,DL138390,411032,Instant Coffee x1,249
+DB10990,9983705466,Tanvi K,2026-11-26T13:53:48,packed,,,395082,Cold Brew 6-pack x1,540
+DB10991,6817754839,Aarav D,2026-11-27T01:26:55,shipped,Delhivery,DL617420,440025,Beans 250g x1,399
+DB10992,6998142403,Pooja G,2026-11-23T07:08:09,packed,,,440059,Hazelnut Cold Brew 6-pack x3,1710
+DB10993,7009125339,Siddharth K,2026-10-29T23:33:49,returned,DTDC,DT868278,682096,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB10994,9897282127,Devika P,2026-10-27T13:33:36,delivered,Delhivery,DL858970,400081,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x2",1680
+DB10995,7145284257,Isha R,2026-11-25T19:32:01,shipped,Delhivery,DL767671,600052,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x3",1959
+DB10996,9728369577,Vikram A,2026-11-22T23:56:56,packed,,,682061,Cold Brew 6-pack x2,1080
+DB10997,6519167685,Aditi B,2026-10-18T17:32:53,delivered,BlueDart,BD222080,560083,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1",969
+DB10998,9120303424,Harsh C,2026-11-26T06:36:40,delivered,Xpressbees,XB827981,110011,"Beans 250g x1, Instant Coffee x2",897
+DB10999,8453732105,Priya M,2026-11-24T19:51:35,returned,BlueDart,BD883149,302052,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB11000,9582329718,Priya N,2026-11-15T14:01:51,returned,Delhivery,DL290065,160003,"Beans 250g x1, Cold Brew 6-pack x1",939
+DB11001,9629142208,Manish P,2026-11-17T12:11:59,packed,,,302021,Hazelnut Cold Brew 6-pack x1,570
+DB11002,9832535734,Pranav A,2026-11-17T17:13:55,delivered,BlueDart,BD928645,462005,"Beans 250g x1, Cold Brew 6-pack x2, Instant Coffee x1",1728
+DB11003,7287122368,Sanya L,2026-11-25T14:53:45,delivered,BlueDart,BD863535,600007,"Instant Coffee x1, Beans 250g x1",648
+DB11004,8255833710,Bhavna H,2026-11-08T14:27:10,delivered,BlueDart,BD598705,440057,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x2, Beans 250g x1",2079
+DB11005,6386872601,Deepak D,2026-11-03T14:20:50,delivered,DTDC,DT623212,600015,Hazelnut Cold Brew 6-pack x2,1140
+DB11006,7747664702,Kavya G,2026-11-04T21:36:38,delivered,Delhivery,DL133833,226075,"Cold Brew 6-pack x1, Beans 250g x3",1737
+DB11007,9675304032,Yash T,2026-11-25T17:08:22,shipped,Delhivery,DL884346,395012,"Beans 250g x2, Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",1617
+DB11008,9309896449,Yash P,2026-11-03T18:39:32,delivered,Delhivery,DL713350,411068,Beans 250g x1,399
+DB11009,7440872706,Shreya M,2026-11-21T11:31:34,delivered,BlueDart,BD902097,500045,Beans 250g x1,399
+DB11010,8786170800,Pallavi K,2026-11-19T03:08:03,returned,BlueDart,BD346120,440020,Hazelnut Cold Brew 6-pack x1,570
+DB11011,8788211676,Harsh S,2026-11-14T12:47:50,returned,DTDC,DT229492,226064,Hazelnut Cold Brew 6-pack x1,570
+DB11012,8728252172,Ananya P,2026-11-24T19:32:21,shipped,Delhivery,DL403404,440068,Hazelnut Cold Brew 6-pack x2,1140
+DB11013,6345702711,Siddharth V,2026-11-07T03:43:28,returned,DTDC,DT520601,700068,Beans 250g x2,798
+DB11014,6048645848,Pallavi S,2026-11-25T10:10:32,packed,,,411047,Beans 250g x1,399
+DB11015,7055721252,Sneha P,2026-11-23T04:24:49,shipped,Delhivery,DL210770,226044,"Beans 250g x1, Instant Coffee x1",648
+DB11016,6249568730,Nisha G,2026-11-26T23:19:36,packed,,,160050,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x3",1959
+DB11017,6746124356,Ananya C,2026-11-20T11:00:00,shipped,Delhivery,DL286255,411082,Cold Brew 6-pack x1,540
+DB11018,7318769608,Megha V,2026-11-24T16:16:10,delivered,Delhivery,DL586561,226014,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1",1110
+DB11019,8081273872,Aarav M,2026-11-23T18:55:54,packed,,,500011,Hazelnut Cold Brew 6-pack x1,570
+DB11020,8120859208,Megha P,2026-11-24T14:21:23,delivered,BlueDart,BD245303,411015,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB11021,7843720138,Lakshmi H,2026-10-28T08:37:20,delivered,Delhivery,DL739434,226066,Instant Coffee x2,498
+DB11022,8165669371,Chirag G,2026-10-22T02:36:32,delivered,DTDC,DT123823,500066,"Instant Coffee x1, Beans 250g x1",648
+DB11023,6239013758,Bhavna H,2026-10-14T05:59:49,delivered,DTDC,DT580005,682079,Hazelnut Cold Brew 6-pack x1,570
+DB11024,7635024564,Rajesh P,2026-11-24T22:57:51,delivered,DTDC,DT309490,500066,Beans 250g x1,399
+DB11025,8853752276,Devika R,2026-11-27T06:55:37,shipped,Delhivery,DL705659,226023,Hazelnut Cold Brew 6-pack x2,1140
+DB11026,9084565720,Nisha D,2026-11-14T11:58:19,delivered,BlueDart,BD353633,682054,"Instant Coffee x1, Beans 250g x2",1047
+DB11027,7556559959,Pallavi K,2026-11-22T15:47:56,packed,,,160082,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x3",2190
+DB11028,6333840628,Ananya T,2026-11-12T16:19:19,returned,Delhivery,DL133892,226043,"Instant Coffee x3, Beans 250g x2",1545
+DB11029,7703796772,Kavya G,2026-11-23T22:31:54,packed,,,160061,Instant Coffee x3,747
+DB11030,9598409785,Bhavna B,2026-11-23T13:29:03,returned,DTDC,DT663443,160032,Cold Brew 6-pack x1,540
+DB11031,6679226110,Aarav K,2026-11-15T05:07:42,delivered,Xpressbees,XB162690,380089,Instant Coffee x2,498
+DB11032,7631557200,Megha L,2026-11-20T19:53:02,delivered,Xpressbees,XB141844,226093,Instant Coffee x1,249
+DB11033,6383437257,Sneha L,2026-11-10T04:06:00,shipped,Delhivery,DL253075,682094,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB11034,9253958827,Priya H,2026-11-23T07:30:13,delivered,Delhivery,DL354875,440065,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB11035,9406566757,Arjun H,2026-10-27T16:52:34,delivered,Delhivery,DL843527,440065,Hazelnut Cold Brew 6-pack x2,1140
+DB11036,6451505729,Vidya B,2026-11-26T08:57:13,packed,,,110013,Instant Coffee x1,249
+DB11037,7009125339,Siddharth K,2026-11-06T16:09:54,shipped,BlueDart,BD370450,682096,Cold Brew 6-pack x2,1080
+DB11038,6563020204,Arjun M,2026-11-26T15:33:54,shipped,Delhivery,DL402441,560009,Beans 250g x1,399
+DB11039,6299571813,Kavya N,2026-11-24T01:34:55,packed,,,700003,"Beans 250g x1, Instant Coffee x1",648
+DB11040,6652614498,Kiran M,2026-10-22T05:29:03,returned,BlueDart,BD561229,160023,"Hazelnut Cold Brew 6-pack x2, Beans 250g x1",1539
+DB11041,7631557200,Megha L,2026-11-08T23:35:43,returned,BlueDart,BD502890,226093,Hazelnut Cold Brew 6-pack x1,570
+DB11042,7341339581,Vidya A,2026-11-26T05:37:20,packed,,,226011,Beans 250g x1,399
+DB11043,7319092140,Bhavna C,2026-10-22T13:49:14,delivered,Delhivery,DL481851,560064,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1",819
+DB11044,8446425316,Tanvi L,2026-11-10T15:56:03,delivered,Delhivery,DL263448,302086,Beans 250g x1,399
+DB11045,6580800160,Divya A,2026-11-17T04:37:31,delivered,Delhivery,DL608817,500065,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB11046,6356886154,Harsh N,2026-10-22T18:22:58,delivered,BlueDart,BD167898,682085,Beans 250g x1,399
+DB11047,6577442871,Rahul H,2026-11-13T13:10:45,shipped,Delhivery,DL738206,600020,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB11048,7930086875,Pooja B,2026-11-24T22:22:06,delivered,BlueDart,BD769658,302038,"Hazelnut Cold Brew 6-pack x1, Beans 250g x2",1368
+DB11049,8119484034,Kavya D,2026-11-15T18:45:48,delivered,Delhivery,DL203641,682046,"Cold Brew 6-pack x3, Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",2439
+DB11050,6215936220,Isha H,2026-11-25T12:36:48,delivered,Delhivery,DL368511,380058,"Hazelnut Cold Brew 6-pack x3, Beans 250g x2",2508
+DB11051,9747435233,Pranav R,2026-11-25T22:29:28,shipped,Delhivery,DL852227,110085,Cold Brew 6-pack x3,1620
+DB11052,6755943945,Siddharth H,2026-11-10T09:42:53,shipped,Delhivery,DL390955,226099,Hazelnut Cold Brew 6-pack x2,1140
+DB11053,6599918536,Rohan S,2026-11-02T19:14:50,delivered,DTDC,DT238987,400003,Cold Brew 6-pack x1,540
+DB11054,9452446805,Lakshmi R,2026-11-21T19:06:57,delivered,Delhivery,DL898679,440048,Instant Coffee x1,249
+DB11055,8490446490,Bhavna H,2026-10-29T14:34:39,delivered,DTDC,DT153564,682019,Cold Brew 6-pack x1,540
+DB11056,9897282127,Devika P,2026-11-20T20:37:57,shipped,Delhivery,DL187436,400081,Cold Brew 6-pack x1,540
+DB11057,9373782005,Nisha D,2026-11-24T20:17:01,delivered,Delhivery,DL610898,226009,Cold Brew 6-pack x1,540
+DB11058,7751217053,Sneha C,2026-11-19T09:05:34,delivered,DTDC,DT216941,682012,"Instant Coffee x1, Beans 250g x2",1047
+DB11059,8057554263,Bhavna B,2026-11-25T10:19:06,shipped,BlueDart,BD578417,110099,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",1218
+DB11060,6998142403,Pooja G,2026-11-20T01:50:08,returned,BlueDart,BD776624,440059,Hazelnut Cold Brew 6-pack x1,570
+DB11061,9145537488,Rahul T,2026-10-17T17:13:24,delivered,BlueDart,BD627499,440071,Instant Coffee x1,249
+DB11062,7657553918,Sanya D,2026-11-24T00:54:12,shipped,Xpressbees,XB291029,682069,Beans 250g x2,798
+DB11063,7288400985,Akash C,2026-11-25T00:14:02,delivered,BlueDart,BD619871,440041,Cold Brew 6-pack x2,1080
+DB11064,6232641698,Megha R,2026-11-23T07:52:36,shipped,BlueDart,BD199161,400082,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1359
+DB11065,6721507228,Nikhil S,2026-10-28T20:02:43,delivered,Delhivery,DL420218,110077,Instant Coffee x1,249
+DB11066,6022768040,Karan D,2026-11-23T09:41:51,packed,,,302078,Hazelnut Cold Brew 6-pack x1,570
+DB11067,6004731095,Deepak K,2026-11-26T18:28:22,packed,,,700086,Hazelnut Cold Brew 6-pack x1,570
+DB11068,7145284257,Isha R,2026-11-25T17:32:06,shipped,Delhivery,DL280121,600052,"Hazelnut Cold Brew 6-pack x3, Instant Coffee x3",2457
+DB11069,7928104561,Suresh G,2026-11-24T06:49:58,packed,,,400032,"Instant Coffee x1, Beans 250g x3",1446
+DB11070,6685188272,Sanya C,2026-11-22T22:54:05,delivered,BlueDart,BD997830,395056,"Beans 250g x1, Cold Brew 6-pack x2",1479
+DB11071,8255833710,Bhavna H,2026-11-23T03:13:49,packed,,,440057,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1",969
+DB11072,8454737221,Isha H,2026-10-15T11:10:09,delivered,Xpressbees,XB105948,400096,"Instant Coffee x3, Cold Brew 6-pack x1",1287
+DB11073,9900180549,Kavya G,2026-10-27T14:23:06,delivered,Xpressbees,XB579083,600041,"Cold Brew 6-pack x1, Beans 250g x2",1338
+DB11074,8446425316,Tanvi L,2026-11-23T07:56:21,delivered,Delhivery,DL972993,302086,Beans 250g x1,399
+DB11075,9099418475,Lakshmi K,2026-11-24T21:52:46,shipped,Delhivery,DL685176,395062,Hazelnut Cold Brew 6-pack x2,1140
+DB11076,8570220212,Vikram T,2026-10-31T00:39:02,returned,BlueDart,BD561481,700021,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB11077,7413376973,Lakshmi T,2026-11-21T23:39:12,delivered,BlueDart,BD856300,160051,Cold Brew 6-pack x2,1080
+DB11078,9800699740,Vikram R,2026-11-14T12:38:18,delivered,Delhivery,DL840807,395013,Beans 250g x3,1197
+DB11079,8649884992,Karthik S,2026-11-25T22:56:34,shipped,BlueDart,BD162198,682017,Beans 250g x1,399
+DB11080,7843720138,Lakshmi H,2026-10-14T13:20:10,delivered,Delhivery,DL398042,226066,Hazelnut Cold Brew 6-pack x2,1140
+DB11081,9350014475,Chirag V,2026-10-27T06:54:21,delivered,Delhivery,DL912901,302006,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB11082,8185571588,Shreya C,2026-11-13T02:21:19,shipped,BlueDart,BD559550,600022,Beans 250g x1,399
+DB11083,6545673925,Rahul G,2026-10-16T01:23:02,returned,Xpressbees,XB823066,682080,Cold Brew 6-pack x2,1080
+DB11084,8038384486,Varun C,2026-11-10T09:31:42,shipped,BlueDart,BD874958,600042,Beans 250g x3,1197
+DB11085,8255833710,Bhavna H,2026-11-03T02:38:19,delivered,BlueDart,BD325247,440057,Instant Coffee x1,249
+DB11086,6285751230,Priya P,2026-11-26T13:08:50,packed,,,160080,Hazelnut Cold Brew 6-pack x2,1140
+DB11087,7607714195,Ananya M,2026-10-18T14:50:05,delivered,Xpressbees,XB367762,500016,"Cold Brew 6-pack x1, Instant Coffee x1",789
+DB11088,6435642813,Rohan B,2026-11-24T12:04:15,packed,,,500049,Instant Coffee x2,498
+DB11089,9001674039,Shreya G,2026-11-22T02:56:17,shipped,Xpressbees,XB163214,302002,"Beans 250g x1, Cold Brew 6-pack x3",2019
+DB11090,7252116864,Nikhil R,2026-10-25T05:54:56,delivered,DTDC,DT937055,400062,Instant Coffee x1,249
+DB11091,7044402265,Isha L,2026-10-27T11:46:59,delivered,Delhivery,DL170369,400018,"Cold Brew 6-pack x2, Beans 250g x1",1479
+DB11092,7868692624,Kavya T,2026-11-23T01:23:40,shipped,Xpressbees,XB987409,700013,"Instant Coffee x2, Beans 250g x1",897
+DB11093,9937553621,Harsh L,2026-11-23T15:27:34,shipped,Delhivery,DL817176,302050,Beans 250g x1,399
+DB11094,8661956365,Isha K,2026-11-15T17:08:29,delivered,DTDC,DT874831,226049,Beans 250g x1,399
+DB11095,7044402265,Isha L,2026-10-27T15:49:01,delivered,BlueDart,BD456316,400018,Instant Coffee x2,498
+DB11096,9861175745,Pallavi D,2026-11-23T03:18:44,shipped,BlueDart,BD408086,110066,Instant Coffee x1,249
+DB11097,6867128617,Rajesh N,2026-11-23T21:05:10,packed,,,560011,Instant Coffee x1,249
+DB11098,7916700733,Suresh A,2026-11-27T05:30:25,packed,,,682020,"Beans 250g x1, Instant Coffee x2",897
+DB11099,7109674857,Pooja L,2026-11-22T11:15:59,delivered,Xpressbees,XB702342,411032,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1, Beans 250g x1",1509
+DB11100,8138783944,Shreya G,2026-11-21T15:55:19,delivered,BlueDart,BD985730,160011,Hazelnut Cold Brew 6-pack x1,570
+DB11101,6249568730,Nisha G,2026-11-26T03:16:45,delivered,DTDC,DT443367,160050,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB11102,7609055953,Rohan A,2026-11-19T12:02:02,delivered,BlueDart,BD384245,226050,Hazelnut Cold Brew 6-pack x2,1140
+DB11103,6345702711,Siddharth V,2026-11-25T01:37:27,delivered,Delhivery,DL560996,700068,Instant Coffee x1,249
+DB11104,8477592561,Lakshmi G,2026-10-19T06:01:01,delivered,DTDC,DT995681,600064,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB11105,8104551055,Neha T,2026-10-26T11:15:41,delivered,Delhivery,DL498988,411002,Cold Brew 6-pack x1,540
+DB11106,7868692624,Kavya T,2026-11-20T12:54:25,shipped,Delhivery,DL706395,700013,"Cold Brew 6-pack x2, Instant Coffee x1",1329
+DB11107,9227746976,Isha K,2026-10-27T07:38:03,delivered,BlueDart,BD734229,400070,Beans 250g x1,399
+DB11108,7373988265,Devika P,2026-11-24T07:52:41,shipped,Delhivery,DL195201,600079,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1",969
+DB11109,8770176731,Aarav G,2026-11-26T00:21:42,shipped,BlueDart,BD107608,380047,Instant Coffee x1,249
+DB11110,9746640394,Sneha R,2026-11-26T08:37:51,packed,,,440094,"Beans 250g x3, Hazelnut Cold Brew 6-pack x2",2337
+DB11111,8593311846,Yash P,2026-11-25T09:25:26,packed,,,682003,Beans 250g x1,399
+DB11112,7337530740,Akash S,2026-11-02T02:50:02,delivered,Xpressbees,XB782028,462015,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x3",1959
+DB11113,9317332427,Vidya S,2026-11-26T19:08:35,packed,,,462088,"Beans 250g x1, Cold Brew 6-pack x1",939
+DB11114,6557568651,Harsh T,2026-11-24T16:47:35,packed,,,462099,Hazelnut Cold Brew 6-pack x1,570
+DB11115,6139822507,Arjun S,2026-11-23T22:02:49,shipped,Delhivery,DL592634,302099,"Cold Brew 6-pack x2, Beans 250g x2",1878
+DB11116,7288400985,Akash C,2026-11-12T05:11:35,delivered,BlueDart,BD489759,440041,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x3",1317
+DB11117,6545673925,Rahul G,2026-11-22T13:54:48,delivered,DTDC,DT878008,682080,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x1",1389
+DB11118,7287122368,Sanya L,2026-10-19T11:44:09,delivered,Delhivery,DL621724,600007,Instant Coffee x1,249
+DB11119,6874462677,Arjun L,2026-11-22T16:43:19,delivered,DTDC,DT378062,682062,"Cold Brew 6-pack x1, Instant Coffee x2",1038
+DB11120,8238013124,Nikhil M,2026-11-21T19:17:47,shipped,Delhivery,DL251352,380054,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB11121,9582329718,Priya N,2026-11-16T13:41:00,returned,BlueDart,BD265855,160003,Beans 250g x2,798
+DB11122,9780044637,Harsh B,2026-11-20T12:00:00,shipped,Delhivery,DL169547,560091,Instant Coffee x1,249
+DB11123,8942034105,Devika H,2026-11-24T16:33:23,returned,BlueDart,BD662799,600061,Cold Brew 6-pack x1,540
+DB11124,7072630365,Neha P,2026-11-06T16:34:08,delivered,BlueDart,BD369338,462098,Beans 250g x3,1197
+DB11125,8311446470,Bhavna H,2026-10-15T10:15:54,delivered,BlueDart,BD201080,600042,Hazelnut Cold Brew 6-pack x1,570
+DB11126,8120859208,Megha P,2026-11-21T13:57:02,shipped,BlueDart,BD944572,411015,"Hazelnut Cold Brew 6-pack x2, Beans 250g x2, Cold Brew 6-pack x1",2478
+DB11127,9951226980,Isha A,2026-11-21T12:22:48,delivered,BlueDart,BD361912,600049,Hazelnut Cold Brew 6-pack x2,1140
+DB11128,9457848634,Divya A,2026-11-25T13:13:24,packed,,,380014,Instant Coffee x2,498
+DB11129,6951253434,Varun L,2026-11-08T06:55:31,delivered,BlueDart,BD705203,560023,"Beans 250g x1, Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x1",2049
+DB11130,8491810458,Isha H,2026-11-24T18:39:18,packed,,,411009,"Cold Brew 6-pack x1, Beans 250g x2, Hazelnut Cold Brew 6-pack x3",3048
+DB11131,7331042851,Chirag B,2026-11-22T21:40:03,packed,,,226045,Cold Brew 6-pack x2,1080
+DB11132,9309896449,Yash P,2026-10-19T02:15:54,delivered,Delhivery,DL516036,411068,Instant Coffee x1,249
+DB11133,6680319147,Sneha A,2026-11-23T14:18:40,returned,Delhivery,DL759253,400010,"Instant Coffee x3, Hazelnut Cold Brew 6-pack x1",1317
+DB11134,6139822507,Arjun S,2026-11-19T13:19:33,delivered,Delhivery,DL561229,302099,Beans 250g x2,798
+DB11135,7928104561,Suresh G,2026-11-03T09:44:30,delivered,BlueDart,BD453737,400032,Hazelnut Cold Brew 6-pack x1,570
+DB11136,8044438411,Shreya P,2026-11-25T05:04:42,shipped,Xpressbees,XB611028,600079,"Instant Coffee x1, Beans 250g x2",1047
+DB11137,7817678868,Tanvi K,2026-11-25T11:25:59,shipped,Xpressbees,XB375632,160076,Beans 250g x1,399
+DB11138,6817754839,Aarav D,2026-10-23T05:00:57,delivered,Delhivery,DL669711,440025,Hazelnut Cold Brew 6-pack x3,1710
+DB11139,8592962567,Ananya V,2026-11-04T14:17:15,returned,Xpressbees,XB226120,682096,Beans 250g x1,399
+DB11140,8165669371,Chirag G,2026-11-21T16:20:36,shipped,Delhivery,DL574548,500066,Cold Brew 6-pack x3,1620
+DB11141,6826617575,Aarav N,2026-10-20T07:44:48,returned,DTDC,DT291482,700063,Hazelnut Cold Brew 6-pack x1,570
+DB11142,9325179172,Kavya T,2026-11-21T00:00:58,shipped,BlueDart,BD913602,600027,Beans 250g x1,399
+DB11143,6924300529,Pallavi D,2026-11-24T17:06:04,packed,,,560041,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB11144,7295618485,Rohan L,2026-11-25T05:12:10,packed,,,380044,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1, Cold Brew 6-pack x1",1359
+DB11145,8728252172,Ananya P,2026-11-22T10:10:51,delivered,BlueDart,BD984199,440068,"Hazelnut Cold Brew 6-pack x2, Beans 250g x1, Instant Coffee x3",2286
+DB11146,9819934999,Akash A,2026-10-30T16:23:19,delivered,DTDC,DT410899,600073,Instant Coffee x2,498
+DB11147,6397578096,Rajesh L,2026-11-16T05:07:03,shipped,BlueDart,BD242732,226067,"Beans 250g x1, Cold Brew 6-pack x2",1479
+DB11148,6557568651,Harsh T,2026-10-18T19:57:08,delivered,BlueDart,BD318895,462099,"Cold Brew 6-pack x1, Instant Coffee x1, Hazelnut Cold Brew 6-pack x1",1359
+DB11149,7607714195,Ananya M,2026-11-07T00:20:57,shipped,DTDC,DT354240,500016,Hazelnut Cold Brew 6-pack x1,570
+DB11150,6144318393,Pranav C,2026-10-21T02:51:52,delivered,Delhivery,DL302764,160048,Beans 250g x1,399
+DB11151,9084565720,Nisha D,2026-11-20T23:18:22,delivered,DTDC,DT389635,682054,Instant Coffee x1,249
+DB11152,8044438411,Shreya P,2026-11-26T05:10:08,shipped,Xpressbees,XB804975,600079,Instant Coffee x1,249
+DB11153,6261882163,Gaurav S,2026-11-21T19:23:46,delivered,Delhivery,DL443376,600075,Cold Brew 6-pack x1,540
+DB11154,8165669371,Chirag G,2026-11-20T12:00:00,shipped,BlueDart,BD909142,500066,"Instant Coffee x2, Cold Brew 6-pack x1",1038
+DB11155,8775597685,Rahul S,2026-10-24T20:51:04,returned,Delhivery,DL878999,560067,"Hazelnut Cold Brew 6-pack x2, Cold Brew 6-pack x2",2220
+DB11156,6957730128,Pooja P,2026-11-20T12:00:00,shipped,Xpressbees,XB385320,440070,"Cold Brew 6-pack x1, Hazelnut Cold Brew 6-pack x1, Beans 250g x1",1509
+DB11157,8490446490,Bhavna H,2026-11-24T13:54:29,delivered,DTDC,DT825024,682019,"Instant Coffee x1, Hazelnut Cold Brew 6-pack x1",819
+DB11158,6451505729,Vidya B,2026-10-22T18:57:04,delivered,DTDC,DT732622,110013,"Beans 250g x2, Cold Brew 6-pack x3, Hazelnut Cold Brew 6-pack x1",2988
+DB11159,6721507228,Nikhil S,2026-11-25T02:03:29,packed,,,110077,"Beans 250g x2, Instant Coffee x3",1545
+DB11160,8841631844,Manish M,2026-11-25T22:59:40,shipped,BlueDart,BD444802,462063,Beans 250g x3,1197
+DB11161,7869411790,Isha A,2026-10-28T14:08:20,returned,Delhivery,DL206043,160026,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB11162,6721507228,Nikhil S,2026-11-26T07:57:56,delivered,BlueDart,BD378663,110077,Instant Coffee x1,249
+DB11163,7405588454,Divya K,2026-11-25T04:07:11,shipped,Xpressbees,XB494078,395084,"Instant Coffee x1, Cold Brew 6-pack x1",789
+DB11164,8661956365,Isha K,2026-11-23T14:53:50,shipped,Xpressbees,XB203365,226049,Cold Brew 6-pack x3,1620
+DB11165,7747664702,Kavya G,2026-11-25T23:46:37,delivered,Delhivery,DL708302,226075,"Instant Coffee x2, Hazelnut Cold Brew 6-pack x1",1068
+DB11166,9670326166,Pranav T,2026-11-20T17:41:38,delivered,BlueDart,BD561630,411066,"Cold Brew 6-pack x2, Hazelnut Cold Brew 6-pack x1",1650
+DB11167,7843572237,Nikhil B,2026-11-20T15:42:26,delivered,Xpressbees,XB801569,302023,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB11168,7295618485,Rohan L,2026-11-19T10:23:52,shipped,Delhivery,DL406474,380044,"Cold Brew 6-pack x2, Beans 250g x1, Hazelnut Cold Brew 6-pack x2",2619
+DB11169,7868692624,Kavya T,2026-11-17T10:39:43,shipped,Delhivery,DL360781,700013,Cold Brew 6-pack x1,540
+DB11170,7145284257,Isha R,2026-11-23T16:38:44,delivered,BlueDart,BD765643,600052,Hazelnut Cold Brew 6-pack x1,570
+DB11171,9447344596,Chirag R,2026-11-25T00:01:27,returned,Xpressbees,XB673862,600031,"Instant Coffee x2, Hazelnut Cold Brew 6-pack x1",1068
+DB11172,6577442871,Rahul H,2026-11-22T17:43:03,packed,,,600020,Cold Brew 6-pack x1,540
+DB11173,7484837332,Divya P,2026-10-19T08:47:07,delivered,BlueDart,BD875798,440061,"Hazelnut Cold Brew 6-pack x2, Instant Coffee x1",1389
+DB11174,7437553014,Bhavna B,2026-11-10T17:53:37,delivered,Xpressbees,XB770513,395094,Instant Coffee x1,249
+DB11175,7843720138,Lakshmi H,2026-11-21T10:46:58,delivered,Xpressbees,XB311968,226066,Instant Coffee x1,249
+DB11176,8384882660,Vikram K,2026-10-14T17:50:36,delivered,Xpressbees,XB479021,560040,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB11177,8377607302,Arjun H,2026-11-26T05:50:59,delivered,Delhivery,DL630704,682099,"Beans 250g x1, Instant Coffee x1",648
+DB11178,9548193989,Divya H,2026-11-17T07:36:25,delivered,BlueDart,BD308267,395092,Instant Coffee x2,498
+DB11179,7868692624,Kavya T,2026-10-19T10:43:50,delivered,Delhivery,DL456687,700013,Instant Coffee x1,249
+DB11180,7214104354,Karthik N,2026-11-22T08:11:42,delivered,Delhivery,DL986056,560094,"Beans 250g x1, Instant Coffee x1, Cold Brew 6-pack x2",1728
+DB11181,7657553918,Sanya D,2026-11-26T16:16:58,packed,,,682069,Hazelnut Cold Brew 6-pack x2,1140
+DB11182,6934658152,Deepak H,2026-11-26T03:08:53,packed,,,110094,Instant Coffee x1,249
+DB11183,7648403467,Kavya P,2026-11-18T06:26:00,delivered,BlueDart,BD329612,160070,Hazelnut Cold Brew 6-pack x1,570
+DB11184,6138661430,Nisha H,2026-11-08T22:31:05,shipped,Xpressbees,XB252438,110082,Hazelnut Cold Brew 6-pack x3,1710
+DB11185,8255833710,Bhavna H,2026-11-24T17:03:14,returned,DTDC,DT606748,440057,"Instant Coffee x1, Beans 250g x1",648
+DB11186,6342202362,Gaurav T,2026-10-20T20:48:53,returned,BlueDart,BD989092,700074,Instant Coffee x1,249
+DB11187,7373988265,Devika P,2026-11-20T10:59:59,shipped,DTDC,DT505907,600079,"Beans 250g x1, Hazelnut Cold Brew 6-pack x1",969
+DB11188,8770176731,Aarav G,2026-11-25T02:32:51,shipped,DTDC,DT346106,380047,Beans 250g x1,399
+DB11189,8044438411,Shreya P,2026-11-04T15:02:47,delivered,BlueDart,BD437287,600079,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB11190,9309896449,Yash P,2026-11-01T00:14:20,delivered,DTDC,DT632103,411068,"Beans 250g x2, Cold Brew 6-pack x1",1338
+DB11191,8954968789,Karan L,2026-11-04T19:21:07,delivered,Xpressbees,XB852420,682061,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x2",1068
+DB11192,8377607302,Arjun H,2026-10-15T17:17:41,delivered,BlueDart,BD559140,682099,Instant Coffee x1,249
+DB11193,9675304032,Yash T,2026-11-24T19:17:28,packed,,,395012,"Cold Brew 6-pack x1, Beans 250g x1, Hazelnut Cold Brew 6-pack x1",1509
+DB11194,6721507228,Nikhil S,2026-11-15T09:57:26,shipped,DTDC,DT255063,110077,Beans 250g x1,399
+DB11195,9983705466,Tanvi K,2026-11-24T05:25:47,delivered,Xpressbees,XB697429,395082,Cold Brew 6-pack x2,1080
+DB11196,6048645848,Pallavi S,2026-11-21T07:48:21,delivered,BlueDart,BD838425,411047,"Hazelnut Cold Brew 6-pack x1, Instant Coffee x1",819
+DB11197,9983705466,Tanvi K,2026-11-26T07:28:21,shipped,BlueDart,BD807440,395082,Hazelnut Cold Brew 6-pack x1,570
+DB11198,9672207627,Akash V,2026-11-23T00:14:37,returned,DTDC,DT526919,440023,Beans 250g x2,798
+DB11199,9574103868,Pallavi B,2026-10-26T15:09:33,delivered,DTDC,DT155544,411014,"Beans 250g x1, Instant Coffee x3",1146
+DB11200,6451505729,Vidya B,2026-11-22T15:03:12,packed,,,110013,"Instant Coffee x1, Beans 250g x1",648
+DB11201,8255833710,Bhavna H,2026-10-20T19:25:15,returned,DTDC,DT911319,440057,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x3",2190
+DB11202,8747747315,Harsh V,2026-11-21T11:23:20,shipped,Xpressbees,XB447907,440070,Instant Coffee x1,249
+DB11203,9582329718,Priya N,2026-10-27T08:15:58,delivered,DTDC,DT506271,160003,"Instant Coffee x1, Beans 250g x2",1047
+DB11204,6924300529,Pallavi D,2026-10-22T21:56:35,delivered,Delhivery,DL426312,560041,Instant Coffee x2,498
+DB11205,7687203229,Neha D,2026-10-31T22:36:16,delivered,BlueDart,BD293531,226064,Hazelnut Cold Brew 6-pack x1,570
+DB11206,8593311846,Yash P,2026-10-21T12:12:48,delivered,DTDC,DT763756,682003,Instant Coffee x2,498
+DB11207,9084565720,Nisha D,2026-11-12T16:11:12,returned,BlueDart,BD121391,682054,"Cold Brew 6-pack x1, Beans 250g x1",939
+DB11208,6165735254,Deepak T,2026-11-25T17:32:09,packed,,,226084,Cold Brew 6-pack x1,540
+DB11209,6232641698,Megha R,2026-11-01T00:11:43,returned,Delhivery,DL128996,400082,"Beans 250g x3, Cold Brew 6-pack x1",1737
+DB11210,7405588454,Divya K,2026-11-24T12:58:38,packed,,,395084,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB11211,9819934999,Akash A,2026-11-21T11:43:40,shipped,DTDC,DT262184,600073,Hazelnut Cold Brew 6-pack x2,1140
+DB11212,7984325187,Ananya A,2026-10-15T10:26:27,delivered,Xpressbees,XB909483,400081,Hazelnut Cold Brew 6-pack x2,1140
+DB11213,8490446490,Bhavna H,2026-10-24T15:01:32,returned,BlueDart,BD752300,682019,Cold Brew 6-pack x2,1080
+DB11214,8735536084,Vikram B,2026-11-25T01:38:21,delivered,Delhivery,DL405587,380096,Hazelnut Cold Brew 6-pack x1,570
+DB11215,6231285410,Rohan V,2026-10-20T08:03:57,returned,Delhivery,DL204565,682077,Hazelnut Cold Brew 6-pack x3,1710
+DB11216,6924808059,Priya T,2026-11-21T05:12:49,shipped,DTDC,DT576752,700091,"Instant Coffee x2, Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1608
+DB11217,8155565947,Rajesh S,2026-11-18T18:26:39,returned,Delhivery,DL957300,600089,Instant Coffee x1,249
+DB11218,6563020204,Arjun M,2026-11-16T11:10:28,delivered,Delhivery,DL603760,560009,"Cold Brew 6-pack x1, Beans 250g x2",1338
+DB11219,8490446490,Bhavna H,2026-11-09T05:47:45,shipped,DTDC,DT690344,682019,Instant Coffee x2,498
+DB11220,6044476904,Nikhil S,2026-11-21T16:43:45,shipped,BlueDart,BD396287,395014,Instant Coffee x2,498
+DB11221,7604717059,Priya P,2026-11-11T18:06:13,delivered,Delhivery,DL756764,440061,Instant Coffee x1,249
+DB11222,8165669371,Chirag G,2026-11-25T17:17:28,packed,,,500066,Instant Coffee x1,249
+DB11223,6519167685,Aditi B,2026-11-20T09:34:29,shipped,BlueDart,BD739278,560083,Instant Coffee x3,747
+DB11224,6004731095,Deepak K,2026-11-25T11:30:52,shipped,Xpressbees,XB908287,700086,"Cold Brew 6-pack x2, Beans 250g x1",1479
+DB11225,8104551055,Neha T,2026-11-22T02:31:33,delivered,Delhivery,DL716006,411002,"Hazelnut Cold Brew 6-pack x1, Beans 250g x1",969
+DB11226,8044438411,Shreya P,2026-11-26T03:35:46,shipped,Delhivery,DL417661,600079,Beans 250g x3,1197
+DB11227,8155565947,Rajesh S,2026-11-24T12:02:40,delivered,Delhivery,DL965488,600089,"Instant Coffee x1, Beans 250g x2",1047
+DB11228,9181933685,Sanya T,2026-11-17T06:41:13,delivered,BlueDart,BD814220,302069,"Hazelnut Cold Brew 6-pack x1, Cold Brew 6-pack x1",1110
+DB11229,6249568730,Nisha G,2026-10-26T09:33:20,delivered,Delhivery,DL435869,160050,Hazelnut Cold Brew 6-pack x1,570
+DB11230,9879635262,Chirag H,2026-11-18T20:29:06,shipped,BlueDart,BD742794,395072,Instant Coffee x1,249

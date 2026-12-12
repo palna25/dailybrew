@@ -1,0 +1,17 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,"where is my order??",open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,6061962755,2026-11-24T08:24:20,whatsapp,"Still waiting for my cold brew shipment, tracking hasn't moved",open
+T504,6061962755,2026-11-24T15:37:38,email,"Following up on my delayed shipment, please check with courier",open
+T505,7413376973,2026-11-24T18:08:21,whatsapp,"Hi, can you share an update on my order?",open
+T506,7413376973,2026-11-26T06:44:17,email,Checking again on the same order status,open
+T507,7413376973,2026-11-24T22:21:01,whatsapp,"Previous address update query resolved, thanks",closed
+T508,9818740418,2026-11-24T13:56:36,whatsapp,Any update on when my coffee will arrive?,open
+T509,9818740418,2026-11-24T23:23:28,email,Invoice copy request from last week,closed
+T510,7936056556,2026-11-27T02:37:41,whatsapp,"I placed an order yesterday from another number, please help",open
+T511,9936742531,2026-11-27T00:13:54,email,Tracking says delivered but one bottle is missing from the box,open
+T512,9930777463,2026-11-24T18:44:38,whatsapp,When will my shipped order be delivered?,open
+T513,+91 98765-00022,2026-11-26T08:20:21,whatsapp,Order shows delivered on tracker but I have not received it,open
+T514,8235834366,2026-11-27T01:47:24,whatsapp,mera order kahan hai?,open
+T515,8138783944,2026-11-25T15:36:12,email,Has my order been dispatched yet?,open
+T516,6840608577,2026-11-25T02:28:56,email,"Got my package today, closing this request",closed
